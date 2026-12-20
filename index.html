@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15502b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>My plant notebook</title>
+<meta name="claude:search" content="A digital plant care notebook with very large, easy-to-read text, in English or Traditional Chinese. Add each plant with a photo, record when it was planted, moved or repotted, what light, water and humidity it likes, and set care jobs like watering, pruning or changing the soil. The home screen lists today's jobs with big picture icons and Done buttons, plus weather and season tips; a photo can identify the plant and a symptom helper explains what's wrong. Like a simple plant care diary or garden journal app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f2e8,#15170f);--ink:light-dark(#23201c,#f1eee4);--soft:light-dark(#5c5548,#c3bca9);
+--leaf:light-dark(#4f7a2e,#a9cf7e);--leafdeep:light-dark(#3b5a22,#26361a);--leafbg:light-dark(#e8ecd6,#232b18);
+--line:light-dark(#d8d0bc,#3a3d2c);--card:light-dark(#fffdf7,#1c1f15);--sun:#f2b300;--late:light-dark(#a8221a,#ff8a80);--latebg:light-dark(#fdeceb,#3a1a18);
+--fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{font-size:var(--fs)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 "Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","PingFang TC",Verdana,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+header{background:var(--leafdeep) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2724%27%20viewBox%3D%270%200%2048%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%27.18%27%20stroke-width%3D%271.5%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2724%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2724%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2724%27%20r%3D%2712%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%2712%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2724%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2724%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2724%27%20r%3D%2712%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%2712%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2712%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2712%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2712%27%20r%3D%2712%27/%3E%3C/g%3E%3C/svg%3E");color:#fff}
+h2{letter-spacing:.02em}.pc,.job,.fact,.wx{border-radius:12px}
+header .in{max-width:1000px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.5rem;line-height:1.1;flex:1 1 9em;display:flex;align-items:center;gap:10px;cursor:pointer}
+header h1 svg{width:1.4em;height:1.4em;stroke:#bfe8c9}
+.size{display:flex;gap:6px;align-items:center;font-size:.8rem}
+.size button{background:#ffffff1f;border:2px solid #ffffff66;color:#fff;border-radius:12px;min-width:52px;min-height:48px;font-weight:700;cursor:pointer}
+main{max-width:1000px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) calc(140px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media(min-width:1100px){main,header .in{max-width:1180px}.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+h2{font-size:1.45rem;line-height:1.15;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h3{font-size:1.15rem;margin:18px 0 8px}
+p{margin:.4em 0}
+.muted{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:10px 22px;border-radius:16px;border:3px solid var(--leaf);background:var(--card);color:var(--leaf);font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;text-align:center}
+.btn.main{background:var(--leaf);color:var(--bg)}
+.btn.big{width:100%;font-size:1.15rem;min-height:72px}
+.btn.ok{background:var(--leaf);color:var(--bg);flex:none}
+.btn.quiet{border-color:var(--line);color:var(--ink)}
+.btn.danger{border-color:var(--late);color:var(--late)}
+.btn.sm{min-height:48px;padding:6px 14px;font-size:.9rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1 1 220px}
+.note{background:var(--leafbg);border-radius:16px;padding:14px 18px;margin:12px 0}
+.warn{background:var(--latebg);color:var(--late);border-radius:16px;padding:14px 18px;margin:12px 0;font-weight:700}
+ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.job{display:flex;align-items:center;gap:14px;padding:12px;border:2px solid var(--line);border-radius:18px;background:var(--card);flex-wrap:wrap}
+.job.late{border-color:var(--late);background:var(--latebg)}
+.th{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none;background:var(--leafbg);display:grid;place-items:center;color:var(--leaf);border:0;padding:0;cursor:pointer}
+.th svg{width:40px;height:40px}
+.jt{flex:1 1 180px;display:grid;gap:2px}
+.jt b{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.jt .when{font-weight:700}
+.late .when{color:var(--late)}
+.soon{list-style:none;padding:0;margin:0;border-top:2px solid var(--line)}
+.soon li{display:flex;gap:12px;padding:12px 4px;border-bottom:2px solid var(--line);align-items:center;flex-wrap:wrap}
+.soon .d{font-weight:700;width:8.5em;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.pc{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);cursor:pointer;text-align:start;padding:0;display:flex;flex-direction:column}
+.pc:hover{border-color:var(--leaf)}
+.pc .ph{aspect-ratio:4/3;width:100%;object-fit:cover;background:var(--leafbg);display:grid;place-items:center;color:var(--leaf)}
+.pc .ph svg{width:72px;height:72px;stroke-width:1.4}
+.pc .tx{padding:12px 16px 16px}
+.pc .nm{font-size:1.25rem;font-weight:700;line-height:1.2}
+.empty{text-align:center;padding:30px 16px;border:3px dashed var(--line);border-radius:22px}
+.empty svg{width:90px;height:90px;color:var(--leaf);stroke-width:1.3}
+.back{margin:4px 0 12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;background:var(--leafbg);display:grid;place-items:center;color:var(--leaf);border:0;padding:0}
+.hero .ph svg{width:120px;height:120px;stroke-width:1.2}
+.hero h2{font-size:2rem;margin:0 0 4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.fact{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--leafbg)}
+.fact svg{width:36px;height:36px;color:var(--leaf);flex:none}
+.fact small{display:block;color:var(--soft);font-size:.85rem}
+.fact span{font-weight:700}
+.dates{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
+.dates li{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.dates b{font-weight:700}
+.diary{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.diary li{display:flex;gap:14px;padding:12px;border-radius:16px;border:2px solid var(--line);align-items:flex-start;flex-wrap:wrap}
+.diary .dimg{width:120px;height:120px;border-radius:12px;object-fit:cover;border:0;padding:0;cursor:pointer;background:var(--leafbg)}
+.diary .dt{flex:1 1 200px}
+.xs{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;font-size:.85rem}
+label.f{display:block;font-weight:700;margin:22px 0 8px;font-size:1.1rem}
+.hint{font-weight:400;color:var(--soft);font-size:.9rem;display:block}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d6b3a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:24px;padding-inline-end:52px!important;cursor:pointer}
+input.own{margin-top:10px}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.btn,.chip,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;min-height:60px;padding:12px 16px;border:3px solid var(--line);border-radius:14px;background-color:var(--card);font-size:1.05rem}
+input:focus,textarea:focus,select:focus{border-color:var(--leaf);outline:none}
+textarea{min-height:110px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:56px;padding:8px 18px;border-radius:999px;border:3px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.chip.sm{min-height:48px;padding:6px 14px;font-size:.9rem}
+.search select{max-width:520px}
+.chip[aria-pressed=true]{border-color:var(--leaf);background:var(--leaf);color:var(--bg)}
+.bi{width:3.3rem;height:3.3rem;border-radius:50%;display:inline-grid;place-items:center;flex:none;color:#fff;background:var(--leaf)}
+.bi svg{width:1.9rem;height:1.9rem;stroke-width:2.2}
+.bi.s{width:2.6rem;height:2.6rem}.bi.s svg{width:1.5rem;height:1.5rem}
+.bi-water{background:#1e78c8}.bi-feed{background:#d9822b}.bi-prune{background:#7b4fb8}.bi-repot{background:#8a5a32}.bi-mist{background:#1a9a9a}.bi-turn{background:#5b6770}.bi-clean{background:#2e8b57}.bi-bugs{background:#c0392b}.bi-flower{background:#d6458f}.bi-move{background:#3f51b5}.bi-other{background:#55606a}.bi-photo{background:#37474f}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.2rem),1fr));gap:10px}
+.chip.tile{border-radius:18px;display:grid;justify-items:center;align-content:start;text-align:center;gap:8px;padding:12px 8px;min-height:7.6rem;line-height:1.2}
+.chip.tile[aria-pressed=true]{background:var(--leafbg);color:var(--ink);border-color:var(--leaf);box-shadow:0 0 0 3px var(--leaf) inset}
+.symptoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,7.2rem),1fr));gap:10px}
+.sym{display:grid;justify-items:center;gap:8px;text-align:center;padding:14px 8px;border:3px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;font-weight:700;min-height:8rem;line-height:1.2}
+.sym:hover{border-color:var(--leaf)}
+.advice h3{margin-top:14px}.advice ul{padding-inline-start:1.2em;margin:.3em 0}.advice li{margin:.3em 0}
+.mine{border-inline-start:6px solid var(--sun);padding:10px 14px;background:var(--leafbg);border-radius:10px;font-weight:700}
+.wx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:22px;background:light-dark(#e9f3fb,#13232f);border:2px solid light-dark(#c4dcef,#23405a)}
+.wx .big{width:4.6rem;height:4.6rem;border-radius:50%;display:grid;place-items:center;background:light-dark(#fff,#0e1a23)}
+.wx .big svg{width:3rem;height:3rem;color:#e0a100}
+.wx .big.cold svg{color:#3b82c4}
+.wx .temp{font-size:1.6rem;font-weight:700;line-height:1.1}
+.wx ul{margin:.4em 0 0;padding-inline-start:1.2em}.wx li{margin:.35em 0}
+.wx .src{font-size:.8rem}
+.idbox{margin:12px 0;padding:14px 18px;border-radius:16px;background:var(--leafbg);font-weight:700}
+.idbox.busy{background:light-dark(#fff7e0,#2e2711)}
+@media(max-width:520px){.wx{grid-template-columns:minmax(0,1fr)}}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.preset{min-height:64px;border-radius:16px;border:3px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;text-align:start;padding:10px 14px;display:grid}
+.preset small{font-weight:400;color:var(--soft);font-size:.8rem}
+.preset[aria-pressed=true]{border-color:var(--leaf);background:var(--leafbg)}
+.photoPick{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.photoPick img,.photoPick .ph0{width:160px;height:160px;border-radius:18px;object-fit:cover;background:var(--leafbg);display:grid;place-items:center;color:var(--leaf)}
+.photoPick .ph0 svg{width:60px;height:60px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:3px solid var(--line);padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
+.savebar .in{max-width:1000px;margin:auto;display:flex;gap:12px}
+.savebar .btn{flex:1;white-space:nowrap;padding-inline:12px}
+.ejob{display:flex;gap:12px;align-items:center;padding:12px;border:2px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap}
+.ejob .jt{flex:1 1 160px}
+dialog{overflow:auto;overscroll-behavior:contain;border:0;border-radius:24px;padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#000a}
+dialog.shim[open]{position:fixed;inset:10px;margin:auto;z-index:30;height:fit-content}
+.shimbg{position:fixed;inset:0;background:#000a;z-index:29}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 0;gap:10px}
+dialog .dh h2{margin:0}
+dialog .db{padding:0 20px 20px}
+dialog .close{min-width:60px;min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:1.4rem;font-weight:700}
+dialog img.full{width:100%;border-radius:16px;display:block}
+dialog.wide{width:min(1000px,calc(100vw - 20px))}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:12px}
+.album.sm{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
+.aph{position:relative;display:block;padding:0;border:3px solid var(--line);border-radius:18px;overflow:hidden;background:var(--leafbg);cursor:pointer;color:inherit;font:inherit;text-align:start}
+.aph img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.album.sm .aph{border-width:2px;border-radius:12px;cursor:default}
+.aph.more{display:grid;place-items:center;aspect-ratio:1;font-weight:700;font-size:1.3rem}
+.aph .cap{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--card);font-weight:700;line-height:1.2}
+.aph .cap small{display:block;font-weight:400;color:var(--soft);font-size:.8rem}
+.aph .star{position:absolute;top:8px;inset-inline-end:8px;width:40px;height:40px;border-radius:50%;background:var(--sun);color:#1a1a1a;display:grid;place-items:center}
+.aph .star svg{width:24px;height:24px;fill:currentColor}
+.aph:focus-visible{outline:4px solid var(--leaf);outline-offset:2px}
+.zw{overflow:auto;max-height:min(62dvh,640px);border-radius:16px;background:#111;display:grid;place-items:center;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+.zimg{display:block;max-width:100%;max-height:min(62dvh,640px);width:auto;height:auto;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.zw.z{display:block}
+.zw.z .zimg{max-width:none;max-height:none;width:250%;cursor:zoom-out}
+.vnav{display:flex;gap:12px;align-items:center;margin-top:12px}
+.vnav .btn{flex:none;min-width:72px;justify-content:center}
+.vnav .btn svg{width:2rem;height:2rem}
+.vnav .btn[disabled]{opacity:.35}
+.vinfo{flex:1;display:flex;gap:10px;align-items:center;min-width:0}
+.vact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.vact .btn{justify-content:center;width:100%}
+@media(max-width:560px){.vnav{flex-wrap:wrap}.vinfo{order:-1;flex:1 1 100%}.vnav .btn{flex:1 1 40%}.vact{grid-template-columns:1fr 1fr}.vact .btn{font-size:.9rem;padding-inline:8px}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:20;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:18px;display:flex;gap:14px;align-items:center;width:min(640px,calc(100vw - 24px));font-weight:700;box-shadow:0 10px 30px #0006}
+.toast span{flex:1}
+.toast button{background:var(--sun);color:#1a1a1a;border:0;border-radius:12px;min-height:52px;padding:0 18px;font-weight:700;cursor:pointer}
+.size .langbtn{min-width:96px;background:#fff;color:var(--leafdeep);border-color:#fff;font-size:1rem;margin-inline-end:8px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;background:var(--sun);color:#1a1a1a;border-radius:8px;padding:2px 8px;vertical-align:middle}
+.status{font-size:.8rem;color:#d8eedd;width:100%}
+.search{margin:0 0 14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:3px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-shadow:0 -6px 20px #0001}
+.tabs button{position:relative;display:grid;justify-items:center;gap:2px;min-height:68px;border:0;background:none;border-radius:14px;cursor:pointer;font-weight:700;font-size:.8rem;color:var(--soft);padding:6px 2px;line-height:1.15}
+.tabs button svg{width:2rem;height:2rem}
+.tabs button[aria-current=page]{color:var(--leaf);background:var(--leafbg)}
+.tabs .addtab{color:var(--leaf)}
+.tabs .addtab svg{background:var(--leaf);color:var(--bg);border-radius:50%;padding:4px}
+.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:1.5rem;height:1.5rem;padding:0 6px;border-radius:999px;background:#c0392b;color:#fff;font-size:.75rem;display:grid;place-items:center}
+body.hastabs main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body.hastabs .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);bottom:12px;border:3px solid var(--line);border-radius:22px;padding:6px}}
+.count{display:inline-grid;place-items:center;min-width:2rem;height:2rem;padding:0 8px;border-radius:999px;background:var(--leafbg);color:var(--leaf);font-size:1rem}
+.more{margin:16px 0}
+@media(min-width:1000px){ul.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;flex-wrap:wrap}
+.pager span{font-weight:700}
+.btn[disabled]{opacity:.4;cursor:default}
+.rooms{margin:0 0 16px}.rooms .n{opacity:.7;font-weight:400}
+h3.day{margin:22px 0 6px;font-size:1.2rem}
+.sl{display:flex;gap:14px;align-items:center;color:inherit;text-decoration:none;width:100%}
+@media(prefers-reduced-motion:no-preference){.pc,.btn,.chip{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1 id="home"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/></svg><span id="title">My plant notebook</span></h1>
+  <div class="size"><button id="lang" lang="zh-Hant" class="langbtn">中文</button><span id="sizeLbl">Text size</span><button id="smaller" aria-label="Smaller text">A−</button><button id="bigger" aria-label="Bigger text">A+</button></div>
+  <div class="status" id="status">Opening your notebook…</div>
+</div></header>
+<main id="app"><p class="note">Opening your notebook…</p></main>
+<nav id="tabs" class="tabs" aria-label="Main">
+ <button data-act="tab" data-v="home" id="t-home"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Today</span></button>
+ <button data-act="tab" data-v="plants" id="t-plants"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/></svg><span>My plants</span></button>
+ <button data-act="tab" data-v="soon" id="t-soon"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Coming up</span></button>
+ <button data-act="add" id="t-add" class="addtab"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add a plant</span></button>
+</nav>
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" hidden><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+
+<script>
+{
+/* ---------- language ---------- */
+let lang='en';
+try{const v=localStorage.getItem('pn-lang');if(v==='zh'||v==='en')lang=v;else if(/^zh/i.test(navigator.language||''))lang='zh'}catch(e){}
+const ZH={
+'My plant notebook':'我的植物筆記簿','Text size':'字體大小','Smaller text':'縮小字體','Bigger text':'放大字體','Undo':'復原',
+'Opening your notebook…':'正在打開筆記簿…','Opening…':'正在打開…',
+'Saved online. Open this page on any device to see your plants.':'已儲存在網上。在任何裝置打開此頁都可以看到你的植物。',
+'Showing your last saved copy…':'正在顯示上次儲存的資料…',
+'Can’t reach your notebook yet. Check the internet connection.':'暫時未能連接筆記簿，請檢查網絡。',
+'Your notebook can’t be reached right now. Changes may not save.':'現時無法連接筆記簿，更改可能未能儲存。',
+'Saved on this device and this browser only.':'只儲存在這部裝置和這個瀏覽器。',
+'This browser can’t save. Your changes will be lost when you close the page.':'這個瀏覽器無法儲存，關閉網頁後更改會消失。',
+'You can look at this notebook but not change it.':'你可以看這本筆記簿，但不能更改。',
+'Photos can only be added by people who can edit this notebook.':'只有可以編輯這本筆記簿的人才能加入相片。',
+'Could not save. Please try again.':'未能儲存，請再試一次。','Could not delete. Please try again.':'未能刪除，請再試一次。',
+'Add a new plant':'加入新植物','Jobs for today':'今天要做的事',
+'When you add plants and their jobs, what needs doing today shows up here.':'加入植物和要做的事之後，今天要做的事會在這裡出現。',
+'Nothing to do today. Enjoy your plants!':'今天沒有要做的事，好好欣賞你的植物吧！',
+'Done':'完成','Coming up in the next 2 weeks':'未來兩星期','My plants':'我的植物',
+'Your notebook is empty.':'筆記簿還是空的。',
+'Press “Add a new plant” to start. You can pick from common plants and the care is filled in for you.':'按「加入新植物」開始。你可以從常見植物中選擇，打理方法會自動填好。',
+'Find a plant':'搵植物','Type a name':'輸入名字','No plant matches that name.':'沒有植物配合這個名字。',
+'My plant':'我的植物','All my plants':'所有植物','This plant isn’t in the notebook any more.':'這棵植物已經不在筆記簿裡。',
+'Lives in:':'放在：','Good to know:':'小貼士：','I did a job':'我做了一件事','Add a photo':'加入相片',
+'Jobs for this plant':'這棵植物要做的事','Change':'更改','Add a job':'加入要做的事',
+'No jobs yet. Add one so you get a reminder on the home page.':'還沒有要做的事。加入一件，主頁就會提醒你。',
+'What it likes':'它喜歡甚麼','Sunlight':'陽光','Water':'淋水','Air moisture':'空氣濕度','Temperature':'溫度','Soil':'泥土','Feeding':'施肥','Pets and children':'寵物和小朋友',
+'Nothing written yet. Press “Change plant details” below to add it.':'還沒有資料。按下面的「更改植物資料」加入。',
+'Important dates':'重要日子','Planted or bought':'種植或買入','Last moved':'上次搬位置','Soil last changed':'上次換泥','Last watered':'上次淋水','Last fed':'上次施肥','Last pruned':'上次修剪','Not recorded':'未有記錄',
+'My notes':'我的筆記','Diary':'日記','Photo':'相片','Note':'筆記',
+'Use as main photo':'用作主相片','Remove':'刪除',
+'When you mark a job done or add a photo, it is written here with the date, so you can look back.':'當你完成一件事或加入相片，就會連日期記錄在這裡，方便日後翻看。',
+'Change or remove':'更改或刪除','Change plant details':'更改植物資料','Remove this plant':'刪除這棵植物',
+'See photo bigger':'放大相片','Photo of':'相片：',
+'Adding photo…':'正在加入相片…','Photos':'相片','Add photos':'加入相片','All':'全部',
+'What part of the plant is in the photo?':'相片拍的是植物哪個部分？','What part of the plant is it?':'這是植物哪個部分？',
+'If you chose several photos, they all get this label. You can change each one later.':'如果選了幾張相片，全部會用這個標籤。之後可以逐張更改。',
+'For example “new leaf at the top”':'例如「頂部長出新葉」','Photo added.':'已加入相片。','Save photo':'儲存相片',
+'Zoom in':'放大','Zoom out':'縮小','Previous photo':'上一張','Next photo':'下一張','Main photo':'主相片',
+'Change label':'更改標籤','Remove photo':'刪除相片','Photo removed.':'已刪除相片。','Label changed.':'已更改標籤。',
+'No photos yet. Add the whole plant, then close-ups of the leaves, stem and flowers, so you can see every part.':'還沒有相片。先拍整棵植物，再近拍葉子、莖和花，就可以看清每個部分。',
+'Tap a photo to see it big. You can zoom in and go to the next one.':'按一下相片就會放大，可以再放大和看下一張。',
+'Tap the photo to zoom in. Drag to look around.':'按一下相片可以放大，再拖動看其他位置。','Photo added to the diary.':'相片已加入日記。','Could not add the photo.':'未能加入相片。',
+'Back without saving':'返回（不儲存）','Back without changing':'返回（不更改）','Add a new plant ':'加入新植物',
+'1. What kind of plant is it?':'1. 這是甚麼植物？',
+'Pick one and its care is filled in for you. You can change anything afterwards.':'選一個，打理方法會自動填好。之後可以隨時更改。',
+'Something else':'其他','I’ll fill it in myself':'我自己填寫',
+'2. About your plant':'2. 關於你的植物','Change photo':'更換相片','Take or choose a photo':'影相或選擇相片','Plant photo':'植物相片',
+'What do you call it?':'你叫它做甚麼？','For example “Big monstera” or “Kitchen basil”':'例如「大龜背竹」或「廚房羅勒」',
+'What type of plant is it?':'這是甚麼品種？','Where does it live?':'它放在哪裡？','For example “Living room window” or “Back garden”':'例如「客廳窗邊」或「後花園」',
+'Date planted or bought':'種植或買入日期','Date last moved':'上次搬位置日期','Date soil last changed / repotted':'上次換泥／換盆日期',
+'Safe for pets and children?':'對寵物和小朋友安全嗎？','Temperature it likes':'喜歡的溫度','Feeding (fertiliser)':'施肥',
+'Good to know':'小貼士','A tip to remember about this plant':'關於這棵植物要記住的事',
+'Anything else: where you bought it, who gave it to you…':'其他資料：在哪裡買、誰送給你…',
+'Jobs and reminders':'要做的事和提醒','These show up on the home page on the day they are due.':'到期當天會在主頁顯示。',
+'No jobs yet.':'還沒有要做的事。','Cancel':'取消','Save plant':'儲存植物','Saved.':'已儲存。',
+'Close':'關閉','What needs doing?':'要做甚麼？','Name of the job':'事情名稱','For example “Tie up the stem”':'例如「綁好莖」',
+'How often?':'多久一次？','Again and again':'定期重複','Just once':'只做一次','Every':'每','How many':'多少',
+'days':'天','weeks':'星期','months':'個月','Days, weeks or months':'天、星期或月',
+'Next time':'下一次','First time':'第一次','The day it shows on the home page':'在主頁顯示的日子',
+'For example “cut yellow leaves at the base”':'例如「從底部剪走黃葉」',
+'Remove job':'刪除這件事','Save job':'儲存','Change job':'更改要做的事','Job':'事情',
+'What did you do?':'你做了甚麼？','What was it?':'是甚麼事？','When?':'甚麼時候？',
+'For example “new leaf coming” or “a few yellow leaves”':'例如「長出新葉」或「有幾塊黃葉」',
+'If you like':'可以不加','Adding…':'正在加入…','Could not add':'未能加入','New photo':'新相片',
+'Write it in the diary':'寫入日記','Written in the diary.':'已寫入日記。',
+'Job added.':'已加入。','Job changed.':'已更改。','Job removed.':'已刪除。','Main photo changed.':'已更換主相片。','Removed from the diary.':'已從日記刪除。',
+'Remove this plant?':'刪除這棵植物？','No, keep it':'不，保留','Yes, remove it':'是，刪除','Plant removed.':'已刪除植物。',
+'Example':'示範','Coming up':'即將要做','Add a plant':'加入植物','Next':'下一頁','Pages':'頁數','Something looks wrong':'好像有問題','Tap what you can see.':'按一下你看到的情況。','Likely reasons':'可能原因','What to do':'怎樣處理',
+'Ask about a photo':'用相片問問','Take a close photo of the problem and get advice for this plant.':'影一張問題位置的近鏡相片，就會得到這棵植物的建議。',
+'Looking at your photo…':'正在看你的相片…','Sorry, the photo advice is not available right now.':'對不起，現時未能用相片提供建議。','Back':'返回',
+'1. Take a photo of your plant':'1. 為你的植物影張相','We will try to work out what plant it is and fill in its care for you.':'我們會嘗試認出這是甚麼植物，並幫你填好打理方法。',
+'2. What kind of plant is it?':'2. 這是甚麼植物？','3. About your plant':'3. 關於你的植物',
+'Looking at your photo to find out what plant it is…':'正在看你的相片，認出這是甚麼植物…',
+'I couldn’t tell what plant this is. Please pick it from the list below.':'認不出這是甚麼植物，請在下面的清單選擇。',
+'Plant finder isn’t available right now. Please pick it from the list below.':'現時未能認出植物，請在下面的清單選擇。',
+'quite sure':'很肯定','fairly sure':'頗肯定','not sure':'不太肯定','Not right? Pick the correct plant below.':'不對？在下面選擇正確的植物。',
+'Weather and season tips':'天氣和季節小貼士','Frost is likely soon. Bring tender pots indoors or cover them.':'快要結霜，把嬌嫩的盆栽搬入室內或蓋好。','Weather from:':'天氣資料來源：','source':'來源','Tap to add:':'按一下加入：','Choose…':'請選擇…','Something else (type it)':'其他（自己輸入）','Type it here':'在這裡輸入',
+'Show plants in':'顯示植物：','Everywhere':'所有地方'
+};
+const t=s=>lang==='zh'&&ZH[s]!==undefined?ZH[s]:s;
+const tf=(en,zh,v)=>(lang==='zh'?zh:en).replace(/\{(\w+)\}/g,(m,k)=>v[k]);
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const addI=(s,n,u)=>{const d=parse(s);n=Number(n)||1;if(u==='w')d.setDate(d.getDate()+7*n);else if(u==='m')d.setMonth(d.getMonth()+n);else d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+const nice=s=>{if(!okDate(s))return '';const d=parse(s),same=d.getFullYear()===new Date().getFullYear();
+  return d.toLocaleDateString(lang==='zh'?'zh-HK':undefined,{weekday:'short',day:'numeric',month:lang==='zh'?'long':'short',year:same?undefined:'numeric'})};
+const when=s=>{const n=diff(s,today());
+  if(n===0)return t('Today');if(n===1)return lang==='zh'?'明天':'Tomorrow';
+  if(n<0)return tf(n===-1?'1 day late':'{n} days late','遲了 {n} 天',{n:-n});
+  if(n<7)return tf('In {n} days','{n} 天後',{n});return nice(s)};
+const whenIn=s=>{const n=diff(s,today());return n<7?(lang==='zh'?when(s):when(s).toLowerCase()):(lang==='zh'?nice(s):'on '+nice(s))};
+const ago=s=>{const n=diff(today(),s);
+  if(n===0)return lang==='zh'?'今天':'today';if(n===1)return lang==='zh'?'昨天':'yesterday';
+  if(n<0)return tf('in {n} days','{n} 天後',{n:-n});
+  if(n<60)return tf('{n} days ago','{n} 天前',{n});
+  if(n<730)return tf('{n} months ago','{n} 個月前',{n:Math.round(n/30.4)});
+  return tf('{n} years ago','{n} 年前',{n:Math.round(n/365)})};
+ZH['Today']='今天';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+const P={
+whole:'<path d="M7 14h10l-1.5 7h-7z"/><path d="M12 14V8"/><path d="M12 10c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 8c0-3 2-5 5-5 0 3-2 5-5 5z"/>',
+stem:'<path d="M12 22V3"/><path d="M12 9l4-3"/><path d="M12 15l-4-3"/><path d="M16 6c1-1 2.5-1.5 4-1"/>',
+fruit:'<circle cx="12" cy="14" r="6"/><path d="M12 8V4"/><path d="M12 6c1.5-2 3.5-2.5 5-2"/>',
+roots:'<path d="M3 8h18"/><path d="M12 3v5"/><path d="M12 8v6l-3 4"/><path d="M12 14l3 3v3"/><path d="M12 11l-4 1"/><path d="M12 12l4-2"/>',
+zoom:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/><path d="M11 8v6M8 11h6"/>',
+zoomout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/><path d="M8 11h6"/>',
+fwd:'<path d="M9 5l7 7-7 7"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+leaf:'<path d="M12 21V11"/><path d="M12 13c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/>',
+drop:'<path d="M12 3c3 4.5 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 3-6.5 6-11z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/>',
+pot:'<path d="M5 11h14l-2 10H7z"/><path d="M4 8h16v3H4z"/><path d="M12 8c0-3 2-5 5-5"/>',
+food:'<path d="M9 3h6M10 3v4l-3 4v10h10V11l-3-4V3"/><path d="M7 15h10"/>',
+spray:'<path d="M7 11h7v10H7z"/><path d="M9 11V7h4l3-2"/><path d="M18 5h3M18 8h3M18 2h3"/>',
+turn:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
+wipe:'<path d="M5 19c0-9 5-14 15-15-1 10-6 15-15 15z"/><path d="M5 19l8-8"/>',
+bug:'<path d="M8 9a4 4 0 0 1 8 0"/><path d="M7 9h10v5a5 5 0 0 1-10 0z"/><path d="M12 9v10M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2"/>',
+move:'<path d="M4 12h15M13 6l6 6-6 6"/>',
+flower:'<circle cx="12" cy="8" r="3"/><path d="M12 11v10M12 17c-3 0-5-2-6-4 3 0 5 1 6 4zM12 17c3 0 5-2 6-4-3 0-5 1-6 4z"/>',
+note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+humid:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/><path d="M9 21v1M13 21v1"/>',
+temp:'<path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/><path d="M12 11v6"/>',
+soil:'<path d="M3 15h18M3 19h18"/><path d="M6 15c1-3 3-4 6-4s5 1 6 4"/><path d="M12 11V5"/>',
+paw:'<circle cx="7" cy="10" r="1.6"/><circle cx="17" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><path d="M12 13c-3 0-5 3-5 5 0 1.5 1.5 2 5 2s5-.5 5-2c0-2-2-5-5-5z"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
+pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+place:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+cloud:'<path d="M7 19h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 19z"/>',
+rain:'<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/>',
+wind:'<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/>',
+droop:'<path d="M12 21V10"/><path d="M12 10c-2 0-6 1-7 6 3 0 6-2 7-6zM12 10c2 0 6 1 7 6-3 0-6-2-7-6z"/>',
+spots:'<path d="M5 19c0-9 5-14 15-15-1 10-6 15-15 15z"/><circle cx="11" cy="12" r="1.3" fill="currentColor"/><circle cx="14.5" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15.5" r="1" fill="currentColor"/>',
+tall:'<path d="M12 22V3"/><path d="M12 8c-2-1-3-3-3-5M12 13c2-1 3-3 3-5"/><path d="M8 22h8"/>',
+fall:'<path d="M14 3c-5 1-8 4-8 9 5-1 8-4 8-9z"/><path d="M6 12l6-6M15 17l2 4M19 14l-1 3"/>',
+mould:'<path d="M5 19c0-9 5-14 15-15-1 10-6 15-15 15z"/><path d="M8 11h.01M11 8h.01M13 12h.01M9 14h.01M15 9h.01" stroke-width="3"/>',
+rot:'<path d="M5 11h14l-2 10H7z"/><path d="M12 11V4"/><path d="M9 15c1 1 2 1 3 0s2-1 3 0"/>'
+};
+const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.note}</svg>`;
+const bigIc=(type,small)=>`<span class="bi bi-${JOBS[type]?type:'other'}${small?' s':''}" aria-hidden="true">${ic((JOBS[type]||JOBS.other).i)}</span>`;
+
+const JOBS={
+water:{l:['Water','淋水'],i:'drop'},
+feed:{l:['Feed (fertiliser)','施肥'],i:'food'},
+prune:{l:['Cut leaves / prune','剪葉／修剪'],i:'scissors'},
+repot:{l:['Change soil / repot','換泥／換盆'],i:'pot'},
+mist:{l:['Mist the leaves','噴水在葉上'],i:'spray'},
+turn:{l:['Turn the pot','轉動花盆'],i:'turn'},
+clean:{l:['Wipe the leaves','抹葉'],i:'wipe'},
+bugs:{l:['Check for bugs','檢查害蟲'],i:'bug'},
+flower:{l:['Remove old flowers','剪走凋謝的花'],i:'flower'},
+move:{l:['Move it','搬位置'],i:'move'},
+other:{l:['Something else','其他'],i:'note'}
+};
+const L2=a=>a[lang==='zh'?1:0];
+const jl=type=>L2((JOBS[type]||JOBS.other).l);
+const PARTS={
+whole:{l:['Whole plant','整棵植物'],i:'whole',c:'#2e7d4f'},
+leaf:{l:['Leaves','葉子'],i:'leaf',c:'#5a9e3a'},
+stem:{l:['Stem','莖'],i:'stem',c:'#7a8b2e'},
+flower:{l:['Flowers','花'],i:'flower',c:'#d6458f'},
+fruit:{l:['Fruit','果實'],i:'fruit',c:'#d9822b'},
+roots:{l:['Roots','根部'],i:'roots',c:'#8a5a32'},
+soil:{l:['Soil','泥土'],i:'soil',c:'#6d4c3d'},
+problem:{l:['Problem spot','問題位置'],i:'help',c:'#c0392b'},
+other:{l:['Other','其他'],i:'camera',c:'#55606a'}};
+const partOf=k=>PARTS[k]?k:'other';
+const partIc=(k,small)=>`<span class="bi${small?' s':''}" style="background:${PARTS[partOf(k)].c}" aria-hidden="true">${ic(PARTS[partOf(k)].i)}</span>`;
+const partName=k=>L2(PARTS[partOf(k)].l);
+const partTiles=(id,sel)=>`<div class="tiles" id="${id}">`+Object.keys(PARTS).map(k=>`<button type="button" class="chip tile" data-v="${k}" aria-pressed="${sel===k}">${partIc(k)}<span>${esc(partName(k))}</span></button>`).join('')+'</div>';
+/* every photo of a plant: saved album first, then older photos from the diary and the main photo */
+function albumOf(p){
+  const out=[],seen=new Set(),add=o=>{if(o&&o.id&&!seen.has(o.id)){seen.add(o.id);out.push(o)}};
+  (p.photos||[]).forEach(o=>add({id:o.id,part:partOf(o.part),date:o.date||'',note:o.note||''}));
+  (p.log||[]).forEach(e=>{if(e.photo)add({id:e.photo,part:partOf(e.part||(e.photo===p.photo?'whole':'other')),date:e.date||'',note:e.note||''})});
+  if(p.photo)add({id:p.photo,part:'whole',date:'',note:''});
+  const ord=Object.keys(PARTS);
+  return out.sort((a,b)=>ord.indexOf(a.part)-ord.indexOf(b.part)||((b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:0));
+}
+const jobName=j=>j.type==='other'?(tx(j.label)||t('Job')):jl(j.type);
+const howOften=j=>{
+  if(j.unit==='once')return t('Just once');
+  const n=Number(j.every)||1,zh=lang==='zh';
+  if(j.unit==='m'&&n%12===0){const y=n/12;return zh?(y===1?'每年':'每 '+y+' 年'):(y===1?'Every year':'Every '+y+' years')}
+  if(zh)return n===1?{d:'每天',w:'每星期',m:'每月'}[j.unit]:'每 '+n+' '+{d:'天',w:'星期',m:'個月'}[j.unit];
+  return 'Every '+(n===1?{d:'day',w:'week',m:'month'}[j.unit]:n+' '+{d:'days',w:'weeks',m:'months'}[j.unit]);
+};
+
+const CHOICES={
+light:[['full','Full sun','全日照'],['bright','Bright, no direct sun','光猛但不要直曬'],['part','Some shade','半陰'],['low','Low light is OK','光線少也可以']],
+water:[['moist','Keep soil damp','保持泥土濕潤'],['topdry','Water when the top is dry','表面乾了才淋'],['dry','Let it dry out fully','完全乾透才淋']],
+humid:[['high','Likes humid air','喜歡潮濕'],['normal','Normal room air','一般室內空氣'],['dry','Dry air is fine','乾燥也可以']],
+pets:[['safe','Safe for pets','對寵物安全'],['toxic','Poisonous to pets and children','對寵物和小朋友有毒'],['unsure','Not sure','不確定']]
+};
+const choiceLabel=(k,v)=>{const c=CHOICES[k].find(c=>c[0]===v);return c?c[lang==='zh'?2:1]:''};
+
+/* Common plants: general care guide, in both languages. */
+const J=(type,every,unit,note)=>({type,every,unit,note:note||['','']});
+const PRESETS=[
+{k:['Monstera (Swiss cheese plant)','龜背竹'],light:'bright',water:'topdry',humid:'high',temp:['18–27°C, no cold drafts','18–27°C，避開冷風'],soil:['Chunky, well-draining mix (potting soil + bark + perlite)','疏水的粗粒泥（培養土 + 樹皮 + 珍珠石）'],feed:['Once a month in spring and summer','春夏每月一次'],pets:'toxic',tip:['Yellow leaves usually mean too much water. Give it a pole to climb.','葉子變黃通常是水太多。可以給它一支柱子攀爬。'],jobs:[J('water',7,'d',['When the top 5 cm of soil is dry','表面 5 厘米泥土乾了才淋']),J('feed',1,'m',['Spring and summer only','只在春夏']),J('clean',2,'w'),J('repot',24,'m',['Every 2 years, in spring','每兩年一次，在春天'])]},
+{k:['Pothos (devil’s ivy)','黃金葛（綠蘿）'],light:'bright',water:'topdry',humid:'normal',temp:['15–29°C','15–29°C'],soil:['Ordinary potting mix','一般培養土'],feed:['Once a month in spring and summer','春夏每月一次'],pets:'toxic',tip:['Very forgiving. Droopy leaves mean it is thirsty.','很容易打理。葉子下垂表示口渴。'],jobs:[J('water',10,'d'),J('feed',1,'m'),J('prune',3,'m',['Trim long vines to keep it bushy','剪短長藤，令它更茂密'])]},
+{k:['Snake plant','虎尾蘭'],light:'low',water:'dry',humid:'dry',temp:['15–29°C','15–29°C'],soil:['Cactus or succulent mix','仙人掌或多肉植物泥'],feed:['Two or three times in summer','夏天兩至三次'],pets:'toxic',tip:['Too much water is the main danger. Water even less in winter.','最大危險是水太多。冬天要更少淋水。'],jobs:[J('water',3,'w',['Only when soil is completely dry','泥土完全乾透才淋']),J('clean',1,'m'),J('repot',36,'m')]},
+{k:['Peace lily','白掌'],light:'part',water:'moist',humid:'high',temp:['18–27°C','18–27°C'],soil:['Peat-based potting mix','泥炭培養土'],feed:['Every 6 weeks in spring and summer','春夏每 6 星期一次'],pets:'toxic',tip:['It droops dramatically when thirsty, then perks up after a drink.','口渴時會明顯垂下，淋水後就會挺起來。'],jobs:[J('water',7,'d'),J('mist',3,'d'),J('flower',1,'m',['Cut old flower stalks at the base','從底部剪走舊花莖']),J('feed',6,'w')]},
+{k:['Orchid (moth orchid)','蝴蝶蘭'],light:'bright',water:'topdry',humid:'high',temp:['18–29°C','18–29°C'],soil:['Orchid bark mix, never regular soil','蘭花專用樹皮，不要用普通泥'],feed:['Weak orchid feed every 2 weeks','每兩星期施少量蘭花肥'],pets:'safe',tip:['Soak the pot for 10 minutes, then let it drain fully. Never leave it sitting in water.','把花盆浸水 10 分鐘，然後完全瀝乾。不要讓它一直泡在水裡。'],jobs:[J('water',10,'d',['Soak 10 minutes, drain well','浸 10 分鐘，瀝乾']),J('feed',2,'w'),J('repot',24,'m',['After flowering, fresh bark','開花後換新樹皮'])]},
+{k:['ZZ plant','金錢樹（雪鐵芋）'],light:'low',water:'dry',humid:'normal',temp:['15–26°C','15–26°C'],soil:['Well-draining potting mix','疏水的培養土'],feed:['Two or three times a year','每年兩至三次'],pets:'toxic',tip:['Stores water in its roots. Forgetting it is better than overwatering.','根部會儲水。忘記淋水比淋太多好。'],jobs:[J('water',3,'w'),J('clean',1,'m')]},
+{k:['Spider plant','吊蘭'],light:'bright',water:'topdry',humid:'normal',temp:['13–27°C','13–27°C'],soil:['Ordinary potting mix','一般培養土'],feed:['Once a month in spring and summer','春夏每月一次'],pets:'safe',tip:['Brown tips are often from tap water. Rainwater helps.','葉尖變啡通常是因為自來水，用雨水會好些。'],jobs:[J('water',7,'d'),J('prune',3,'m',['Snip off or pot up the baby plants','剪走或另外種植小苗'])]},
+{k:['Aloe vera','蘆薈'],light:'full',water:'dry',humid:'dry',temp:['13–27°C','13–27°C'],soil:['Cactus mix with grit','加沙石的仙人掌泥'],feed:['Once or twice in summer','夏天一至兩次'],pets:'toxic',tip:['Needs a sunny window. Thin, floppy leaves mean not enough light.','需要向陽的窗邊。葉子又薄又軟表示光線不足。'],jobs:[J('water',3,'w'),J('turn',1,'m')]},
+{k:['Succulents and cacti','多肉植物和仙人掌'],light:'full',water:'dry',humid:'dry',temp:['10–30°C','10–30°C'],soil:['Cactus mix','仙人掌泥'],feed:['Once a month in summer, half strength','夏天每月一次，用一半濃度'],pets:'unsure',tip:['Water deeply, then wait until bone dry. Much less in winter.','一次淋透，然後等完全乾透。冬天要少淋很多。'],jobs:[J('water',2,'w'),J('turn',2,'w',['So they grow straight','令它們長得直'])]},
+{k:['Jade plant','玉樹（燕子掌）'],light:'full',water:'dry',humid:'dry',temp:['10–24°C','10–24°C'],soil:['Cactus mix','仙人掌泥'],feed:['Every 2 months in spring and summer','春夏每兩個月一次'],pets:'toxic',tip:['Wrinkled leaves mean thirsty. Soft, mushy leaves mean too much water.','葉子起皺表示口渴；葉子軟爛表示水太多。'],jobs:[J('water',2,'w'),J('prune',12,'m',['Shape it in spring','春天修剪造型'])]},
+{k:['Fiddle leaf fig','琴葉榕'],light:'bright',water:'topdry',humid:'normal',temp:['16–24°C','16–24°C'],soil:['Well-draining indoor mix','疏水的室內植物泥'],feed:['Once a month in spring and summer','春夏每月一次'],pets:'toxic',tip:['Hates being moved. Find a bright spot and leave it there.','不喜歡被搬動。找個光猛的位置就讓它留在那裡。'],jobs:[J('water',9,'d',['When the top 5 cm of soil is dry','表面 5 厘米泥土乾了才淋']),J('clean',2,'w'),J('turn',2,'w'),J('feed',1,'m')]},
+{k:['Fern (Boston fern)','波士頓蕨'],light:'part',water:'moist',humid:'high',temp:['16–24°C','16–24°C'],soil:['Peat-rich, moisture-holding mix','保濕的泥炭泥'],feed:['Once a month in spring and summer','春夏每月一次'],pets:'safe',tip:['Never let it dry out. A bathroom is often a good home.','千萬不要讓它乾透。浴室通常是好地方。'],jobs:[J('water',3,'d'),J('mist',2,'d'),J('prune',2,'m',['Cut off brown fronds','剪走枯黃的葉'])]},
+{k:['Calathea (prayer plant)','竹芋'],light:'part',water:'moist',humid:'high',temp:['18–27°C','18–27°C'],soil:['Peat-based potting mix','泥炭培養土'],feed:['Once a month in spring and summer','春夏每月一次'],pets:'safe',tip:['Use rainwater or filtered water. Curling leaves mean the air is too dry.','用雨水或過濾水。葉子捲起表示空氣太乾。'],jobs:[J('water',7,'d',['Rainwater or filtered water','用雨水或過濾水']),J('mist',2,'d')]},
+{k:['Rose','玫瑰'],light:'full',water:'moist',humid:'normal',temp:['Outdoors, hardy','戶外，耐寒'],soil:['Rich soil with compost','加了堆肥的肥沃泥土'],feed:['Rose feed once a month, spring to late summer','春天至夏末每月施一次玫瑰肥'],pets:'safe',tip:['At least 6 hours of sun. Water the soil, not the leaves.','每天最少 6 小時陽光。淋泥土，不要淋葉子。'],jobs:[J('water',4,'d',['Deep watering at the base','在根部淋透']),J('flower',1,'w',['Snip off faded flowers','剪走凋謝的花']),J('feed',1,'m'),J('prune',12,'m',['Hard prune in late winter','冬末大幅修剪'])]},
+{k:['Tomato','番茄'],light:'full',water:'moist',humid:'normal',temp:['18–29°C','18–29°C'],soil:['Rich compost or grow bag','肥沃堆肥或種植袋'],feed:['Tomato feed every week once flowers appear','開花後每星期施一次番茄肥'],pets:'toxic',tip:['Water at the same time every day to stop the fruit splitting.','每天同一時間淋水，可以防止果實爆裂。'],jobs:[J('water',1,'d'),J('feed',1,'w'),J('prune',1,'w',['Pinch out side shoots','摘走側芽']),J('other',1,'w',['Tie the stem to its stake','把莖綁在支架上'])]},
+{k:['Basil and herbs','羅勒和香草'],light:'full',water:'moist',humid:'normal',temp:['18–27°C','18–27°C'],soil:['Ordinary potting mix','一般培養土'],feed:['Once a month, weak','每月一次，稀釋使用'],pets:'safe',tip:['Pinch the tops often so it grows bushy, and pick off flower buds.','經常摘頂芽令它更茂密，並摘走花蕾。'],jobs:[J('water',2,'d'),J('prune',1,'w',['Pinch out the tops','摘走頂芽'])]},
+{k:['Lemon or citrus tree','檸檬或柑橘樹'],light:'full',water:'topdry',humid:'normal',temp:['13–29°C, frost-free','13–29°C，不可結霜'],soil:['Citrus or ericaceous mix','柑橘泥或酸性泥'],feed:['Citrus feed every month','每月施一次柑橘肥'],pets:'toxic',tip:['Bring it indoors before the first frost. Leaf drop often means a sudden change.','第一次結霜前搬入室內。落葉通常是環境突然改變。'],jobs:[J('water',7,'d'),J('feed',1,'m'),J('bugs',2,'w',['Look under the leaves','檢查葉底'])]}
+];
+const presetNote=['General guide only. Check the plant label or a garden centre for your exact plant.','只是一般指引。請查看植物標籤或問花店，了解你的植物。'];
+/* Phrase book: text that came from a preset (or a common phrase) shows in the chosen language. */
+const PH={};
+const addPh=p=>{if(p&&p[0]&&p[1]){PH[p[0]]=p;PH[p[1]]=p}};
+PRESETS.forEach(p=>{['k','temp','soil','feed','tip'].forEach(f=>addPh(p[f]));p.jobs.forEach(j=>addPh(j.note))});
+[['Living room window','客廳窗邊'],['Bedroom windowsill','睡房窗台'],['Kitchen','廚房'],['Balcony','露台'],['Bathroom','浴室'],['Garden','花園'],
+ ['New leaf unfurling!','長出新葉了！'],['Moved to the living room window for more light','搬到客廳窗邊，多些光線'],['Cut off one yellow leaf at the base','從底部剪走一塊黃葉'],
+ ['Fresh bark, roots look healthy','換了新樹皮，根部健康'],['Three flowers open','開了三朵花'],['A present from Auntie May','May 姨送的禮物'],['Bought at the garden centre','在花店買的'],
+ ['Do not water when flowers are open in cold weather','天冷開花時不要淋太多水']].forEach(addPh);
+const PLACES=[['Living room','客廳'],['Living room window','客廳窗邊'],['Kitchen','廚房'],['Kitchen windowsill','廚房窗台'],['Dining room','飯廳'],['Bedroom','睡房'],['Bedroom windowsill','睡房窗台'],['Bathroom','浴室'],['Study / office','書房'],['Hallway','走廊'],['Balcony','露台'],['Front garden','前花園'],['Back garden','後花園'],['Garden','花園'],['Greenhouse','溫室'],['Conservatory','玻璃房']];
+PLACES.forEach(addPh);
+const QUICK=[['Looks healthy','看起來很健康'],['New leaf coming','長出新葉'],['Flowering','開花了'],['Yellow leaves','有黃葉'],['Brown tips','葉尖變啡'],['Drooping','葉子下垂'],['Bugs spotted','發現害蟲'],['Soil was very dry','泥土很乾'],['Soil still wet','泥土仍然濕']];
+QUICK.forEach(addPh);
+const uniq=(f,extra=[])=>{const seen=new Set(),out=[];[...PRESETS.map(p=>p[f]),...extra].forEach(x=>{if(!seen.has(x[0])){seen.add(x[0]);out.push(x)}});return out};
+const OPTS={
+ place:()=>PLACES,
+ kind:()=>PRESETS.map(p=>p.k),
+ temp:()=>uniq('temp',[['Normal room temperature','一般室溫']]).sort((a,b)=>a[0].localeCompare(b[0])),
+ soil:()=>uniq('soil'),
+ feed:()=>uniq('feed',[['No feeding needed','不需要施肥']])
+};
+addPh(['Normal room temperature','一般室溫']);addPh(['No feeding needed','不需要施肥']);
+const tx=s=>{const p=PH[s];return p?p[lang==='zh'?1:0]:(s||'')};
+
+/* ---------- storage ---------- */
+let plants=[], mode='loading', db=null, assets=null, loaded=false, readOnly=false, statusKey='Opening your notebook…';
+const S={view:'home',id:null,draft:null};
+let roomSel='';
+const statusEl=$('#status');
+const setStatus=k=>{statusKey=k;statusEl.textContent=t(k)};
+
+const Local={
+  db:null,
+  open(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open('plantNotebook',1)}catch(e){return rej(e)}
+    r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('plants',{keyPath:'id'});d.createObjectStore('photos',{keyPath:'id'})};
+    r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error)})},
+  tx(store,mode,fn){return new Promise((res,rej)=>{const x=this.db.transaction(store,mode);const s=x.objectStore(store);const q=fn(s);x.oncomplete=()=>res(q&&q.result);x.onerror=()=>rej(x.error)})},
+  async all(){return await this.tx('plants','readonly',s=>s.getAll())||[]},
+  put(p){return this.tx('plants','readwrite',s=>s.put(p))},
+  del(id){return this.tx('plants','readwrite',s=>s.delete(id))},
+  putPhoto(id,blob){return this.tx('photos','readwrite',s=>s.put({id,blob}))},
+  getPhoto(id){return this.tx('photos','readonly',s=>s.get(id))}
+};
+const urlCache={};
+async function photoUrl(id){
+  if(!id)return '';
+  if(!id.startsWith('l-'))return '/_blob/'+encodeURIComponent(id);
+  if(urlCache[id])return urlCache[id];
+  try{const r=await Local.getPhoto(id);if(r&&r.blob)return urlCache[id]=URL.createObjectURL(r.blob)}catch(e){}
+  return '';
+}
+function hydrate(root=document){
+  root.querySelectorAll('img[data-ph]').forEach(async img=>{const u=await photoUrl(img.dataset.ph);if(u)img.src=u;});
+}
+async function savePhotoFile(file){
+  const blob=await shrink(file);
+  if(mode==='cloud'){
+    if(!assets)throw new Error(t('Photos can only be added by people who can edit this notebook.'));
+    const r=await assets.upload(blob);return r.id;
+  }
+  const id='l-'+uid();await Local.putPhoto(id,blob);return id;
+}
+async function shrink(file){
+  try{
+    const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+    const max=1600,k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85));
+  }catch(e){return file}
+}
+const queues={};
+function savePlant(p){
+  p=JSON.parse(JSON.stringify(p));
+  p.updated=new Date().toISOString();
+  if(p.log&&p.log.length>400)p.log=p.log.slice(-400);
+  const i=plants.findIndex(x=>x.id===p.id);if(i>=0)plants[i]=p;else plants.push(p);
+  const run=async()=>{
+    if(mode==='cloud'){const{id,...body}=p;await db.collection('plants').doc(id).set(body)}
+    else if(mode==='local')await Local.put(p);
+  };
+  queues[p.id]=(queues[p.id]||Promise.resolve()).then(run).catch(e=>{
+    if(e&&e.code==='invalid_argument'){readOnly=true;showToast(t('You can look at this notebook but not change it.'))}
+    else showToast(t('Could not save. Please try again.')+' ('+(e&&e.message||e)+')');
+  });
+  return queues[p.id];
+}
+async function removePlant(id){
+  plants=plants.filter(p=>p.id!==id);
+  try{if(mode==='cloud')await db.collection('plants').doc(id).delete();else if(mode==='local')await Local.del(id)}
+  catch(e){showToast(t('Could not delete. Please try again.'))}
+}
+
+async function boot(){
+  let got=null;
+  if(window.claude&&typeof window.claude.use==='function'){
+    try{got=await Promise.race([window.claude.use('db'),sleep(25000).then(()=>null)])}catch(e){got=null}
+  }
+  if(got){
+    db=got;mode='cloud';
+    try{assets=await Promise.race([window.claude.use('assets'),sleep(15000).then(()=>null)])}catch(e){assets=null}
+    let timer=setTimeout(()=>{if(!loaded)setStatus('Can’t reach your notebook yet. Check the internet connection.')},10000);
+    db.collection('plants').onSnapshot(snap=>{
+      plants=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));
+      if(!snap.metadata.fromCache){loaded=true;clearTimeout(timer);setStatus('Saved online. Open this page on any device to see your plants.')}
+      else if(!loaded)setStatus('Showing your last saved copy…');
+      loaded=loaded||snap.size>0;
+      maybeRender();
+    },err=>{clearTimeout(timer);loaded=true;setStatus('Your notebook can’t be reached right now. Changes may not save.');maybeRender()});
+    return;
+  }
+  try{await Local.open();mode='local';plants=await Local.all();setStatus('Saved on this device and this browser only.')}
+  catch(e){mode='memory';setStatus('This browser can’t save. Your changes will be lost when you close the page.')}
+  loaded=true;maybeRender();
+}
+function maybeRender(){
+  if(dlg.open)return;
+  if(S.view==='edit'&&!S.draft)return route();
+  if((S.view==='edit'||S.view==='add')&&$('#f-name'))return; // never rebuild a form being filled in
+  if(S.view==='plants'&&document.activeElement&&document.activeElement.id==='q'){paintGrid();paintTabs();return}
+  render();
+}
+
+/* ---------- text size and language ---------- */
+const SIZES=[18,20,23,26,30];
+let sz=1;try{const v=Number(localStorage.getItem('pn-size'));if(v>=0&&v<SIZES.length)sz=v}catch(e){}
+const applySize=()=>document.documentElement.style.setProperty('--fs',SIZES[sz]+'px');
+applySize();
+$('#bigger').onclick=()=>{sz=Math.min(SIZES.length-1,sz+1);applySize();try{localStorage.setItem('pn-size',sz)}catch(e){}};
+$('#smaller').onclick=()=>{sz=Math.max(0,sz-1);applySize();try{localStorage.setItem('pn-size',sz)}catch(e){}};
+function paintTabs(){
+  const tb=$('#tabs');if(!tb)return;
+  const form=S.view==='edit'||S.view==='add';tb.hidden=form;document.body.classList.toggle('hastabs',!form);
+  const cur=S.view==='plant'?'plants':S.view;
+  [['home','Today'],['plants','My plants'],['soon','Coming up'],['add','Add a plant']].forEach(([v,l])=>{const el=$('#t-'+v);el.querySelector('span').textContent=t(l);if(cur===v)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+  const td=today(),n=allJobs().filter(x=>x.j.next<=td).length,hb=$('#t-home');let bd=hb.querySelector('.badge');
+  if(n){if(!bd){bd=document.createElement('b');bd.className='badge';hb.appendChild(bd)}bd.textContent=n>99?'99+':n}else if(bd)bd.remove();
+}
+function applyLang(){
+  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
+  $('#title').textContent=t('My plant notebook');
+  document.title=t('My plant notebook');
+  $('#sizeLbl').textContent=t('Text size');
+  $('#smaller').setAttribute('aria-label',t('Smaller text'));$('#bigger').setAttribute('aria-label',t('Bigger text'));
+  const lb=$('#lang');lb.textContent=lang==='zh'?'English':'中文';lb.lang=lang==='zh'?'en':'zh-Hant';
+  lb.setAttribute('aria-label',lang==='zh'?'Switch to English':'切換到中文');
+  $('#toastUndo').textContent=t('Undo');
+  statusEl.textContent=t(statusKey);
+  paintTabs();
+}
+applyLang();
+$('#lang').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('pn-lang',lang)}catch(e){};applyLang();if(dlg.open)closeDlg();render()};
+
+/* ---------- routing ---------- */
+function go(view,id){
+  const h=view==='home'?'':view==='plant'?'plant-'+id:view==='edit'?'edit-'+id:view==='plants'?'plants':view==='soon'?'soon':'add';
+  if(location.hash.slice(1)===h){route();return}
+  if(h)location.hash=h;else{history.pushState(null,'',location.pathname+location.search);route()}
+}
+function route(){
+  const h=location.hash.slice(1);
+  let v='home',id=null;
+  if(h.startsWith('plant-')){v='plant';id=h.slice(6)}
+  else if(h.startsWith('edit-')){v='edit';id=h.slice(5)}
+  else if(h==='add')v='add';
+  else if(h==='plants')v='plants';
+  else if(h==='soon')v='soon';
+  if(v!=='edit'&&v!=='add')S.draft=null;
+  else if(!S.draft||S.draft._for!==(id||'new')){
+    const base=v==='edit'?plants.find(p=>p.id===id):null;
+    if(v==='edit'&&!base){if(loaded)v='home';S.draft=null}
+    else S.draft=base?Object.assign(JSON.parse(JSON.stringify(base)),{_for:id}):newPlant();
+  }
+  S.view=v;S.id=id;render();paintTabs();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('popstate',route);
+$('#home').onclick=()=>go('home');
+function newPlant(){return{_for:'new',id:uid(),name:'',kind:'',place:'',photo:'',planted:'',moved:'',repotted:'',light:'',water:'',humid:'',pets:'',temp:'',soil:'',feed:'',tip:'',notes:'',jobs:[],log:[]}}
+
+/* ---------- rendering ---------- */
+const app=$('#app');
+const pname=p=>tx(p.name)||t('My plant');
+const exTag=p=>p.example?` <span class="tag">${esc(t('Example'))}</span>`:'';
+function render(){
+  setTimeout(paintTabs,0);
+  plants.forEach(p=>{if(p.tr&&typeof p.tr==='object')Object.entries(p.tr).forEach(([a,b])=>{if(typeof b==='string')addPh([a,b])})});
+  if(!loaded){app.innerHTML=`<p class="note">${esc(t('Opening your notebook…'))}</p>`;return}
+  if(S.view==='plant')return renderPlant();
+  if(S.view==='edit'||S.view==='add')return renderEdit();
+  if(S.view==='plants')return renderPlants();
+  if(S.view==='soon')return renderSoon();
+  renderHome();
+}
+function allJobs(){
+  const out=[];
+  plants.forEach(p=>(p.jobs||[]).forEach(j=>{if(okDate(j.next))out.push({p,j})}));
+  return out.sort((a,b)=>a.j.next<b.j.next?-1:a.j.next>b.j.next?1:0);
+}
+const PAGE=12,DUECAP=12;
+let plantPage=1,soonDays=7,showAllDue=false,plantQ='';
+const jobRow=({p,j},td)=>{const late=j.next<td;return`<li class="job${late?' late':''}">
+      <button class="th" data-act="open" data-p="${esc(p.id)}" aria-label="${esc(pname(p))}">${p.photo?`<img class="th" data-ph="${esc(p.photo)}" alt="" loading="lazy">`:ic('leaf')}</button>
+      <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(pname(p))}${p.place?' · '+esc(tx(p.place)):''}</span>${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc(when(j.next))}</span></div>
+      <button class="btn ok" data-act="done" data-p="${esc(p.id)}" data-j="${esc(j.id)}">${ic('check')}${esc(t('Done'))}</button></li>`};
+function renderHome(){
+  const td=today(),js=allJobs();
+  const due=js.filter(x=>x.j.next<=td);
+  const nextFew=js.filter(x=>x.j.next>td&&diff(x.j.next,td)<=7).length;
+  let h='';
+  if(readOnly)h+=`<p class="warn">${esc(t('You can look at this notebook but not change it.'))}</p>`;
+  h+=`<h2 style="margin-top:12px">${ic('check')}${esc(t('Jobs for today'))}${due.length?` <span class="count">${due.length}</span>`:''}</h2>`;
+  if(!plants.length){
+    h+=`<div class="empty">${ic('leaf')}<p><b>${esc(t('Your notebook is empty.'))}</b></p><p class="muted">${esc(t('Press “Add a new plant” to start. You can pick from common plants and the care is filled in for you.'))}</p><button class="btn main big" data-act="add">${ic('plus')}${esc(t('Add a new plant'))}</button></div>`;
+  }else if(!due.length)h+=`<p class="note">${esc(t('Nothing to do today. Enjoy your plants!'))}</p>`;
+  else{
+    const shown=showAllDue?due:due.slice(0,DUECAP);
+    h+='<ul class="jobs">'+shown.map(x=>jobRow(x,td)).join('')+'</ul>';
+    if(due.length>shown.length)h+=`<div class="row more"><button class="btn" data-act="alldue">${esc(tf('Show all {n} jobs','顯示全部 {n} 件事',{n:due.length}))}</button></div>`;
+  }
+  if(nextFew)h+=`<div class="row more"><button class="btn quiet" data-act="tab" data-v="soon">${ic('cal')}${esc(tf('{n} more jobs this week','本星期還有 {n} 件事',{n:nextFew}))}</button></div>`;
+  h+=weatherCard();
+  app.innerHTML=h;hydrate(app);
+  loadWeather();
+}
+function renderPlants(){
+  let h=`<h2 style="margin-top:12px">${ic('leaf')}${esc(t('My plants'))}${plants.length?` <span class="count">${plants.length}</span>`:''}</h2>`;
+  if(!plants.length){app.innerHTML=h+`<div class="empty">${ic('leaf')}<p><b>${esc(t('Your notebook is empty.'))}</b></p><button class="btn main big" data-act="add">${ic('plus')}${esc(t('Add a new plant'))}</button></div>`;return}
+  const rooms=[...new Set(plants.map(p=>p.place).filter(Boolean))].sort((a,b)=>tx(a).localeCompare(tx(b)));
+  if(roomSel&&!rooms.includes(roomSel))roomSel='';
+  if(rooms.length>5)h+=`<div class="search"><label class="f" for="room">${esc(t('Show plants in'))}</label><select id="room"><option value="">${esc(t('Everywhere'))} (${plants.length})</option>${rooms.map(r=>`<option value="${esc(r)}"${r===roomSel?' selected':''}>${esc(tx(r))} (${plants.filter(p=>p.place===r).length})</option>`).join('')}</select></div>`;
+  else if(rooms.length>1)h+=`<div class="chips rooms" role="group" aria-label="${esc(t('Show plants in'))}"><button type="button" class="chip" data-room="" aria-pressed="${!roomSel}">${esc(t('Everywhere'))}</button>${rooms.map(r=>`<button type="button" class="chip" data-room="${esc(r)}" aria-pressed="${r===roomSel}">${esc(tx(r))} <span class="n">${plants.filter(p=>p.place===r).length}</span></button>`).join('')}</div>`;
+  if(plants.length>6)h+=`<div class="search"><label class="f" for="q">${esc(t('Find a plant'))}</label><input type="text" id="q" placeholder="${esc(t('Type a name'))}" value="${esc(plantQ)}"></div>`;
+  h+='<div id="pgrid"></div>';
+  app.innerHTML=h;
+  paintGrid();
+  const q=$('#q');if(q)q.oninput=()=>{plantQ=q.value;plantPage=1;paintGrid()};
+  const rm=$('#room');if(rm)rm.onchange=()=>{roomSel=rm.value;plantPage=1;paintGrid()};
+}
+function paintGrid(){
+  const box=$('#pgrid');if(!box)return;
+  const q=plantQ.trim().toLowerCase();
+  const list=plants.filter(p=>!roomSel||p.place===roomSel).filter(p=>!q||(p.name+' '+pname(p)+' '+p.kind+' '+tx(p.kind)+' '+p.place+' '+tx(p.place)).toLowerCase().includes(q)).sort((a,b)=>pname(a).localeCompare(pname(b)));
+  if(!list.length){box.innerHTML=`<p class="muted">${esc(t('No plant matches that name.'))}</p>`;return}
+  const pages=Math.ceil(list.length/PAGE);plantPage=Math.min(Math.max(1,plantPage),pages);
+  const slice=list.slice((plantPage-1)*PAGE,plantPage*PAGE);
+  let h='<div class="grid">'+slice.map(p=>{const nx=(p.jobs||[]).filter(j=>okDate(j.next)).sort((a,b)=>a.next<b.next?-1:1)[0];
+    const kind=tx(p.kind)!==pname(p)?tx(p.kind):'';
+    return`<button class="pc" data-act="open" data-p="${esc(p.id)}">${p.photo?`<img class="ph" data-ph="${esc(p.photo)}" alt="" loading="lazy">`:`<span class="ph">${ic('leaf')}</span>`}
+    <span class="tx"><span class="nm">${esc(pname(p))}</span>${exTag(p)}<br><span class="muted">${esc(kind)}${p.place?(kind?' · ':'')+esc(tx(p.place)):''}</span>${nx?`<br><span>${esc(lang==='zh'?'下次：'+jobName(nx)+'（'+whenIn(nx.next)+'）':'Next: '+jobName(nx)+' '+whenIn(nx.next))}</span>`:''}</span></button>`}).join('')+'</div>';
+  if(pages>1)h+=`<nav class="pager" aria-label="${esc(t('Pages'))}"><button class="btn" data-act="pg" data-d="-1" ${plantPage===1?'disabled':''}>${ic('back')}${esc(t('Back'))}</button><span>${esc(tf('Page {a} of {b}','第 {a} 頁，共 {b} 頁',{a:plantPage,b:pages}))}</span><button class="btn" data-act="pg" data-d="1" ${plantPage===pages?'disabled':''}>${esc(t('Next'))}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></nav>`;
+  box.innerHTML=h;hydrate(box);
+}
+function renderSoon(){
+  const td=today(),js=allJobs().filter(x=>x.j.next>td&&diff(x.j.next,td)<=soonDays);
+  let h=`<h2 style="margin-top:12px">${ic('cal')}${esc(t('Coming up'))}</h2>`;
+  if(!js.length)h+=`<p class="note">${esc(tf('Nothing planned in the next {n} days.','未來 {n} 天沒有要做的事。',{n:soonDays}))}</p>`;
+  else{
+    const by={};js.forEach(x=>(by[x.j.next]=by[x.j.next]||[]).push(x));
+    h+=Object.keys(by).sort().map(d=>`<h3 class="day">${esc(when(d))}${diff(d,td)<7?` <span class="muted" style="font-weight:400">${esc(nice(d))}</span>`:''}</h3><ul class="soon">`+by[d].map(({p,j})=>`<li><a class="sl" href="#plant-${esc(p.id)}">${bigIc(j.type,1)}<span><b>${esc(jobName(j))}</b><br>${esc(pname(p))}${p.place?' · '+esc(tx(p.place)):''}</span></a></li>`).join('')+'</ul>').join('');
+  }
+  if(soonDays<60)h+=`<div class="row more"><button class="btn" data-act="moredays">${esc(tf('Show the next {n} days','顯示未來 {n} 天',{n:soonDays===7?30:60}))}</button></div>`;
+  app.innerHTML=h;
+}
+function lastOf(p,type){const l=(p.log||[]).filter(e=>e.type===type&&okDate(e.date)).map(e=>e.date).sort();return l[l.length-1]||''}
+function renderPlant(){
+  const p=plants.find(x=>x.id===S.id);
+  if(!p){app.innerHTML=`<button class="btn quiet back" data-act="tab" data-v="plants">${ic('back')}${esc(t('All my plants'))}</button><p class="note">${esc(t('This plant isn’t in the notebook any more.'))}</p>`;return}
+  const td=today(),kind=tx(p.kind)!==pname(p)?tx(p.kind):'';
+  let h=`<button class="btn quiet back" data-act="tab" data-v="plants">${ic('back')}${esc(t('All my plants'))}</button>`;
+  h+=`<div class="hero"><div>${p.photo?`<button class="ph" data-act="view" data-ph="${esc(p.photo)}" aria-label="${esc(t('See photo bigger'))}" style="overflow:hidden"><img class="ph" data-ph="${esc(p.photo)}" alt="${esc(t('Photo of')+' '+pname(p))}"></button>`:`<div class="ph">${ic('leaf')}</div>`}</div>
+  <div><h2>${esc(pname(p))}${exTag(p)}</h2>${kind?`<p class="muted" style="font-size:1.1rem">${esc(kind)}</p>`:''}${p.place?`<p>${ic('place')} ${esc(t('Lives in:'))} <b>${esc(tx(p.place))}</b></p>`:''}
+  ${p.tip?`<p class="note"><b>${esc(t('Good to know:'))}</b> ${esc(tx(p.tip))}</p>`:''}
+  <div class="row" style="margin-top:14px"><button class="btn main" data-act="log">${ic('check')}${esc(t('I did a job'))}</button>
+  <button class="btn" data-act="sick">${ic('help')}${esc(t('Something looks wrong'))}</button>
+  <span class="btn filebtn">${ic('camera')}${esc(t('Add photos'))}<input type="file" accept="image/*" multiple id="addPhoto" aria-label="${esc(t('Add photos'))}"></span></div></div></div>`;
+  h+=albumBlock(p);
+  const jobs=(p.jobs||[]).slice().sort((a,b)=>(a.next||'9')<(b.next||'9')?-1:1);
+  h+=`<h2>${ic('cal')}${esc(t('Jobs for this plant'))}</h2>`;
+  h+=jobs.length?'<ul class="jobs">'+jobs.map(j=>{const late=okDate(j.next)&&j.next<td,due=okDate(j.next)&&j.next<=td;return`<li class="job${late?' late':''}">
+    <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(howOften(j))}${j.last?(lang==='zh'?' · 上次：'+ago(j.last):' · last done '+ago(j.last)):''}</span>${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc((lang==='zh'?'下次：':'Next: ')+when(j.next))}</span></div>
+    <div class="row"><button class="btn sm quiet" data-act="editjob" data-j="${esc(j.id)}">${ic('pencil')}${esc(t('Change'))}</button><button class="btn ${due?'ok':''}" data-act="done" data-p="${esc(p.id)}" data-j="${esc(j.id)}">${ic('check')}${esc(t('Done'))}</button></div></li>`}).join('')+'</ul>':`<p class="muted">${esc(t('No jobs yet. Add one so you get a reminder on the home page.'))}</p>`;
+  h+=`<div class="row" style="margin-top:12px"><button class="btn" data-act="newjob">${ic('plus')}${esc(t('Add a job'))}</button></div>`;
+  const facts=[['sun','Sunlight',choiceLabel('light',p.light)],['drop','Water',choiceLabel('water',p.water)],['humid','Air moisture',choiceLabel('humid',p.humid)],['temp','Temperature',tx(p.temp)],['soil','Soil',tx(p.soil)],['food','Feeding',tx(p.feed)],['paw','Pets and children',choiceLabel('pets',p.pets)]].filter(f=>f[2]);
+  h+=`<h2>${ic('sun')}${esc(t('What it likes'))}</h2>`;
+  h+=facts.length?'<div class="facts">'+facts.map(f=>`<div class="fact">${ic(f[0])}<div><small>${esc(t(f[1]))}</small><span>${esc(f[2])}</span></div></div>`).join('')+'</div>':`<p class="muted">${esc(t('Nothing written yet. Press “Change plant details” below to add it.'))}</p>`;
+  const moved=[p.moved,lastOf(p,'move')].filter(okDate).sort().pop();
+  const repot=[p.repotted,lastOf(p,'repot')].filter(okDate).sort().pop();
+  const dates=[['Planted or bought',p.planted],['Last moved',moved],['Soil last changed',repot],['Last watered',lastOf(p,'water')],['Last fed',lastOf(p,'feed')],['Last pruned',lastOf(p,'prune')]];
+  h+=`<h2>${ic('cal')}${esc(t('Important dates'))}</h2><ul class="dates">`+dates.map(d=>`<li><span>${esc(t(d[0]))}</span>${okDate(d[1])?`<b>${esc(nice(d[1]))} <span class="muted">(${esc(ago(d[1]))})</span></b>`:`<span class="muted">${esc(t('Not recorded'))}</span>`}</li>`).join('')+'</ul>';
+  if(p.notes)h+=`<h2>${ic('note')}${esc(t('My notes'))}</h2><p class="note" style="white-space:pre-wrap">${esc(tx(p.notes))}</p>`;
+  const log=(p.log||[]).slice().sort((a,b)=>(b.date+(b.t||0))<(a.date+(a.t||0))?-1:1);
+  h+=`<h2>${ic('note')}${esc(t('Diary'))}</h2>`;
+  h+=log.length?'<ul class="diary">'+log.map(e=>`<li>${e.photo?`<button class="dimg" data-act="view" data-ph="${esc(e.photo)}" aria-label="${esc(t('See photo bigger'))}" style="overflow:hidden"><img class="dimg" data-ph="${esc(e.photo)}" alt=""></button>`:''}
+    <div class="dt"><b>${esc(nice(e.date))}</b> <span class="muted">(${esc(ago(e.date))})</span><br><span style="display:inline-flex;gap:10px;align-items:center;margin-top:6px">${e.type==='photo'?`<span class="bi s bi-photo">${ic('camera')}</span>`:bigIc(e.type,1)}</span> ${esc(e.type==='photo'?t('Photo'):e.type==='other'?(tx(e.label)||t('Note')):JOBS[e.type]?jl(e.type):t('Note'))}${e.note?`<br>${esc(tx(e.note))}`:''}
+    <br>${e.photo&&e.photo!==p.photo?`<button class="xs" data-act="mainphoto" data-ph="${esc(e.photo)}">${esc(t('Use as main photo'))}</button>`:''}<button class="xs" data-act="dellog" data-l="${esc(e.id)}">${esc(t('Remove'))}</button></div></li>`).join('')+'</ul>':`<p class="muted">${esc(t('When you mark a job done or add a photo, it is written here with the date, so you can look back.'))}</p>`;
+  h+=`<h2>${ic('pencil')}${esc(t('Change or remove'))}</h2><div class="row"><button class="btn" data-act="edit">${ic('pencil')}${esc(t('Change plant details'))}</button><button class="btn danger" data-act="delplant">${ic('trash')}${esc(t('Remove this plant'))}</button></div>`;
+  app.innerHTML=h;hydrate(app);
+  $('#addPhoto').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addPhotosDialog(fs)};
+}
+const cur=()=>JSON.parse(JSON.stringify(plants.find(x=>x.id===S.id)));
+let albumPart='',albumFor='';
+function albumBlock(p){
+  if(albumFor!==p.id){albumFor=p.id;albumPart=''}
+  const all=albumOf(p),cnt={};all.forEach(x=>cnt[x.part]=(cnt[x.part]||0)+1);
+  if(albumPart&&!cnt[albumPart])albumPart='';
+  const list=albumPart?all.filter(x=>x.part===albumPart):all;
+  let h=`<h2 id="photos">${ic('camera')}${esc(t('Photos'))} <span class="muted" style="font-size:1rem">(${all.length})</span></h2>`;
+  if(!all.length)return h+`<p class="muted">${esc(t('No photos yet. Add the whole plant, then close-ups of the leaves, stem and flowers, so you can see every part.'))}</p>`;
+  const used=Object.keys(PARTS).filter(k=>cnt[k]);
+  if(used.length>1)h+=`<div class="chips" role="group" style="margin-bottom:14px"><button class="chip" data-act="apart" data-v="" aria-pressed="${!albumPart}">${esc(t('All'))} (${all.length})</button>`+used.map(k=>`<button class="chip" data-act="apart" data-v="${k}" aria-pressed="${albumPart===k}">${partIc(k,1)}${esc(partName(k))} (${cnt[k]})</button>`).join('')+'</div>';
+  h+=`<div class="album">`+list.map(x=>`<button class="aph" data-act="view" data-ph="${esc(x.id)}" aria-label="${esc(partName(x.part)+(x.date?', '+nice(x.date):''))}"><img data-ph="${esc(x.id)}" alt="" loading="lazy">${x.id===p.photo?`<span class="star" title="${esc(t('Main photo'))}">${ic('star')}</span>`:''}<span class="cap">${partIc(x.part,1)}<span>${esc(partName(x.part))}${x.date?`<small>${esc(nice(x.date))}</small>`:''}</span></span></button>`).join('')+'</div>';
+  return h+`<p class="hint" style="margin-top:8px">${esc(t('Tap a photo to see it big. You can zoom in and go to the next one.'))}</p>`;
+}
+function addPhotosDialog(files){
+  let part=albumOf(cur()).length?'leaf':'whole';
+  const urls=files.slice(0,12).map(f=>{try{return URL.createObjectURL(f)}catch(e){return''}});
+  const body=`<div class="album sm">${urls.map(u=>u?`<span class="aph"><img src="${esc(u)}" alt=""></span>`:'').join('')}${files.length>12?`<span class="aph more">+${files.length-12}</span>`:''}</div>
+   <label class="f">${esc(t(files.length>1?'What part of the plant is in the photo?':'What part of the plant is it?'))}</label>${partTiles('ppart',part)}
+   ${files.length>1?`<p class="hint">${esc(t('If you chose several photos, they all get this label. You can change each one later.'))}</p>`:''}
+   <label class="f" for="pnote">${esc(t('Note'))} <span class="hint">${esc(t('If you like'))}</span></label><input type="text" id="pnote" placeholder="${esc(t('For example “new leaf at the top”'))}">
+   <div class="row" style="margin-top:22px"><button type="button" class="btn quiet" data-act="close">${esc(t('Cancel'))}</button><button type="button" class="btn main" id="psave">${ic('check')}${esc(files.length>1?tf('Save {n} photos','儲存 {n} 張相片',{n:files.length}):t('Save photo'))}</button></div>`;
+  openDlg(t('Add photos'),body,()=>{
+    $('#ppart').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;part=b.dataset.v;$('#ppart').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))};
+    $('#psave').onclick=async()=>{
+      const note=$('#pnote').value.trim(),pid=S.id;closeDlg();urls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});
+      let done=0,err=null;const q=JSON.parse(JSON.stringify(plants.find(x=>x.id===pid)));q.photos=albumOf(q);q.log=q.log||[];
+      for(let i=0;i<files.length;i++){
+        showToast(files.length>1?tf('Adding photo {i} of {n}…','正在加入第 {i} 張相片（共 {n} 張）…',{i:i+1,n:files.length}):t('Adding photo…'),null);
+        try{const id=await savePhotoFile(files[i]);q.photos.unshift({id,part,date:today(),note});q.log.push({id:uid(),date:today(),t:Date.now()+i,type:'photo',photo:id,part,note});if(!q.photo)q.photo=id;done++}
+        catch(e){err=e;break}
+      }
+      if(done){await savePlant(q);albumFor=pid;albumPart='';if(S.view==='plant'&&S.id===pid)render()}
+      if(err)showToast((done?tf('{n} photos added.','已加入 {n} 張相片。',{n:done})+' ':'')+(err.message||t('Could not add the photo.')));
+      else showToast(done>1?tf('{n} photos added.','已加入 {n} 張相片。',{n:done}):t('Photo added.'));
+    };
+  });
+}
+function photoViewer(id){
+  const p=plants.find(x=>x.id===S.id);if(!p)return;
+  let all=albumOf(p);const filt=albumPart?all.filter(x=>x.part===albumPart):all;
+  let list=filt.some(x=>x.id===id)?filt:all;
+  let i=Math.max(0,list.findIndex(x=>x.id===id)),zoom=false,relabel=false;
+  const draw=()=>{
+    const x=list[i];if(!x){closeDlg();return}
+    const q=plants.find(y=>y.id===S.id)||p;
+    const body=`<div class="zw${zoom?' z':''}" id="zw"><img class="zimg" id="zimg" data-ph="${esc(x.id)}" alt="${esc(t('Photo of')+' '+pname(q)+': '+partName(x.part))}"></div>
+     <div class="vnav"><button class="btn" id="vprev" ${list.length<2?'disabled':''} aria-label="${esc(t('Previous photo'))}">${ic('back')}</button>
+      <div class="vinfo">${partIc(x.part,1)}<div><b>${esc(partName(x.part))}</b>${x.id===q.photo?` <span class="tag">${esc(t('Main photo'))}</span>`:''}<br><span class="muted">${x.date?esc(nice(x.date))+' · ':''}${esc(tf('{i} of {n}','第 {i} 張，共 {n} 張',{i:i+1,n:list.length}))}</span>${x.note?`<br>${esc(tx(x.note))}`:''}</div></div>
+      <button class="btn" id="vnext" ${list.length<2?'disabled':''} aria-label="${esc(t('Next photo'))}">${ic('fwd')}</button></div>
+     <div class="vact"><button class="btn" id="vzoom">${ic(zoom?'zoomout':'zoom')}${esc(t(zoom?'Zoom out':'Zoom in'))}</button>
+      ${x.id!==q.photo?`<button class="btn" id="vmain">${ic('star')}${esc(t('Use as main photo'))}</button>`:''}
+      <button class="btn" id="vlabel" aria-expanded="${relabel}">${ic('pencil')}${esc(t('Change label'))}</button>
+      <button class="btn danger" id="vdel">${ic('trash')}${esc(t('Remove photo'))}</button></div>
+     <div id="vparts" ${relabel?'':'hidden'}><label class="f">${esc(t('What part of the plant is it?'))}</label>${partTiles('vpart',x.part)}</div>
+     <p class="hint" style="margin-top:10px">${esc(t('Tap the photo to zoom in. Drag to look around.'))}</p>`;
+    openDlg(t('Photos'),body,()=>{
+      dlg.classList.add('wide');hydrate(dlg);
+      const move=d=>{if(list.length<2)return;i=(i+d+list.length)%list.length;zoom=false;relabel=false;draw()};
+      $('#vprev').onclick=()=>move(-1);$('#vnext').onclick=()=>move(1);
+      const zw=$('#zw'),img=$('#zimg');
+      const setZoom=(z,ev)=>{zoom=z;zw.classList.toggle('z',z);const b=$('#vzoom');b.innerHTML=ic(z?'zoomout':'zoom')+esc(t(z?'Zoom out':'Zoom in'));
+        if(z)requestAnimationFrame(()=>{let fx=.5,fy=.5;if(ev&&ev.clientX!=null){const r=zw.getBoundingClientRect();fx=(ev.clientX-r.left)/r.width;fy=(ev.clientY-r.top)/r.height}
+          zw.scrollLeft=img.offsetWidth*fx-zw.clientWidth/2;zw.scrollTop=img.offsetHeight*fy-zw.clientHeight/2})};
+      $('#vzoom').onclick=()=>setZoom(!zoom);
+      let moved=false,sx=0,sy=0,dx0=0,dy0=0,down=false;
+      img.onclick=e=>{if(moved){moved=false;return}setZoom(!zoom,e)};
+      zw.onpointerdown=e=>{if(e.pointerType!=='mouse'&&!zoom){sx=e.clientX;sy=e.clientY;down=true;return}if(!zoom)return;down=true;moved=false;sx=e.clientX;sy=e.clientY;dx0=zw.scrollLeft;dy0=zw.scrollTop};
+      zw.onpointermove=e=>{if(!down||!zoom||e.pointerType!=='mouse')return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;zw.scrollLeft=dx0-dx;zw.scrollTop=dy0-dy};
+      zw.onpointerup=e=>{if(down&&!zoom&&e.pointerType!=='mouse'){const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){moved=true;move(dx<0?1:-1)}}down=false};
+      zw.onpointercancel=()=>{down=false};
+      dlg.onkeydown=e=>{if(!$('#zw'))return;if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}};
+      const m=$('#vmain');if(m)m.onclick=async()=>{const q=cur();q.photo=x.id;await savePlant(q);showToast(t('Main photo changed.'));draw()};
+      $('#vlabel').onclick=()=>{relabel=!relabel;$('#vparts').hidden=!relabel;$('#vlabel').setAttribute('aria-expanded',relabel)};
+      $('#vpart').onclick=async e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.v;const q=cur();q.photos=albumOf(q);const o=q.photos.find(y=>y.id===x.id);if(o)o.part=k;(q.log||[]).forEach(en=>{if(en.photo===x.id)en.part=k});await savePlant(q);x.part=k;relabel=false;showToast(t('Label changed.'));draw()};
+      $('#vdel').onclick=async()=>{const q=cur(),undo=JSON.parse(JSON.stringify(q));q.photos=albumOf(q).filter(y=>y.id!==x.id);q.log=(q.log||[]).filter(en=>!(en.type==='photo'&&en.photo===x.id)).map(en=>{if(en.photo===x.id){en=Object.assign({},en);delete en.photo}return en});
+        if(q.photo===x.id)q.photo=((q.photos.find(y=>y.part==='whole')||q.photos[0])||{}).id||'';
+        await savePlant(q);list=list.filter(y=>y.id!==x.id);if(i>=list.length)i=list.length-1;
+        showToast(t('Photo removed.'),()=>{savePlant(undo);render()});if(list.length)draw();else closeDlg()};
+    });
+  };
+  draw();
+}
+
+/* ---------- edit / add form ---------- */
+function chipRow(k){return`<div class="chips" role="group">`+CHOICES[k].map(c=>`<button type="button" class="chip" data-chip="${k}" data-v="${c[0]}" aria-pressed="${S.draft[k]===c[0]}">${esc(c[lang==='zh'?2:1])}</button>`).join('')+'</div>'}
+function pick(f,label,hint=''){
+  const cur=S.draft[f]||'';
+  let opts=OPTS[f]().map(o=>o[0]);
+  if(f==='place')plants.forEach(p=>{if(p.place&&!opts.includes(p.place)&&!PH[p.place])opts.push(p.place)});
+  const known=!cur||opts.includes(cur)||(PH[cur]&&opts.includes(PH[cur][0]));
+  const val=PH[cur]?PH[cur][0]:cur;
+  if(cur&&!known)opts.push(cur);
+  return`<label class="f" for="f-${f}">${esc(t(label))}${hint?`<span class="hint">${esc(t(hint))}</span>`:''}</label>
+  <select id="f-${f}" data-pick="${f}"><option value="">${esc(t('Choose…'))}</option>${opts.map(o=>`<option value="${esc(o)}"${o===val?' selected':''}>${esc(tx(o))}</option>`).join('')}<option value="__other">${esc(t('Something else (type it)'))}</option></select>
+  <input type="text" id="f-${f}-own" class="own" data-own="${f}" placeholder="${esc(t('Type it here'))}" hidden aria-label="${esc(t(label))}">`;
+}
+function field(f,label,hint='',type='text'){
+  const v=['kind','temp','soil','feed','tip','place','name','notes'].includes(f)?tx(S.draft[f]):S.draft[f];
+  return`<label class="f" for="f-${f}">${esc(t(label))}${hint?`<span class="hint">${esc(t(hint))}</span>`:''}</label>`+(type==='area'?`<textarea id="f-${f}" data-f="${f}">${esc(v)}</textarea>`:`<input type="${type}" id="f-${f}" data-f="${f}" value="${esc(v)}">`)}
+function renderEdit(){
+  if(!S.draft){app.innerHTML=`<p class="note">${esc(t('Opening…'))}</p>`;return}
+  const d=S.draft,isNew=S.view==='add';
+  let h=`<button class="btn quiet back" data-act="cancel">${ic('back')}${esc(t(isNew?'Back without saving':'Back without changing'))}</button>`;
+  h+=`<h2 style="font-size:1.8rem;margin-top:8px">${isNew?esc(t('Add a new plant')):esc((lang==='zh'?'更改：':'Change ')+(tx(d.name)||t('My plant')))}</h2>`;
+  const photoBlock=`<div class="photoPick">${d.photo?`<img data-ph="${esc(d.photo)}" alt="${esc(t('Plant photo'))}">`:`<span class="ph0">${ic('camera')}</span>`}<span class="btn filebtn">${ic('camera')}${esc(t(d.photo?'Change photo':'Take or choose a photo'))}<input type="file" accept="image/*" id="photoIn" aria-label="${esc(t('Take or choose a photo'))}"></span></div><div id="idbox"></div>`;
+  if(isNew){
+    h+=`<h3>${esc(t('1. Take a photo of your plant'))}</h3><p class="muted">${esc(t('We will try to work out what plant it is and fill in its care for you.'))}</p>`+photoBlock;
+    h+=`<h3 style="margin-top:30px">${esc(t('2. What kind of plant is it?'))}</h3><p class="muted">${esc(t('Pick one and its care is filled in for you. You can change anything afterwards.'))}</p><div class="presets">`+
+      PRESETS.map((p,i)=>`<button type="button" class="preset" data-act="preset" data-i="${i}" aria-pressed="${p.k.includes(d.kind)}">${esc(L2(p.k))}<small>${esc(choiceLabel('light',p.light))}</small></button>`).join('')+
+      `<button type="button" class="preset" data-act="preset" data-i="-1" aria-pressed="${d._other?'true':'false'}">${esc(t('Something else'))}<small>${esc(t('I’ll fill it in myself'))}</small></button></div>`;
+    if(d._preset)h+=`<p class="note">${esc(L2(presetNote))}</p>`;
+    h+=`<h3>${esc(t('3. About your plant'))}</h3>`;
+  }else h+=`<label class="f">${esc(t('Photo'))}</label>`+photoBlock;
+  h+=field('name','What do you call it?','For example “Big monstera” or “Kitchen basil”');
+  h+=pick('kind','What type of plant is it?');
+  h+=pick('place','Where does it live?');
+  h+=field('planted','Date planted or bought','','date');
+  h+=field('moved','Date last moved','','date');
+  h+=field('repotted','Date soil last changed / repotted','','date');
+  h+=`<h3 style="margin-top:34px">${isNew?'4. ':''}${esc(t('What it likes'))}</h3>`;
+  h+=`<label class="f">${ic('sun')} ${esc(t('Sunlight'))}</label>`+chipRow('light');
+  h+=`<label class="f">${ic('drop')} ${esc(t('Water'))}</label>`+chipRow('water');
+  h+=`<label class="f">${ic('humid')} ${esc(t('Air moisture'))}</label>`+chipRow('humid');
+  h+=pick('temp','Temperature it likes');
+  h+=pick('soil','Soil');
+  h+=pick('feed','Feeding (fertiliser)');
+  h+=`<label class="f">${ic('paw')} ${esc(t('Safe for pets and children?'))}</label>`+chipRow('pets');
+  h+=field('tip','Good to know','A tip to remember about this plant','area');
+  h+=field('notes','My notes','Anything else: where you bought it, who gave it to you…','area');
+  h+=`<h3 style="margin-top:34px">${isNew?'5. ':''}${esc(t('Jobs and reminders'))}</h3><p class="muted">${esc(t('These show up on the home page on the day they are due.'))}</p><div id="ejobs">`+editJobs()+'</div>';
+  h+=`<button type="button" class="btn" data-act="newjob">${ic('plus')}${esc(t('Add a job'))}</button>`;
+  h+=`<div class="savebar"><div class="in"><button class="btn quiet" data-act="cancel">${esc(t('Cancel'))}</button><button class="btn main" data-act="save">${ic('check')}${esc(t('Save plant'))}</button></div></div>`;
+  app.innerHTML=h;hydrate(app);
+  app.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{S.draft[el.dataset.f]=el.value}));
+  app.querySelectorAll('[data-pick]').forEach(sel=>sel.addEventListener('change',()=>{
+    const f=sel.dataset.pick,own=$('#f-'+f+'-own');
+    if(sel.value==='__other'){own.hidden=false;own.value='';S.draft[f]='';own.focus()}
+    else{own.hidden=true;S.draft[f]=sel.value}
+  }));
+  app.querySelectorAll('[data-own]').forEach(el=>el.addEventListener('input',()=>{S.draft[el.dataset.own]=el.value.trim()}));
+  $('#photoIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;showToast(t('Adding photo…'),null);
+    try{S.draft.photo=await savePhotoFile(f);hideToast();S.draft._file=f;S.draft._idDone=false;S.draft._idName=null;renderEdit();if(S.view==='add'||!S.draft.kind)identifyDraft()}catch(err){showToast(err.message||t('Could not add the photo.'))}};
+  paintId();
+}
+function editJobs(){
+  const js=S.draft.jobs||[];
+  if(!js.length)return `<p class="muted">${esc(t('No jobs yet.'))}</p>`;
+  return js.map(j=>`<div class="ejob"><div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(howOften(j))} · ${esc(lang==='zh'?'第一次：'+whenIn(j.next):'first time '+whenIn(j.next))}</span>${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}</div>
+   <button type="button" class="btn sm quiet" data-act="editjob" data-j="${esc(j.id)}">${ic('pencil')}${esc(t('Change'))}</button><button type="button" class="btn sm danger" data-act="rmjob" data-j="${esc(j.id)}">${ic('trash')}${esc(t('Remove'))}</button></div>`).join('');
+}
+function applyPreset(i,fromId){
+  if(!fromId&&S.draft){S.draft._idName=null;S.draft._idState=''}
+  const d=S.draft;
+  if(i<0){d._other=true;d._preset=false;if(PH[d.kind])d.kind='';renderEdit();return}
+  const p=PRESETS[i],td=today(),k=lang==='zh'?1:0;
+  Object.assign(d,{kind:p.k[k],light:p.light,water:p.water,humid:p.humid,temp:p.temp[k],soil:p.soil[k],feed:p.feed[k],pets:p.pets,tip:p.tip[k],_preset:true,_other:false});
+  d.jobs=p.jobs.map(j=>({id:uid(),type:j.type,label:j.type==='other'?j.note[k]:'',note:j.type==='other'?'':j.note[k],every:j.every,unit:j.unit,next:j.type==='water'?td:addI(td,j.every,j.unit),last:''}));
+  renderEdit();
+}
+function saveDraft(){
+  const p=JSON.parse(JSON.stringify(S.draft));for(const k of Object.keys(p))if(k[0]==='_')delete p[k];
+  p.name=(p.name||'').trim()||p.kind||t('My plant');
+  if(!p.created)p.created=new Date().toISOString();
+  savePlant(p);
+  S.draft=null;showToast(t('Saved.'));go('plant',p.id);
+}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg');
+function openDlg(title,body,onReady){
+  dlg.classList.remove('wide');dlg.onkeydown=null;
+  dlg.innerHTML=`<div class="dh"><h2>${esc(title)}</h2><button class="close" data-act="close" aria-label="${esc(t('Close'))}">✕</button></div><div class="db">${body}</div>`;
+  if(!dlg.open){
+    if(typeof dlg.showModal==='function')dlg.showModal();
+    else{dlg.classList.add('shim');dlg.setAttribute('open','');const bg=document.createElement('div');bg.className='shimbg';bg.id='shimbg';document.body.appendChild(bg)}
+  }
+  onReady&&onReady();
+}
+function closeDlg(){
+  if(typeof dlg.close==='function'){if(dlg.open)dlg.close();return}
+  dlg.removeAttribute('open');const bg=$('#shimbg');if(bg)bg.remove();if(S.view==='home'||S.view==='plant')render();
+}
+dlg.addEventListener('close',()=>{if(['home','plant','plants','soon'].includes(S.view))render()});
+const typeChips=(id,sel)=>`<div class="tiles" id="${id}">`+Object.entries(JOBS).map(([k,v])=>`<button type="button" class="chip tile" data-v="${k}" aria-pressed="${sel===k}">${bigIc(k)}<span>${esc(L2(v.l))}</span></button>`).join('')+'</div>';
+function jobDialog(existing,onSave){
+  const j=existing?Object.assign({},existing):{id:uid(),type:'water',label:'',note:'',every:7,unit:'d',next:today(),last:''};
+  const body=`<label class="f">${esc(t('What needs doing?'))}</label>`+typeChips('jtype',j.type)+`
+   <div id="jlabelWrap" ${j.type==='other'?'':'hidden'}><label class="f" for="jlabel">${esc(t('Name of the job'))}</label><input type="text" id="jlabel" value="${esc(tx(j.label))}" placeholder="${esc(t('For example “Tie up the stem”'))}"></div>
+   <label class="f">${esc(t('How often?'))}</label><div class="chips" id="jfreq">
+    <button type="button" class="chip" data-v="repeat" aria-pressed="${j.unit!=='once'}">${esc(t('Again and again'))}</button>
+    <button type="button" class="chip" data-v="once" aria-pressed="${j.unit==='once'}">${esc(t('Just once'))}</button></div>
+   <div id="jrep" class="row" style="margin-top:12px" ${j.unit==='once'?'hidden':''}><span style="font-weight:700">${esc(t('Every'))}</span><input type="number" id="jevery" min="1" max="365" value="${esc(j.every||1)}" style="width:6em;flex:none" aria-label="${esc(t('How many'))}"><select id="junit" style="flex:1 1 8em" aria-label="${esc(t('Days, weeks or months'))}"><option value="d">${esc(t('days'))}</option><option value="w">${esc(t('weeks'))}</option><option value="m">${esc(t('months'))}</option></select></div>
+   <label class="f" for="jnext">${esc(t(existing?'Next time':'First time'))}<span class="hint">${esc(t('The day it shows on the home page'))}</span></label><input type="date" id="jnext" value="${esc(j.next||today())}">
+   <label class="f" for="jnote">${esc(t('Note'))} <span class="hint">${esc(t('For example “cut yellow leaves at the base”'))}</span></label><input type="text" id="jnote" value="${esc(tx(j.note))}">
+   <div class="row" style="margin-top:22px">${existing?`<button type="button" class="btn danger" id="jdel">${esc(t('Remove job'))}</button>`:''}<button type="button" class="btn main" id="jsave">${ic('check')}${esc(t('Save job'))}</button></div>`;
+  openDlg(t(existing?'Change job':'Add a job'),body,()=>{
+    let type=j.type,freq=j.unit==='once'?'once':'repeat';
+    $('#junit').value=j.unit==='once'?'d':j.unit;
+    const origLabel=tx(j.label),origNote=tx(j.note);
+    $('#jtype').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;type=b.dataset.v;$('#jtype').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#jlabelWrap').hidden=type!=='other'};
+    $('#jfreq').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;freq=b.dataset.v;$('#jfreq').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#jrep').hidden=freq==='once'};
+    $('#jsave').onclick=()=>{
+      const n=$('#jnext').value,lab=$('#jlabel').value.trim(),nt=$('#jnote').value.trim();
+      Object.assign(j,{type,label:type==='other'?(lab===origLabel?j.label:lab)||t('Job'):'',note:nt===origNote?j.note:nt,unit:freq==='once'?'once':$('#junit').value,every:Math.max(1,Math.min(365,parseInt($('#jevery').value)||1)),next:okDate(n)?n:today()});
+      closeDlg();onSave(j);
+    };
+    if(existing)$('#jdel').onclick=()=>{closeDlg();onSave(null)};
+  });
+}
+function logDialog(p){
+  let type='water',photo='';
+  const body=`<label class="f">${esc(t('What did you do?'))}</label>`+typeChips('ltype','water')+`
+   <div id="llabelWrap" hidden><label class="f" for="llabel">${esc(t('What was it?'))}</label><input type="text" id="llabel"></div>
+   <label class="f" for="ldate">${esc(t('When?'))}</label><input type="date" id="ldate" value="${today()}">
+   <label class="f" for="lnote">${esc(t('Note'))} <span class="hint">${esc(t('For example “new leaf coming” or “a few yellow leaves”'))}</span></label><textarea id="lnote"></textarea>
+   <p class="hint" style="margin:10px 0 6px">${esc(t('Tap to add:'))}</p><div class="chips" id="lquick">${QUICK.map(q=>`<button type="button" class="chip sm" data-q="${esc(L2(q))}">${esc(L2(q))}</button>`).join('')}</div>
+   <label class="f">${esc(t('Photo'))} <span class="hint">${esc(t('If you like'))}</span></label><div class="photoPick"><span id="lph" class="ph0">${ic('camera')}</span><span class="btn filebtn">${ic('camera')}${esc(t('Add a photo'))}<input type="file" accept="image/*" id="lphoto" aria-label="${esc(t('Add a photo'))}"></span></div>
+   <div class="row" style="margin-top:22px"><button type="button" class="btn main big" id="lsave">${ic('check')}${esc(t('Write it in the diary'))}</button></div>`;
+  openDlg(t('I did a job'),body,()=>{
+    $('#ltype').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;type=b.dataset.v;$('#ltype').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#llabelWrap').hidden=type!=='other'};
+    $('#lquick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const ta=$('#lnote'),v=ta.value.trim();ta.value=v?v+(lang==='zh'?'，':', ')+b.dataset.q:b.dataset.q;b.setAttribute('aria-pressed','true')};
+    $('#lphoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#lph').textContent=t('Adding…');
+      try{photo=await savePhotoFile(f);const u=await photoUrl(photo);$('#lph').outerHTML=`<img id="lph" src="${esc(u)}" alt="${esc(t('New photo'))}">`}catch(err){$('#lph').textContent=err.message||t('Could not add')}};
+    $('#lsave').onclick=()=>{
+      const date=okDate($('#ldate').value)?$('#ldate').value:today();
+      const label=$('#llabel').value.trim();
+      const q=cur(),undo=JSON.parse(JSON.stringify(q));
+      q.log=q.log||[];q.log.push({id:uid(),date,t:Date.now(),type,label:type==='other'?label||t('Note'):'',note:$('#lnote').value.trim(),photo});
+      if(photo&&!q.photo)q.photo=photo;
+      if(type==='move')q.moved=date;
+      if(type==='repot')q.repotted=date;
+      const j=(q.jobs||[]).find(x=>x.type===type&&(type!=='other'||tx(x.label).toLowerCase()===label.toLowerCase()));
+      let msg=t('Written in the diary.');
+      if(j){advance(q,j,date);if(j.unit!=='once')msg+=' '+(lang==='zh'?'下次'+jobName(j)+'：'+nice(j.next)+'。':'Next '+jobName(j).toLowerCase()+': '+nice(j.next)+'.')}
+      savePlant(q);closeDlg();render();showToast(msg,()=>{savePlant(undo);render()});
+    };
+  });
+}
+function advance(q,j,date){
+  j.last=date;
+  if(j.unit==='once')q.jobs=q.jobs.filter(x=>x.id!==j.id);
+  else j.next=addI(date,j.every,j.unit);
+}
+function markDone(pid,jid){
+  const base=plants.find(x=>x.id===pid);if(!base)return;
+  const q=JSON.parse(JSON.stringify(base)),undo=JSON.parse(JSON.stringify(base));
+  const j=(q.jobs||[]).find(x=>x.id===jid);if(!j)return;
+  const td=today();
+  q.log=q.log||[];q.log.push({id:uid(),date:td,t:Date.now(),type:j.type,label:j.type==='other'?j.label:'',note:j.note||'',photo:''});
+  if(j.type==='move')q.moved=td;if(j.type==='repot')q.repotted=td;
+  advance(q,j,td);
+  savePlant(q);render();
+  const nx=j.unit==='once'?'':(lang==='zh'?' 下次：'+nice(j.next)+'。':` Next time: ${nice(j.next)}.`);
+  showToast((lang==='zh'?`完成：${pname(q)} ${jobName(j)}。`:`Done: ${jobName(j)}, ${pname(q)}.`)+nx,()=>{savePlant(undo);render()});
+}
+function confirmDlg(title,html,yes,fn){
+  openDlg(title,`<p style="font-size:1.1rem">${html}</p><div class="row" style="margin-top:20px"><button class="btn quiet" data-act="close">${esc(t('No, keep it'))}</button><button class="btn danger" id="cyes">${esc(yes)}</button></div>`,()=>{$('#cyes').onclick=()=>{closeDlg();fn()}});
+}
+
+
+/* ---------- Claude helper (plant ID, photo advice, weather) ---------- */
+let sampleP=null;
+const getSample=()=>sampleP||(sampleP=(window.claude&&typeof window.claude.use==='function')?Promise.race([window.claude.use('sample'),sleep(12000).then(()=>null)]).catch(()=>null):Promise.resolve(null));
+let sampleOff=false;
+const sampleErr=e=>{if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'].includes(e.code))sampleOff=true};
+async function canSee(){if(sampleOff)return null;const sm=await getSample();if(!sm)return null;try{const l=await sm.limits();return l&&l.images?sm:null}catch(e){return null}}
+
+/* ---------- something looks wrong ---------- */
+const SYM=[
+{id:'yellow',i:'wipe',c:'#d4a106',n:['Yellow leaves','葉子變黃'],
+ why:[['Too much water is the most common cause, especially if the soil stays wet.','最常見原因是水太多，尤其是泥土一直濕。'],['Old leaves at the bottom turn yellow naturally.','底部的舊葉自然變黃是正常的。'],['Not enough light, or it needs feeding.','光線不足，或者需要施肥。']],
+ todo:[['Push a finger into the soil. If it is wet, do not water until the top is dry.','用手指按進泥土。如果是濕的，等表面乾了才淋水。'],['Check the pot has a hole at the bottom so water can drain.','確保花盆底有洞可以排水。'],['Cut off yellow leaves at the base with clean scissors.','用乾淨的剪刀從底部剪走黃葉。'],['Move it somewhere a little brighter.','搬到光線多一點的地方。']]},
+{id:'tips',i:'wipe',c:'#8a5a32',n:['Brown, crispy tips','葉尖變啡、變脆'],
+ why:[['Dry air, often near a radiator or heater.','空氣太乾，通常因為靠近暖氣。'],['Watering too little, or very uneven watering.','淋水太少或不定時。'],['Minerals in tap water, or too much fertiliser.','自來水的礦物質，或施肥太多。']],
+ todo:[['Keep it away from radiators and heaters.','遠離暖氣和暖爐。'],['Water more evenly. Rainwater or filtered water helps.','定時淋水，用雨水或過濾水會好些。'],['Stand the pot on a tray of wet pebbles, or group plants together.','把花盆放在有濕石子的盤上，或把植物放在一起。'],['Trim the brown tips with clean scissors.','用乾淨的剪刀剪走啡色葉尖。']]},
+{id:'droop',i:'droop',c:'#5b6770',n:['Drooping or floppy','葉子下垂、無力'],
+ why:[['Thirsty: the soil is very dry.','口渴：泥土很乾。'],['If the soil is wet, the roots may be rotting from too much water.','如果泥土是濕的，可能是水太多令根部腐爛。'],['Too hot, too cold, or just moved.','太熱、太冷，或剛剛搬過位置。']],
+ todo:[['Feel the soil first.','先摸一摸泥土。'],['If dry: water slowly until it runs out of the bottom.','如果乾：慢慢淋水，直到水從盆底流出。'],['If wet: stop watering. Gently lift it out and check the roots. Healthy roots are pale and firm.','如果濕：停止淋水。輕輕拿出來看看根部，健康的根是淺色而結實的。']]},
+{id:'spots',i:'spots',c:'#4e342e',n:['Brown or black spots','葉上有啡色或黑色斑點'],
+ why:[['Water sitting on leaves, or overwatering, can cause leaf spot.','葉子上積水或淋水太多會引致斑點。'],['Pale, dry patches after strong sun are sunburn.','猛烈陽光後出現淺色乾斑，是曬傷。']],
+ todo:[['Cut off the spotted leaves.','剪走有斑點的葉。'],['Water the soil, not the leaves.','淋泥土，不要淋葉子。'],['Give it more air, and move it out of hot direct sun.','保持通風，避開猛烈直射陽光。']]},
+{id:'bugs',i:'bug',c:'#c0392b',n:['Bugs, webs or sticky leaves','有蟲、蜘蛛網或葉子黏黏的'],
+ why:[['Small insects such as aphids, spider mites, mealybugs or scale.','蚜蟲、紅蜘蛛、粉蚧或介殼蟲等小蟲。']],
+ todo:[['Move it away from your other plants.','把它和其他植物分開。'],['Wipe both sides of the leaves with mild soapy water.','用稀釋的肥皂水抹葉子兩面。'],['For white fluffy bugs, dab them with cotton wool dipped in rubbing alcohol.','白色毛毛的蟲，可用棉花沾消毒酒精抹走。'],['Repeat every week for 3 weeks. A garden centre can sell a gentle insect spray.','每星期做一次，連續三星期。花店有溫和的殺蟲噴劑。']]},
+{id:'mould',i:'mould',c:'#7f8c8d',n:['White powder or fluff','有白色粉末或白毛'],
+ why:[['White powder on leaves is powdery mildew, from still, damp air.','葉上的白粉是白粉病，因為空氣潮濕不流通。'],['White fluff on the soil is mould from soil staying wet.','泥土上的白毛是發霉，因為泥土一直太濕。']],
+ todo:[['Remove the worst leaves.','剪走最嚴重的葉。'],['Give it more air and space.','保持通風，多些空間。'],['Let the soil dry more between waterings. Scrape off mouldy top soil.','兩次淋水之間讓泥土乾多些，刮走發霉的表面泥土。']]},
+{id:'leggy',i:'tall',c:'#2e7d32',n:['Long thin stems, small leaves','莖又長又幼，葉子細小'],
+ why:[['Not enough light. The plant is stretching towards the window.','光線不足，植物正向窗口伸長。']],
+ todo:[['Move it closer to a window.','搬近窗邊。'],['Turn the pot a quarter every week.','每星期把花盆轉四分之一圈。'],['In spring, cut long stems back to make it bushy.','春天剪短長莖，令它更茂密。']]},
+{id:'drop',i:'fall',c:'#ef6c00',n:['Leaves falling off','葉子掉落'],
+ why:[['A sudden change: moved, a cold draught, or a heater nearby.','環境突然改變：搬動、冷風或附近有暖氣。'],['Watering problems, too much or too little.','淋水問題，太多或太少。']],
+ todo:[['Keep it in one spot, away from doors, heaters and cold windows at night.','放在固定位置，遠離門口、暖氣和晚上冰冷的窗邊。'],['Check the soil before watering.','淋水前先檢查泥土。'],['Be patient. It often settles in 2 to 3 weeks.','耐心等候，通常兩三星期會適應。']]},
+{id:'noflower',i:'flower',c:'#d6458f',n:['No flowers','不開花'],
+ why:[['Not enough light.','光線不足。'],['Some plants, like orchids, need cooler nights to start flowering.','有些植物，例如蘭花，需要較涼的晚上才會開花。'],['Too much ordinary feed makes leaves instead of flowers.','一般肥料太多，只長葉不開花。']],
+ todo:[['Give it a brighter spot.','放在更光的地方。'],['For orchids: a few weeks of cooler nights (about 15°C) in autumn.','蘭花：秋天讓它過幾星期較涼的晚上（約 15°C）。'],['Use a feed made for flowering plants.','用開花植物專用的肥料。']]},
+{id:'rot',i:'rot',c:'#3e2723',n:['Soft, mushy stem or bad smell','莖部軟爛或有臭味'],
+ why:[['Root or stem rot from too much water.','水太多引致根部或莖部腐爛。']],
+ todo:[['Take it out of the pot. Cut off black, mushy roots with clean scissors.','從花盆拿出來，用乾淨的剪刀剪走黑色軟爛的根。'],['Repot in fresh, dry soil in a pot with drainage holes.','用新的乾泥土和有排水孔的花盆重新種植。'],['Water much less from now on. If the stem is rotten, take a cutting from a healthy part.','以後少淋很多水。如果莖已爛，從健康部分剪一段重新種。']]}
+];
+SYM.forEach(x=>addPh(x.n));
+function mineLine(p,id){
+  const z=lang==='zh';
+  if(['yellow','droop','rot','mould'].includes(id)&&p.water==='dry')return z?'這棵植物喜歡完全乾透才淋水，所以最可能是水太多。':'This plant likes to dry out fully, so too much water is the most likely cause.';
+  if(id==='droop'&&p.water==='moist')return z?'這棵植物喜歡泥土保持濕潤，先檢查它是不是口渴。':'This plant likes damp soil, so check first whether it is thirsty.';
+  if(id==='tips'&&p.humid==='high')return z?'這棵植物喜歡潮濕空氣，乾燥的室內空氣很可能是原因。':'This plant likes humid air, so dry indoor air is a likely cause.';
+  if((id==='leggy'||id==='noflower')&&(p.light==='full'||p.light==='bright'))return z?'這棵植物需要很多光，試試放在最光的窗邊。':'This plant needs lots of light. Try your brightest window.';
+  if(id==='bugs'&&p.pets==='toxic')return z?'處理時請戴手套，這棵植物對寵物和小朋友有毒。':'Wear gloves, as this plant is poisonous to pets and children.';
+  return '';
+}
+function sickDialog(p){
+  const body=`<p>${esc(t('Tap what you can see.'))}</p><div class="symptoms">`+SYM.map(x=>`<button type="button" class="sym" data-sym="${x.id}"><span class="bi" style="background:${x.c}">${ic(x.i)}</span>${esc(L2(x.n))}</button>`).join('')+`</div>`;
+  openDlg(t('Something looks wrong'),body,()=>{
+    dlg.querySelector('.symptoms').onclick=e=>{const b=e.target.closest('[data-sym]');if(b)symAdvice(p,SYM.find(x=>x.id===b.dataset.sym))};
+  });
+}
+function symAdvice(p,x){
+  const mine=mineLine(p,x.id);
+  const body=`<div class="advice"><div class="row" style="gap:14px;flex-wrap:nowrap"><span class="bi" style="background:${x.c}">${ic(x.i)}</span><b style="font-size:1.2rem">${esc(pname(p))}</b></div>
+   ${mine?`<p class="mine" style="margin-top:14px">${esc(mine)}</p>`:''}
+   <h3>${esc(t('Likely reasons'))}</h3><ul>${x.why.map(w=>`<li>${esc(L2(w))}</li>`).join('')}</ul>
+   <h3>${esc(t('What to do'))}</h3><ul>${x.todo.map(w=>`<li>${esc(L2(w))}</li>`).join('')}</ul>
+   <div id="aiwrap" hidden><h3>${esc(t('Ask about a photo'))}</h3><p class="muted">${esc(t('Take a close photo of the problem and get advice for this plant.'))}</p>
+   <span class="btn filebtn">${ic('camera')}${esc(t('Add a photo'))}<input type="file" accept="image/*" id="aiphoto" aria-label="${esc(t('Add a photo'))}"></span><div id="aiout" class="note" hidden style="white-space:pre-wrap"></div></div>
+   <div class="row" style="margin-top:20px"><button type="button" class="btn quiet" id="symback">${ic('back')}${esc(t('Back'))}</button><button type="button" class="btn main" id="symlog">${ic('note')}${esc(t('Write it in the diary'))}</button></div></div>`;
+  openDlg(L2(x.n),body,()=>{
+    dlg.scrollTop=0;
+    $('#symback').onclick=()=>sickDialog(p);
+    let aiText='';
+    $('#symlog').onclick=()=>{const q=cur(),undo=JSON.parse(JSON.stringify(q));q.log=q.log||[];
+      q.log.push({id:uid(),date:today(),t:Date.now(),type:'other',label:x.n[0],note:aiText?aiText.slice(0,600):'',photo:aiPhoto||''});
+      savePlant(q);closeDlg();render();showToast(t('Written in the diary.'),()=>{savePlant(undo);render()})};
+    let aiPhoto='';
+    canSee().then(sm=>{if(!sm||!$('#aiwrap'))return;$('#aiwrap').hidden=false;
+      $('#aiphoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const out=$('#aiout');out.hidden=false;out.textContent=t('Looking at your photo…');
+        try{aiPhoto=await savePhotoFile(f).catch(()=> '')}catch(_){}
+        const prompt=`You are helping an older person who is not a plant expert look after a houseplant. Reply in ${lang==='zh'?'Traditional Chinese as used in Hong Kong':'plain, simple English'}, in at most 6 short lines, no markdown headings, no asterisks. Say what you think is wrong, how sure you are, and 2 to 4 simple steps to fix it. If the photo does not show a plant, say so kindly.
+Plant: ${p.kind||p.name||'unknown'}. Where it lives: ${p.place||'unknown'}. Light it likes: ${p.light||'?'}. Watering: ${p.water||'?'}. She thinks the problem is: ${x.n[0]}.`;
+        try{const r=await sm(prompt,{images:[f],onText:({text})=>{out.textContent=text}});aiText=r.text;out.textContent=r.text}
+        catch(err){sampleErr(err);out.textContent=err&&err.text?err.text:t('Sorry, the photo advice is not available right now.')}};
+    });
+  });
+}
+
+/* ---------- automatic plant ID from the photo ---------- */
+async function identifyDraft(force){
+  const d=S.draft;if(!d||!d._file||(d._idDone&&!force))return;
+  const sm=await canSee();if(!sm)return;
+  d._idDone=true;d._idState='busy';paintId();
+  const list=PRESETS.map((p,i)=>i+': '+p.k[0]).join('\n');
+  const prompt=`Identify the plant in this photo for a plant care notebook. Known plants (index: name):
+${list}
+Reply with only JSON:
+{"match": index from the list if it is one of these (or a close relative with the same care), otherwise -1,
+ "name_en": "common name in English", "name_zh": "common name in Traditional Chinese (Hong Kong)",
+ "sure": "high" | "medium" | "low",
+ "care": null if match is not -1, otherwise {"light":"full|bright|part|low","water":"moist|topdry|dry","humid":"high|normal|dry","pets":"safe|toxic|unsure",
+   "temp_en":"","temp_zh":"","soil_en":"","soil_zh":"","feed_en":"","feed_zh":"","tip_en":"one short tip","tip_zh":"",
+   "jobs":[{"type":"water|feed|prune|repot|mist|turn|clean|bugs|flower|move","every":number,"unit":"d|w|m","note_en":"","note_zh":""}] }}
+If the photo does not show a plant, reply {"match":-1,"name_en":"","name_zh":"","sure":"low","care":null}.`;
+  try{
+    const r=await sm.json(prompt,{images:[d._file]});
+    if(S.draft!==d)return;
+    d._idState='';d._idName=[String(r.name_en||''),String(r.name_zh||'')];d._idSure=String(r.sure||'');
+    const m=Number(r.match);
+    if(!r.name_en&&!(m>=0)){d._idState='none';paintId();return}
+    if(m>=0&&m<PRESETS.length){const nm=d.name;applyPreset(m,true);if(nm)d.name=nm}
+    else if(r.care){
+      const c=r.care,k=lang==='zh'?1:0,pair=(a,b)=>{a=String(a||'');b=String(b||'');if(a&&b){addPh([a,b]);d.tr=d.tr||{};d.tr[a]=b}return [a,b][k]||a};
+      const ok=(v,list)=>list.includes(v)?v:'';
+      Object.assign(d,{kind:pair(r.name_en,r.name_zh),light:ok(c.light,['full','bright','part','low']),water:ok(c.water,['moist','topdry','dry']),humid:ok(c.humid,['high','normal','dry']),pets:ok(c.pets,['safe','toxic','unsure']),
+        temp:pair(c.temp_en,c.temp_zh),soil:pair(c.soil_en,c.soil_zh),feed:pair(c.feed_en,c.feed_zh),tip:pair(c.tip_en,c.tip_zh),_preset:true,_other:false});
+      const td=today();
+      d.jobs=(Array.isArray(c.jobs)?c.jobs:[]).filter(j=>JOBS[j.type]&&['d','w','m'].includes(j.unit)).slice(0,6).map(j=>({id:uid(),type:j.type,label:'',note:pair(j.note_en,j.note_zh),every:Math.max(1,Math.min(365,Number(j.every)||7)),unit:j.unit,next:j.type==='water'?td:addI(td,j.every,j.unit),last:''}));
+      if(!d.name)d.name=d.kind;
+      renderEdit();
+    }else{d._idState='none';paintId()}
+  }catch(e){sampleErr(e);if(S.draft===d){d._idState='fail';paintId()}}
+}
+function paintId(){
+  const box=$('#idbox'),d=S.draft;if(!box||!d)return;
+  let h='';
+  if(d._idState==='busy')h=`<div class="idbox busy">${esc(t('Looking at your photo to find out what plant it is…'))}</div>`;
+  else if(d._idState==='none')h=`<div class="idbox">${esc(t('I couldn’t tell what plant this is. Please pick it from the list below.'))}</div>`;
+  else if(d._idState==='fail')h=`<div class="idbox">${esc(t('Plant finder isn’t available right now. Please pick it from the list below.'))}</div>`;
+  else if(d._idName&&d._idName[0]){const nm=L2(d._idName)||d._idName[0];const sure=d._idSure==='high'?t('quite sure'):d._idSure==='medium'?t('fairly sure'):t('not sure');
+    h=`<div class="idbox">${ic('check')} ${esc(lang==='zh'?`看起來是「${nm}」（${sure}）。已經自動填好打理方法。`:`This looks like ${nm} (${sure}). Its care has been filled in for you.`)}<br><span class="muted" style="font-weight:400">${esc(t('Not right? Pick the correct plant below.'))}</span></div>`}
+  box.innerHTML=h;
+}
+
+/* ---------- weather and season tips (Hengrove, Bristol) ---------- */
+const WX_PLACE='Hengrove Leisure Centre, Hengrove, Bristol BS14, UK';
+const SEASON=[
+ {m:[12,1,2],n:['Winter','冬天'],tips:[['Water less. Most plants rest in winter.','少淋水，大部分植物冬天都在休息。'],['No feeding until spring.','春天之前不用施肥。'],['Keep plants away from radiators, and off cold windowsills at night.','遠離暖氣，晚上不要放在冰冷的窗台。'],['Wipe dust off leaves so they catch more of the weak winter light.','抹走葉上的灰塵，讓它們吸收更多冬天的陽光。']]},
+ {m:[3,4,5],n:['Spring','春天'],tips:[['Start feeding again as new growth appears.','長出新葉時開始再施肥。'],['A good time to repot plants that have filled their pots.','根部長滿花盆的植物，現在是換盆的好時候。'],['In Bristol, wait until mid-May before putting tender plants outside.','在 Bristol，嬌嫩的植物要等到五月中才放出戶外。']]},
+ {m:[6,7,8],n:['Summer','夏天'],tips:[['Check the soil more often. Pots dry out fast in warm weather.','多些檢查泥土，天氣暖時花盆乾得很快。'],['Water early in the morning or in the evening.','清早或傍晚淋水。'],['Keep delicate plants out of strong afternoon sun.','嬌嫩的植物要避開下午的猛烈陽光。'],['Look under leaves for bugs. They love warm weather.','檢查葉底有沒有蟲，牠們喜歡溫暖天氣。']]},
+ {m:[9,10,11],n:['Autumn','秋天'],tips:[['Bring tender plants indoors before the first frost (often from late October in Bristol).','第一次結霜前把嬌嫩的植物搬入室內（Bristol 通常由十月尾開始）。'],['Water less and stop feeding by October.','減少淋水，十月起停止施肥。'],['Move plants closer to windows as the days get shorter.','日照變短，把植物搬近窗邊。']]}
+];
+SEASON.forEach(x=>{addPh(x.n);x.tips.forEach(addPh)});
+let wx=null,wxBusy=false,wxTried=false;
+try{const c=JSON.parse(localStorage.getItem('pn-wx')||'null');if(c&&c.date===today())wx=c}catch(e){}
+async function loadWeather(){
+  if(wxBusy||wxTried||(wx&&wx.date===today()))return;wxBusy=true;wxTried=true;
+  try{
+    if(mode==='cloud'&&db){const sn=await db.doc('meta/weather').get();const v=sn.exists&&sn.data();if(v&&v.date===today()&&v.now_en){wx=v;try{localStorage.setItem('pn-wx',JSON.stringify(wx))}catch(e){};maybeRender();return}}
+    const sm=await getSample();if(!sm||sampleOff)return;
+    const lim=await sm.limits().catch(()=>null);if(!lim||!lim.webSearch)return;
+    const r=await sm.json(`Today is ${today()}. Search the web for the current weather and the forecast for the next 3 days at ${WX_PLACE}.
+Reply with only JSON:
+{"now_en":"one short sentence about today's weather","now_zh":"the same in Traditional Chinese (Hong Kong)","low_c":number,"high_c":number,"icon":"sun|cloud|rain|snow|frost|wind","frost":true or false (frost or below 3°C in the next 3 nights),
+ "tips":[{"en":"short, simple plant care tip for houseplants and garden pots for this weather and season","zh":"same in Traditional Chinese"}] (2 to 3 tips),
+ "sources":["https://..."]}`,{webSearch:true,cache:{gcTime:6*3600*1000}});
+    if(!r||!r.now_en)return;
+    wx={date:today(),now_en:String(r.now_en),now_zh:String(r.now_zh||r.now_en),low:Number(r.low_c),high:Number(r.high_c),icon:String(r.icon||'cloud'),frost:!!r.frost,
+      tips:(Array.isArray(r.tips)?r.tips:[]).slice(0,3).map(x=>[String(x.en||''),String(x.zh||x.en||'')]).filter(x=>x[0]),
+      sources:(Array.isArray(r.sources)?r.sources:[]).map(String).filter(u=>/^https:\/\//.test(u)).slice(0,3)};
+    try{localStorage.setItem('pn-wx',JSON.stringify(wx))}catch(e){}
+    if(mode==='cloud'&&db&&!readOnly)db.doc('meta/weather').set(wx).catch(()=>{});
+    maybeRender();
+  }catch(e){sampleErr(e)}
+  finally{wxBusy=false}
+}
+function weatherCard(){
+  const mo=new Date().getMonth()+1,se=SEASON.find(x=>x.m.includes(mo));
+  const icn=wx?({sun:'sun',cloud:'cloud',rain:'rain',snow:'snow',frost:'snow',wind:'wind'}[wx.icon]||'cloud'):'sun';
+  const cold=wx&&(wx.frost||icn==='snow');
+  let h=`<h2>${ic(icn)}${esc(t('Weather and season tips'))}</h2><div class="wx"><div class="big${cold?' cold':''}">${ic(icn)}</div><div>`;
+  if(wx){
+    const tt=isFinite(wx.low)&&isFinite(wx.high)?`${Math.round(wx.low)}–${Math.round(wx.high)}°C`:'';
+    h+=`<div class="temp">${esc(lang==='zh'?'Bristol 今天':'Bristol today')}${tt?' · '+esc(tt):''}</div><p>${esc(lang==='zh'?wx.now_zh:wx.now_en)}</p>`;
+    if(wx.frost)h+=`<p class="warn" style="margin:8px 0">${esc(t('Frost is likely soon. Bring tender pots indoors or cover them.'))}</p>`;
+    if(wx.tips&&wx.tips.length)h+=`<ul>${wx.tips.map(x=>`<li>${esc(L2(x))}</li>`).join('')}</ul>`;
+  }else h+=`<div class="temp">${esc(L2(se.n))}</div>`;
+  h+=`<p style="margin-top:10px"><b>${esc(lang==='zh'?L2(se.n)+'小貼士':se.n[0]+' tips')}</b></p><ul>${se.tips.map(x=>`<li>${esc(L2(x))}</li>`).join('')}</ul>`;
+  if(wx&&wx.sources&&wx.sources.length)h+=`<p class="src muted">${esc(t('Weather from:'))} ${wx.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t('source'))} ${i+1}</a>`).join(' · ')}</p>`;
+  return h+'</div></div>';
+}
+
+/* ---------- toast ---------- */
+let tt=null,undoFn=null;
+function showToast(msg,undo){
+  $('#toastMsg').textContent=msg;undoFn=undo||null;$('#toastUndo').hidden=!undoFn;$('#toast').hidden=false;
+  clearTimeout(tt);if(undo!==null)tt=setTimeout(hideToast,undo?9000:4000);
+}
+function hideToast(){$('#toast').hidden=true;undoFn=null}
+$('#toastUndo').onclick=()=>{const f=undoFn;hideToast();f&&f()};
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-chip],[data-room]');if(!b)return;
+  const a=b.dataset.act;
+  if(readOnly&&['add','done','log','sick','newjob','editjob','edit','delplant','dellog','mainphoto','save'].includes(a)){showToast(t('You can look at this notebook but not change it.'));return}
+  if(b.dataset.room!==undefined){roomSel=b.dataset.room;plantPage=1;b.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));paintGrid();return}
+  if(b.dataset.chip){const k=b.dataset.chip,v=b.dataset.v;S.draft[k]=S.draft[k]===v?'':v;b.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',S.draft[k]===c.dataset.v));return}
+  if(a==='close')return closeDlg();
+  if(a==='tab'){const v=b.dataset.v;if(v==='plants')plantPage=1;return go(v)}
+  if(a==='alldue'){showAllDue=true;return render()}
+  if(a==='moredays'){soonDays=soonDays===7?30:60;return render()}
+  if(a==='pg'){plantPage+=Number(b.dataset.d);paintGrid();$('#pgrid').scrollIntoView({block:'start'});return}
+  if(a==='home')return go('home');
+  if(a==='add'){S.draft=null;return go('add')}
+  if(a==='open')return go('plant',b.dataset.p);
+  if(a==='done')return markDone(b.dataset.p,b.dataset.j);
+  if(a==='log')return logDialog(cur());
+  if(a==='sick')return sickDialog(cur());
+  if(a==='idagain'){S.draft._idDone=false;return identifyDraft(true)}
+  if(a==='edit'){S.draft=null;return go('edit',S.id)}
+  if(a==='cancel'){const id=S.view==='edit'?S.id:null;S.draft=null;return id?go('plant',id):go('home')}
+  if(a==='save')return saveDraft();
+  if(a==='preset')return applyPreset(Number(b.dataset.i));
+  if(a==='view'&&S.view==='plant')return photoViewer(b.dataset.ph);
+  if(a==='apart'){albumPart=b.dataset.v;render();const h=$('#photos');if(h)h.scrollIntoView({block:'start'});return}
+  if(a==='view'){photoUrl(b.dataset.ph).then(u=>openDlg(t('Photo'),`<img class="full" src="${esc(u)}" alt="${esc(t('Plant photo'))}">`));return}
+  const inForm=S.view==='edit'||S.view==='add';
+  if(a==='newjob'){
+    if(inForm)return jobDialog(null,j=>{if(j){S.draft.jobs=S.draft.jobs||[];S.draft.jobs.push(j);$('#ejobs').innerHTML=editJobs()}});
+    return jobDialog(null,j=>{if(!j)return;const q=cur();q.jobs=q.jobs||[];q.jobs.push(j);savePlant(q);render();showToast(t('Job added.'))});
+  }
+  if(a==='editjob'){
+    const id=b.dataset.j;
+    if(inForm){const j=S.draft.jobs.find(x=>x.id===id);return jobDialog(j,n=>{S.draft.jobs=n?S.draft.jobs.map(x=>x.id===id?n:x):S.draft.jobs.filter(x=>x.id!==id);$('#ejobs').innerHTML=editJobs()})}
+    const q=cur(),j=q.jobs.find(x=>x.id===id);
+    return jobDialog(j,n=>{q.jobs=n?q.jobs.map(x=>x.id===id?n:x):q.jobs.filter(x=>x.id!==id);savePlant(q);render();showToast(t(n?'Job changed.':'Job removed.'))});
+  }
+  if(a==='rmjob'){S.draft.jobs=S.draft.jobs.filter(x=>x.id!==b.dataset.j);$('#ejobs').innerHTML=editJobs();return}
+  if(a==='mainphoto'){const q=cur();q.photo=b.dataset.ph;savePlant(q);render();showToast(t('Main photo changed.'));return}
+  if(a==='dellog'){const q=cur(),undo=JSON.parse(JSON.stringify(q));q.log=(q.log||[]).filter(x=>x.id!==b.dataset.l);savePlant(q);render();showToast(t('Removed from the diary.'),()=>{savePlant(undo);render()});return}
+  if(a==='delplant'){const p=plants.find(x=>x.id===S.id);return confirmDlg(t('Remove this plant?'),
+    lang==='zh'?`這會從筆記簿刪除 <b>${esc(pname(p))}</b> 和它的整本日記，之後不能復原。`:`This removes <b>${esc(pname(p))}</b> and its whole diary from the notebook. This can’t be undone.`,
+    t('Yes, remove it'),async()=>{await removePlant(p.id);go('plants');showToast(t('Plant removed.'))})}
+});
+
+/* ---------- keep work across page updates ---------- */
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({draft:S.draft?Object.fromEntries(Object.entries(S.draft).filter(([k])=>k!=='_file')):null}));
+function start(d){if(d&&d.draft)S.draft=d.draft;route();boot()}
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+}
+</script>
+</body>
+</html>
