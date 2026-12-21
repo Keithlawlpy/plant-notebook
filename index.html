@@ -178,6 +178,11 @@ dialog.wide{width:min(1000px,calc(100vw - 20px))}
 .size .langbtn{min-width:96px;background:#fff;color:var(--leafdeep);border-color:#fff;font-size:1rem;margin-inline-end:8px}
 .tag{display:inline-block;font-size:.7rem;font-weight:700;background:var(--sun);color:#1a1a1a;border-radius:8px;padding:2px 8px;vertical-align:middle}
 .status{font-size:.8rem;color:#d8eedd;width:100%}
+.acct{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer;padding:4px 0 4px 10px;min-height:0}
+.signin{max-width:620px;margin:10px auto}
+.signin input[type=email],.signin input[type=password],.signin #si-pass{width:100%;min-height:64px;padding:12px 16px;border:3px solid var(--line);border-radius:14px;background-color:var(--card);font-size:1.2rem}
+.signin .showpw{display:inline-flex;align-items:center;gap:12px;font-size:1.05rem;cursor:pointer;min-height:48px}.signin .showpw input{width:28px;height:28px}
+.signin .err{color:var(--late);font-weight:700}
 .search{margin:0 0 14px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:3px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-shadow:0 -6px 20px #0001}
 .tabs button{position:relative;display:grid;justify-items:center;gap:2px;min-height:68px;border:0;background:none;border-radius:14px;cursor:pointer;font-weight:700;font-size:.8rem;color:var(--soft);padding:6px 2px;line-height:1.15}
@@ -205,7 +210,7 @@ h3.day{margin:22px 0 6px;font-size:1.2rem}
 <header><div class="in">
   <h1 id="home"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/></svg><span id="title">My plant notebook</span></h1>
   <div class="size"><button id="lang" lang="zh-Hant" class="langbtn">中文</button><span id="sizeLbl">Text size</span><button id="smaller" aria-label="Smaller text">A−</button><button id="bigger" aria-label="Bigger text">A+</button></div>
-  <div class="status" id="status">Opening your notebook…</div>
+  <div class="status"><span id="status">Opening your notebook…</span><button id="acct" class="acct" hidden></button></div>
 </div></header>
 <main id="app"><p class="note">Opening your notebook…</p></main>
 <nav id="tabs" class="tabs" aria-label="Main">
@@ -230,6 +235,20 @@ const ZH={
 'Can’t reach your notebook yet. Check the internet connection.':'暫時未能連接筆記簿，請檢查網絡。',
 'Your notebook can’t be reached right now. Changes may not save.':'現時無法連接筆記簿，更改可能未能儲存。',
 'Saved on this device and this browser only.':'只儲存在這部裝置和這個瀏覽器。',
+'Saved online. Your plants show on every device where you sign in.':'已儲存在網上。在任何裝置登入都可以看到你的植物。',
+'Sign in':'登入','Sign out':'登出','Account':'帳戶',
+'Sign in to your plant notebook':'登入你的植物筆記簿',
+'Sign in once on each phone or tablet, and your plants and photos will be the same on all of them.':'在每部手機或平板電腦登入一次，所有裝置都會看到相同的植物和相片。',
+'Your email address':'你的電郵地址','Your password':'你的密碼','Show the password':'顯示密碼','Checking…':'正在檢查…','Open my notebook':'打開我的筆記簿',
+'Please type your email address.':'請輸入你的電郵地址。','Please type your password.':'請輸入你的密碼。',
+'That email or password didn’t work. Please check them and try again.':'電郵或密碼不正確。請再檢查一次。',
+'Can’t connect to the internet. You can still use the notebook on this device only.':'未能連接網絡。你仍然可以只在這部裝置使用筆記簿。',
+'Use on this device only':'只在這部裝置使用',
+'Signed in as':'登入帳戶：',
+'Copying your plants from this device to your online notebook…':'正在把這部裝置的植物複製到網上筆記簿…',
+'Your plants from this device are now saved online.':'這部裝置的植物已儲存在網上。',
+'Sign out on this device? Your plants stay saved online.':'要在這部裝置登出嗎？你的植物仍會儲存在網上。',
+'Yes, sign out':'是，登出',
 'This browser can’t save. Your changes will be lost when you close the page.':'這個瀏覽器無法儲存，關閉網頁後更改會消失。',
 'You can look at this notebook but not change it.':'你可以看這本筆記簿，但不能更改。',
 'Photos can only be added by people who can edit this notebook.':'只有可以編輯這本筆記簿的人才能加入相片。',
@@ -500,8 +519,14 @@ const Local={
 const urlCache={};
 async function photoUrl(id){
   if(!id)return '';
-  if(!id.startsWith('l-'))return '/_blob/'+encodeURIComponent(id);
   if(urlCache[id])return urlCache[id];
+  if(id.startsWith('s-')){
+    try{const r=await Local.getPhoto(id);if(r&&r.blob)return urlCache[id]=URL.createObjectURL(r.blob)}catch(e){}
+    if(!sb||!sbUser)return '';
+    try{const{data,error}=await sb.storage.from('photos').download(sbPath(id));if(error||!data)return '';
+      Local.db&&Local.putPhoto(id,data).catch(()=>{});return urlCache[id]=URL.createObjectURL(data)}catch(e){return ''}
+  }
+  if(!id.startsWith('l-'))return '/_blob/'+encodeURIComponent(id);
   try{const r=await Local.getPhoto(id);if(r&&r.blob)return urlCache[id]=URL.createObjectURL(r.blob)}catch(e){}
   return '';
 }
@@ -514,6 +539,13 @@ async function savePhotoFile(file){
     if(!assets)throw new Error(t('Photos can only be added by people who can edit this notebook.'));
     const r=await assets.upload(blob);return r.id;
   }
+  if(mode==='supa'){
+    const id='s-'+uid();
+    const{error}=await sb.storage.from('photos').upload(sbPath(id),blob,{contentType:'image/jpeg',upsert:true});
+    if(error)throw new Error(error.message);
+    if(Local.db)Local.putPhoto(id,blob).catch(()=>{});
+    return id;
+  }
   const id='l-'+uid();await Local.putPhoto(id,blob);return id;
 }
 async function shrink(file){
@@ -525,7 +557,7 @@ async function shrink(file){
     return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85));
   }catch(e){return file}
 }
-const queues={};
+const queues={};let pending=0;
 function savePlant(p){
   p=JSON.parse(JSON.stringify(p));
   p.updated=new Date().toISOString();
@@ -533,17 +565,19 @@ function savePlant(p){
   const i=plants.findIndex(x=>x.id===p.id);if(i>=0)plants[i]=p;else plants.push(p);
   const run=async()=>{
     if(mode==='cloud'){const{id,...body}=p;await db.collection('plants').doc(id).set(body)}
+    else if(mode==='supa'){const{id,...body}=p;const{error}=await sb.from('plants').upsert({user_id:sbUser.id,id,data:body,updated_at:p.updated},{onConflict:'user_id,id'});if(error)throw new Error(error.message)}
     else if(mode==='local')await Local.put(p);
   };
+  pending++;
   queues[p.id]=(queues[p.id]||Promise.resolve()).then(run).catch(e=>{
     if(e&&e.code==='invalid_argument'){readOnly=true;showToast(t('You can look at this notebook but not change it.'))}
     else showToast(t('Could not save. Please try again.')+' ('+(e&&e.message||e)+')');
-  });
+  }).finally(()=>{pending--});
   return queues[p.id];
 }
 async function removePlant(id){
   plants=plants.filter(p=>p.id!==id);
-  try{if(mode==='cloud')await db.collection('plants').doc(id).delete();else if(mode==='local')await Local.del(id)}
+  try{if(mode==='cloud')await db.collection('plants').doc(id).delete();else if(mode==='supa'){const{error}=await sb.from('plants').delete().eq('id',id);if(error)throw error}else if(mode==='local')await Local.del(id)}
   catch(e){showToast(t('Could not delete. Please try again.'))}
 }
 
@@ -565,10 +599,130 @@ async function boot(){
     },err=>{clearTimeout(timer);loaded=true;setStatus('Your notebook can’t be reached right now. Changes may not save.');maybeRender()});
     return;
   }
-  try{await Local.open();mode='local';plants=await Local.all();setStatus('Saved on this device and this browser only.')}
-  catch(e){mode='memory';setStatus('This browser can’t save. Your changes will be lost when you close the page.')}
-  loaded=true;maybeRender();
+  let localOK=false;try{await Local.open();localOK=true}catch(e){}
+  const lib=await loadSupabase();
+  if(lib){
+    try{
+      sb=lib.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+      sb.auth.onAuthStateChange((ev,session)=>{
+        if(session&&session.user&&mode!=='supa')setTimeout(()=>startSupa(session.user),0);
+        if(ev==='SIGNED_OUT'&&mode==='supa')location.reload();
+      });
+      const{data}=await sb.auth.getSession();
+      if(data&&data.session)return startSupa(data.session.user);
+      let lo=null;try{lo=localStorage.getItem('pn-localonly')}catch(e){}
+      if(lo!=='1'){showSignIn();return}
+    }catch(e){sb=null}
+  }
+  startLocal(localOK);
 }
+function startLocal(localOK){
+  signin=null;$('#acct').hidden=!sb;$('#acct').textContent=t('Sign in');
+  if(localOK){mode='local';Local.all().then(a=>{plants=a;loaded=true;setStatus('Saved on this device and this browser only.');render()})}
+  else{mode='memory';loaded=true;setStatus('This browser can’t save. Your changes will be lost when you close the page.');render()}
+}
+
+/* ---------- online notebook (Supabase), used outside claude.ai ---------- */
+const SB_URL='https://phhnmzoujcluwhcybqhe.supabase.co',SB_KEY='sb_publishable_fRgXYDcsg1pQbN0VgoMDpw_cDOG1kFA';
+let sb=null,sbUser=null,signin=null,sbTimer=null;
+const sbPath=id=>sbUser.id+'/'+id+'.jpg';
+function loadSupabase(){
+  if(window.supabase&&window.supabase.createClient)return Promise.resolve(window.supabase);
+  const one=src=>new Promise(res=>{
+    const s=document.createElement('script');s.src=src;
+    s.onload=()=>res(window.supabase&&window.supabase.createClient?window.supabase:null);s.onerror=()=>res(null);
+    document.head.appendChild(s);setTimeout(()=>res(null),15000);
+  });
+  const local=/^https?:$/.test(location.protocol)?one('supabase.js'):Promise.resolve(null);
+  return local.then(l=>l||one('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js'));
+}
+async function startSupa(user){
+  if(mode==='supa')return;
+  mode='supa';sbUser=user;signin=null;loaded=false;render();
+  const ac=$('#acct');ac.hidden=false;ac.textContent=t('Account');
+  await sbLoad();
+  try{
+    if(!plants.length&&Local.db){
+      const local=await Local.all();
+      if(local.length){
+        showToast(t('Copying your plants from this device to your online notebook…'),null);
+        for(const p of local){const q=await movePhotos(p);await savePlant(q)}
+        showToast(t('Your plants from this device are now saved online.'));
+        maybeRender();
+      }
+    }
+  }catch(e){showToast(t('Could not save. Please try again.')+' ('+(e&&e.message||e)+')')}
+  try{
+    sb.channel('plants-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'plants',filter:'user_id=eq.'+user.id},()=>{clearTimeout(sbTimer);sbTimer=setTimeout(sbLoad,1200)}).subscribe();
+  }catch(e){}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sbLoad()});
+}
+async function sbLoad(){
+  if(pending>0){clearTimeout(sbTimer);sbTimer=setTimeout(sbLoad,1500);return}
+  const{data,error}=await sb.from('plants').select('id,data');
+  if(error){if(!loaded){loaded=true;render()}setStatus('Your notebook can’t be reached right now. Changes may not save.');return}
+  if(pending>0)return sbLoad();
+  plants=(data||[]).map(r=>Object.assign({},r.data,{id:r.id}));
+  const first=!loaded;loaded=true;setStatus('Saved online. Your plants show on every device where you sign in.');
+  first?render():maybeRender();
+}
+async function movePhotos(p){
+  const done={};
+  const walk=async v=>{
+    if(typeof v==='string'&&v.startsWith('l-')){
+      if(done[v])return done[v];
+      return done[v]=await (async()=>{try{const r=await Local.getPhoto(v);if(!r||!r.blob)return v;
+        const id='s-'+uid();const{error}=await sb.storage.from('photos').upload(sbPath(id),r.blob,{contentType:'image/jpeg',upsert:true});
+        if(error)return v;Local.putPhoto(id,r.blob).catch(()=>{});return id}catch(e){return v}})();
+    }
+    if(Array.isArray(v)){const o=[];for(const x of v)o.push(await walk(x));return o}
+    if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v))o[k]=await walk(v[k]);return o}
+    return v;
+  };
+  return await walk(p);
+}
+function showSignIn(){
+  signin=signin||{email:'',err:'',busy:false,show:false};
+  try{const e=localStorage.getItem('pn-email');if(e&&!signin.email)signin.email=e}catch(e){}
+  loaded=true;$('#acct').hidden=true;setStatus('');render();
+}
+function renderSignIn(){
+  const s=signin,tb=$('#tabs');if(tb){tb.hidden=true;document.body.classList.remove('hastabs')}
+  app.innerHTML=`<div class="signin"><h2>${esc(t('Sign in to your plant notebook'))}</h2><p>${esc(t('Sign in once on each phone or tablet, and your plants and photos will be the same on all of them.'))}</p>
+    <label class="f" for="si-email">${esc(t('Your email address'))}</label>
+    <input type="email" id="si-email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(s.email)}">
+    <label class="f" for="si-pass">${esc(t('Your password'))}</label>
+    <input type="${s.show?'text':'password'}" id="si-pass" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+    <p><label class="showpw"><input type="checkbox" id="si-show"${s.show?' checked':''}> ${esc(t('Show the password'))}</label></p>
+    ${s.err?`<p class="err" role="alert">${esc(t(s.err))}</p>`:''}
+    <div style="margin-top:20px"><button class="btn main big" id="si-go"${s.busy?' disabled':''}>${esc(t(s.busy?'Checking…':'Open my notebook'))}</button></div>
+    <p style="margin-top:34px"><button class="btn quiet" id="si-local">${esc(t('Use on this device only'))}</button></p></div>`;
+  const go=async()=>{
+    const em=$('#si-email').value.trim(),pw=$('#si-pass').value;s.email=em;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){s.err='Please type your email address.';return renderSignIn()}
+    if(!pw){s.err='Please type your password.';renderSignIn();return $('#si-pass').focus()}
+    s.busy=true;s.err='';renderSignIn();$('#si-pass').value=pw;
+    let res=null;try{res=await sb.auth.signInWithPassword({email:em,password:pw})}catch(e){res={error:e}}
+    s.busy=false;
+    if(res.error||!res.data||!res.data.user){
+      s.err=navigator.onLine===false||(res.error&&/fetch|network/i.test(res.error.message||''))?'Can’t connect to the internet. You can still use the notebook on this device only.':'That email or password didn’t work. Please check them and try again.';
+      return renderSignIn();
+    }
+    try{localStorage.setItem('pn-email',em)}catch(e){}
+    startSupa(res.data.user);
+  };
+  $('#si-go').onclick=go;
+  $('#si-email').onkeydown=e=>{if(e.key==='Enter')$('#si-pass').focus()};
+  $('#si-pass').onkeydown=e=>{if(e.key==='Enter')go()};
+  $('#si-show').onchange=e=>{s.show=e.target.checked;$('#si-pass').type=s.show?'text':'password'};
+  $('#si-local').onclick=()=>{try{localStorage.setItem('pn-localonly','1')}catch(e){};startLocal(!!Local.db)};
+}
+$('#acct').onclick=()=>{
+  if(mode!=='supa'){try{localStorage.removeItem('pn-localonly')}catch(e){};showSignIn();return}
+  openDlg(t('Account'),`<p style="font-size:1.1rem">${esc(t('Signed in as'))} <b>${esc(sbUser&&sbUser.email||'')}</b></p><p>${esc(t('Sign out on this device? Your plants stay saved online.'))}</p>
+  <div class="row" style="margin-top:20px"><button class="btn quiet" data-act="close">${esc(t('Cancel'))}</button><button class="btn danger" id="so-yes">${esc(t('Yes, sign out'))}</button></div>`,
+  ()=>{$('#so-yes').onclick=async()=>{try{await sb.auth.signOut()}catch(e){};location.reload()}});
+};
 function maybeRender(){
   if(dlg.open)return;
   if(S.view==='edit'&&!S.draft)return route();
@@ -586,7 +740,7 @@ $('#bigger').onclick=()=>{sz=Math.min(SIZES.length-1,sz+1);applySize();try{local
 $('#smaller').onclick=()=>{sz=Math.max(0,sz-1);applySize();try{localStorage.setItem('pn-size',sz)}catch(e){}};
 function paintTabs(){
   const tb=$('#tabs');if(!tb)return;
-  const form=S.view==='edit'||S.view==='add';tb.hidden=form;document.body.classList.toggle('hastabs',!form);
+  const form=S.view==='edit'||S.view==='add'||(signin&&mode!=='supa');tb.hidden=form;document.body.classList.toggle('hastabs',!form);
   const cur=S.view==='plant'?'plants':S.view;
   [['home','Today'],['plants','My plants'],['soon','Coming up'],['add','Add a plant']].forEach(([v,l])=>{const el=$('#t-'+v);el.querySelector('span').textContent=t(l);if(cur===v)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
   const td=today(),n=allJobs().filter(x=>x.j.next<=td).length,hb=$('#t-home');let bd=hb.querySelector('.badge');
@@ -601,6 +755,7 @@ function applyLang(){
   const lb=$('#lang');lb.textContent=lang==='zh'?'English':'中文';lb.lang=lang==='zh'?'en':'zh-Hant';
   lb.setAttribute('aria-label',lang==='zh'?'Switch to English':'切換到中文');
   $('#toastUndo').textContent=t('Undo');
+  {const ac=$('#acct');if(ac)ac.textContent=t(mode==='supa'?'Account':'Sign in')}
   statusEl.textContent=t(statusKey);
   paintTabs();
 }
@@ -641,6 +796,7 @@ const exTag=p=>p.example?` <span class="tag">${esc(t('Example'))}</span>`:'';
 function render(){
   setTimeout(paintTabs,0);
   plants.forEach(p=>{if(p.tr&&typeof p.tr==='object')Object.entries(p.tr).forEach(([a,b])=>{if(typeof b==='string')addPh([a,b])})});
+  if(signin&&mode!=='supa')return renderSignIn();
   if(!loaded){app.innerHTML=`<p class="note">${esc(t('Opening your notebook…'))}</p>`;return}
   if(S.view==='plant')return renderPlant();
   if(S.view==='edit'||S.view==='add')return renderEdit();
