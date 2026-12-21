@@ -296,7 +296,7 @@ const ZH={
 'Pick one and its care is filled in for you. You can change anything afterwards.':'選一個，打理方法會自動填好。之後可以隨時更改。',
 'Something else':'其他','I’ll fill it in myself':'我自己填寫',
 'Indoors or outdoors?':'室內還是室外？','Indoors':'室內','Outdoors':'室外','All':'全部',
-'Which fertiliser to use':'使用哪種肥料','Garden notes':'園藝筆記','No notes yet.':'暫時未有筆記。','Add a note':'加一篇筆記','Title':'標題','Change this note':'修改這篇筆記','Delete this note':'刪除這篇筆記','Note saved.':'筆記已儲存。','Note deleted.':'筆記已刪除。','Please write a title.':'請寫一個標題。','Jump to:':'跳到：','Back to the top':'回到頂部',
+'Which fertiliser to use':'使用哪種肥料','Fertilisers and when to use them':'肥料及使用時間','Up to 4. For example one before flowering and one after.':'最多 4 款。例如開花前用一款，開花後用另一款。','Fertiliser':'肥料','When':'幾時用','Add another fertiliser':'再加一款肥料','When to use fertiliser':'施肥時間','Garden notes':'園藝筆記','No notes yet.':'暫時未有筆記。','Add a note':'加一篇筆記','Title':'標題','Change this note':'修改這篇筆記','Delete this note':'刪除這篇筆記','Note saved.':'筆記已儲存。','Note deleted.':'筆記已刪除。','Please write a title.':'請寫一個標題。','Jump to:':'跳到：','Back to the top':'回到頂部',
 'Add plants from a file':'從檔案加入植物','This file can’t be used.':'這個檔案不能用。','Yes, add them':'好，加入','All done.':'完成。','Plants already in the notebook are skipped.':'筆記簿裡已有的植物不會重複加入。','Some things could not be saved. Press “Add plants from a file” again later to add the rest.':'有些資料未能儲存。稍後再按「從檔案加入植物」，就會加入其餘的。','Nothing new to add from this file.':'這個檔案沒有新的資料要加入。','Fertiliser to use':'使用的肥料','Use:':'用：','My fertilisers':'我的肥料',
 'Fertilisers you have, and which plants use each one.':'你有的肥料，以及每種肥料給哪些植物使用。',
 'No plant uses this yet.':'還沒有植物使用。','Add a fertiliser you have':'加入你有的肥料','Add':'加入',
@@ -528,6 +528,14 @@ const PLACES=[['Living room','客廳'],['Living room window','客廳窗邊'],['K
 PLACES.forEach(addPh);
 const QUICK=[['Looks healthy','看起來很健康'],['New leaf coming','長出新葉'],['Flowering','開花了'],['Yellow leaves','有黃葉'],['Brown tips','葉尖變啡'],['Drooping','葉子下垂'],['Bugs spotted','發現害蟲'],['Soil was very dry','泥土很乾'],['Soil still wet','泥土仍然濕']];
 QUICK.forEach(addPh);
+const WHENS=[['All year','全年'],['Spring (Mar–May)','春天（3–5月）'],['Summer (Jun–Aug)','夏天（6–8月）'],['Autumn (Sep–Nov)','秋天（9–11月）'],['Winter (Dec–Feb)','冬天（12–2月）'],['Growing season','生長期'],['When new growth starts','開始長新芽時'],['Before flowering','開花前'],['When flower buds appear','出花苞時'],['While flowering','開花期間'],['After flowering','開花後'],['When fruiting','結果期'],['After harvest','收成後'],['Before winter','入冬前'],
+ ...['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,i)=>[m,['一','二','三','四','五','六','七','八','九','十','十一','十二'][i]+'月'])];
+WHENS.forEach(x=>addPh(x));
+/* which months each timing covers (1-12), for showing the right fertiliser first */
+const WHEN_M={'Spring (Mar–May)':[3,4,5],'Summer (Jun–Aug)':[6,7,8],'Autumn (Sep–Nov)':[9,10,11],'Winter (Dec–Feb)':[12,1,2]};WHENS.slice(-12).forEach((x,i)=>WHEN_M[x[0]]=[i+1]);
+const fertsOf=p=>Array.isArray(p.ferts)?p.ferts.filter(r=>r&&r.fert):(p.fert?[{fert:p.fert,when:''}]:[]);
+const fertLine=r=>tx(r.fert)+(r.when?' · '+tx(r.when):'');
+function fertNow(p){const L=fertsOf(p),m=new Date().getMonth()+1,k=w=>PH[w]?PH[w][0]:w;const now=L.filter(r=>(WHEN_M[k(r.when)]||[]).includes(m));return now.length?now:L}
 const FERTS=[['General houseplant feed (liquid)','一般室內植物液體肥'],['Tomato feed','番茄肥'],['Orchid feed','蘭花肥'],['Cactus and succulent feed','仙人掌及多肉植物肥'],
  ['Slow-release pellets','緩釋肥粒'],['Seaweed feed','海藻肥'],['Rose feed','玫瑰肥'],['Citrus feed','柑橘肥'],['Ericaceous feed (for acid-loving plants)','酸性植物肥'],['Chicken manure pellets','雞糞肥粒']];
 const uniq=(f,extra=[])=>{const seen=new Set(),out=[];[...PRESETS.map(p=>p[f]),...extra].forEach(x=>{if(!seen.has(x[0])){seen.add(x[0]);out.push(x)}});return out};
@@ -537,15 +545,16 @@ const OPTS={
  temp:()=>uniq('temp',[['Normal room temperature','一般室溫']]).sort((a,b)=>a[0].localeCompare(b[0])),
  soil:()=>uniq('soil'),
  feed:()=>uniq('feed',[['No feeding needed','不需要施肥']]),
- fert:()=>FERTS
+ fert:()=>FERTS,
+ fwhen:()=>WHENS
 };
 FERTS.forEach(x=>addPh(x));addPh(['Normal room temperature','一般室溫']);addPh(['No feeding needed','不需要施肥']);
 const tx=s=>{const p=PH[s];return p?p[lang==='zh'?1:0]:(s||'')};
 
 /* ---------- my own choices (tags), shared through the same store as the plants ---------- */
 const NOTES_ID='__notes';let NOTES={sections:[]};
-const TAG_ID='__tags',TAG_FIELDS=['place','kind','temp','soil','feed','fert','job','part'];
-const TAG_NAMES={place:['Where it lives','擺放位置'],kind:['Type of plant','植物種類'],temp:['Temperature','溫度'],soil:['Soil','泥土'],feed:['Feeding','施肥'],fert:['My fertilisers','我的肥料'],job:['Jobs','工作'],part:['Photo labels','相片標籤']};
+const TAG_ID='__tags',TAG_FIELDS=['place','kind','temp','soil','feed','fert','fwhen','job','part'];
+const TAG_NAMES={place:['Where it lives','擺放位置'],kind:['Type of plant','植物種類'],temp:['Temperature','溫度'],soil:['Soil','泥土'],feed:['Feeding','施肥'],fert:['My fertilisers','我的肥料'],fwhen:['When to use fertiliser','施肥時間'],job:['Jobs','工作'],part:['Photo labels','相片標籤']};
 let TAGS={};
 const tagList=f=>Array.isArray(TAGS[f])?TAGS[f]:[];
 function takeTags(list){
@@ -585,6 +594,7 @@ function renameTag(f,old,nv){
   plants.slice().forEach(p0=>{const p=JSON.parse(JSON.stringify(p0));let ch=false;
     if(f==='job'){(p.jobs||[]).forEach(j=>{if(j.type==='other'&&j.label===old){j.label=nv;ch=true}});(p.log||[]).forEach(e=>{if(e.type==='other'&&e.label===old){e.label=nv;ch=true}})}
     else if(f==='part'){(p.photos||[]).forEach(o=>{if(o.part==='c:'+old){o.part='c:'+nv;ch=true}});(p.log||[]).forEach(e=>{if(e.part==='c:'+old){e.part='c:'+nv;ch=true}})}
+    else if(f==='fert'||f==='fwhen'){const k=f==='fert'?'fert':'when';if(p.fert===old&&f==='fert'){p.fert=nv;ch=true}(Array.isArray(p.ferts)?p.ferts:[]).forEach(r=>{if(r&&r[k]===old){r[k]=nv;ch=true}})}
     else if(p[f]===old){p[f]=nv;ch=true}
     if(ch)savePlant(p)});
   if(S.draft){if(f!=='job'&&f!=='part'&&S.draft[f]===old)S.draft[f]=nv;if(f==='job')(S.draft.jobs||[]).forEach(j=>{if(j.type==='other'&&j.label===old)j.label=nv})}
@@ -593,10 +603,10 @@ function renameTag(f,old,nv){
 }
 function fertDialog(){
   const draw=()=>{
-    const names=[...tagList('fert')];plants.forEach(p=>{if(p.fert&&!names.some(n=>n===p.fert||(PH[p.fert]&&PH[p.fert][0]===n)))names.push(p.fert)});
+    const names=[...tagList('fert')];plants.forEach(p=>fertsOf(p).forEach(r=>{if(!names.some(n=>n===r.fert||(PH[r.fert]&&PH[r.fert][0]===n)))names.push(r.fert)}));
     let h=`<p>${esc(t('Fertilisers you have, and which plants use each one.'))}</p>`;
     if(!names.length)h+=`<p class="note">${esc(t('You haven’t added any fertilisers yet. Pick one when you change a plant, or add one here.'))}</p>`;
-    else h+='<ul class="tagl">'+names.map(n=>{const us=plants.filter(p=>p.fert===n||(PH[p.fert]&&PH[p.fert][0]===n)||(PH[n]&&PH[n][0]===p.fert));
+    else h+='<ul class="tagl">'+names.map(n=>{const us=plants.filter(p=>fertsOf(p).some(r=>r.fert===n||(PH[r.fert]&&PH[r.fert][0]===n)||(PH[n]&&PH[n][0]===r.fert)));
       return `<li><span class="tn">${ic('food')} ${esc(tx(n))}<br><span class="muted" style="font-weight:400;font-size:1rem">${us.length?us.map(p=>esc(pname(p))).join('、'):esc(t('No plant uses this yet.'))}</span></span></li>`}).join('')+'</ul>';
     h+=`<label class="f" for="fnew">${esc(t('Add a fertiliser you have'))}</label><select id="fnewsel"><option value="">${esc(t('Choose…'))}</option>${FERTS.filter(x=>!tagList('fert').includes(x[0])).map(x=>`<option value="${esc(x[0])}">${esc(L2(x))}</option>`).join('')}</select>
       <input type="text" id="fnew" placeholder="${esc(t('Type it here'))}" style="margin-top:10px"><div class="row" style="margin-top:12px"><button type="button" class="btn" id="fadd">${ic('plus')}${esc(t('Add'))}</button>${tagList('fert').length?`<button type="button" class="btn quiet" data-act="tags" data-f="fert">${ic('pencil')}${esc(t('Change or delete my own'))}</button>`:''}<button type="button" class="btn main" data-act="close">${ic('check')}${esc(t('Done'))}</button></div>`;
@@ -950,7 +960,7 @@ const PAGE=12,DUECAP=12;
 let plantPage=1,soonDays=7,showAllDue=false,plantQ='',ioSel='';
 const jobRow=({p,j},td)=>{const late=j.next<td;return`<li class="job${late?' late':''}">
       <button class="th" data-act="open" data-p="${esc(p.id)}" aria-label="${esc(pname(p))}">${p.photo?`<img class="th" data-ph="${esc(p.photo)}" alt="" loading="lazy">`:ic('leaf')}</button>
-      <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(pname(p))}${p.place?' · '+esc(tx(p.place)):''}</span>${j.type==='feed'&&p.fert?`<span>${esc(t('Use:'))} <b>${esc(tx(p.fert))}</b></span>`:''}${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc(when(j.next))}</span></div>
+      <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(pname(p))}${p.place?' · '+esc(tx(p.place)):''}</span>${j.type==='feed'&&fertsOf(p).length?`<span>${esc(t('Use:'))} <b>${esc(fertNow(p).map(fertLine).join('／'))}</b></span>`:''}${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc(when(j.next))}</span></div>
       <button class="btn ok" data-act="done" data-p="${esc(p.id)}" data-j="${esc(j.id)}">${ic('check')}${esc(t('Done'))}</button></li>`};
 function renderHome(){
   const td=today(),js=allJobs();
@@ -1097,10 +1107,10 @@ function renderPlant(){
   const jobs=(p.jobs||[]).slice().sort((a,b)=>(a.next||'9')<(b.next||'9')?-1:1);
   h+=`<h2>${ic('cal')}${esc(t('Jobs for this plant'))}</h2>`;
   h+=jobs.length?'<ul class="jobs">'+jobs.map(j=>{const late=okDate(j.next)&&j.next<td,due=okDate(j.next)&&j.next<=td;return`<li class="job${late?' late':''}">
-    <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(howOften(j))}${j.last?(lang==='zh'?' · 上次：'+ago(j.last):' · last done '+ago(j.last)):''}</span>${j.type==='feed'&&p.fert?`<span>${esc(t('Use:'))} <b>${esc(tx(p.fert))}</b></span>`:''}${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc((lang==='zh'?'下次：':'Next: ')+when(j.next))}</span></div>
+    <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(howOften(j))}${j.last?(lang==='zh'?' · 上次：'+ago(j.last):' · last done '+ago(j.last)):''}</span>${j.type==='feed'&&fertsOf(p).length?`<span>${esc(t('Use:'))} <b>${esc(fertNow(p).map(fertLine).join('／'))}</b></span>`:''}${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc((lang==='zh'?'下次：':'Next: ')+when(j.next))}</span></div>
     <div class="row"><button class="btn sm quiet" data-act="editjob" data-j="${esc(j.id)}">${ic('pencil')}${esc(t('Change'))}</button><button class="btn ${due?'ok':''}" data-act="done" data-p="${esc(p.id)}" data-j="${esc(j.id)}">${ic('check')}${esc(t('Done'))}</button></div></li>`}).join('')+'</ul>':`<p class="muted">${esc(t('No jobs yet. Add one so you get a reminder on the home page.'))}</p>`;
   h+=`<div class="row" style="margin-top:12px"><button class="btn" data-act="newjob">${ic('plus')}${esc(t('Add a job'))}</button></div>`;
-  const facts=[['sun','Sunlight',choiceLabel('light',p.light)],['drop','Water',choiceLabel('water',p.water)],['humid','Air moisture',choiceLabel('humid',p.humid)],['temp','Temperature',tx(p.temp)],['soil','Soil',tx(p.soil)],['food','Feeding',tx(p.feed)],['food','Fertiliser to use',tx(p.fert)],['paw','Pets and children',choiceLabel('pets',p.pets)]].filter(f=>f[2]);
+  const facts=[['sun','Sunlight',choiceLabel('light',p.light)],['drop','Water',choiceLabel('water',p.water)],['humid','Air moisture',choiceLabel('humid',p.humid)],['temp','Temperature',tx(p.temp)],['soil','Soil',tx(p.soil)],['food','Feeding',tx(p.feed)],...fertsOf(p).map(r=>['food','Fertiliser to use',fertLine(r)]),['paw','Pets and children',choiceLabel('pets',p.pets)]].filter(f=>f[2]);
   h+=`<h2>${ic('sun')}${esc(t('What it likes'))}</h2>`;
   h+=facts.length?'<div class="facts">'+facts.map(f=>`<div class="fact">${ic(f[0])}<div><small>${esc(t(f[1]))}</small><span>${esc(f[2])}</span></div></div>`).join('')+'</div>':`<p class="muted">${esc(t('Nothing written yet. Press “Change plant details” below to add it.'))}</p>`;
   const moved=[p.moved,lastOf(p,'move')].filter(okDate).sort().pop();
@@ -1249,7 +1259,9 @@ function renderEdit(){
   h+=pick('temp','Temperature it likes');
   h+=pick('soil','Soil');
   h+=pick('feed','Feeding (fertiliser)');
-  h+=pick('fert','Which fertiliser to use');
+  if(!Array.isArray(d.ferts))d.ferts=fertsOf(d).map(r=>({fert:r.fert,when:r.when||''}));
+  if(!d.ferts.length)d.ferts=[{fert:'',when:''}];
+  h+=`<label class="f">${ic('food')} ${esc(t('Fertilisers and when to use them'))}<span class="hint">${esc(t('Up to 4. For example one before flowering and one after.'))}</span></label><div id="eferts">${fertRows()}</div>`;
   h+=`<label class="f">${ic('paw')} ${esc(t('Safe for pets and children?'))}</label>`+chipRow('pets');
   h+=field('tip','Good to know','A tip to remember about this plant','area');
   h+=field('notes','My notes','Anything else: where you bought it, who gave it to you…','area');
@@ -1268,7 +1280,32 @@ function renderEdit(){
   app.querySelectorAll('[data-own]').forEach(el=>el.addEventListener('input',()=>{const v=el.value.trim();S.draft[el.dataset.own]=v;S.draft._newTags=S.draft._newTags||{};S.draft._newTags[el.dataset.own]=v}));
   $('#photoIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;showToast(t('Adding photo…'),null);
     try{S.draft.photo=await savePhotoFile(f);hideToast();S.draft._file=f;S.draft._idDone=false;S.draft._idName=null;S.draft._idNoCare=false;renderEdit();if(S.view==='add'||!S.draft.kind)identifyDraft()}catch(err){showToast(err.message||t('Could not add the photo.'))}};
+  wireFerts();
   paintId();
+}
+function optList(f,cur,label,id,extra){
+  let opts=OPTS[f]().map(o=>o[0]);
+  if(f==='fert'){const own=tagList('fert');opts=[...own,...opts.filter(o=>!own.includes(o))]}else tagList(f).forEach(x=>{if(!opts.includes(x))opts.push(x)});
+  const val=PH[cur]?PH[cur][0]:cur;if(cur&&!opts.includes(val))opts.push(cur);
+  return`<select id="${id}" ${extra} aria-label="${esc(t(label))}"><option value="">${esc(t(label))}…</option>${opts.map(o=>`<option value="${esc(o)}"${o===val?' selected':''}>${esc(tx(o))}</option>`).join('')}<option value="__other">${esc(t('＋ Make a new one (type it)'))}</option></select><input type="text" class="own" data-fown="${extra.match(/data-fr="(\w+)"/)[1]}" ${extra.replace('data-fr','data-fri')} placeholder="${esc(t('Type it here'))}" hidden aria-label="${esc(t(label))}">`;
+}
+function fertRows(){
+  const L=S.draft.ferts||[];
+  return L.map((r,i)=>`<div class="fertrow" style="border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0">
+    ${optList('fert',r.fert,'Fertiliser','fr-f-'+i,`data-fr="fert" data-i="${i}"`)}
+    <div style="margin-top:8px">${optList('fwhen',r.when,'When','fr-w-'+i,`data-fr="when" data-i="${i}"`)}</div>
+    ${L.length>1?`<button type="button" class="btn sm quiet" data-frdel="${i}" style="margin-top:8px">${ic('trash')}${esc(t('Remove'))}</button>`:''}</div>`).join('')+
+    (L.length<4?`<button type="button" class="btn quiet" data-fradd="1">${ic('plus')}${esc(t('Add another fertiliser'))}</button>`:'');
+}
+function wireFerts(){
+  const box=$('#eferts');if(!box)return;
+  box.querySelectorAll('select[data-fr]').forEach(sel=>sel.addEventListener('change',()=>{
+    const i=Number(sel.dataset.i),k=sel.dataset.fr,own=sel.nextElementSibling;
+    if(sel.value==='__other'){own.hidden=false;own.value='';S.draft.ferts[i][k]='';own.focus()}else{own.hidden=true;S.draft.ferts[i][k]=sel.value}}));
+  box.querySelectorAll('input[data-fown]').forEach(el=>el.addEventListener('input',()=>{const i=Number(el.dataset.i),k=el.dataset.fown;S.draft.ferts[i][k]=el.value.trim();S.draft.ferts[i]['_new_'+k]=el.value.trim()}));
+  box.onclick=e=>{const a=e.target.closest('[data-fradd],[data-frdel]');if(!a)return;
+    if(a.dataset.fradd)S.draft.ferts.push({fert:'',when:''});else S.draft.ferts.splice(Number(a.dataset.frdel),1);
+    box.innerHTML=fertRows();wireFerts()};
 }
 function editJobs(){
   const js=S.draft.jobs||[];
@@ -1289,9 +1326,12 @@ function saveDraft(){
   const nt=S.draft._newTags||{};
   const p=JSON.parse(JSON.stringify(S.draft));for(const k of Object.keys(p))if(k[0]==='_')delete p[k];
   p.name=(p.name||'').trim()||p.kind||t('My plant');
+  const fr=(Array.isArray(S.draft.ferts)?S.draft.ferts:[]).filter(r=>r&&r.fert);
+  p.ferts=fr.slice(0,4).map(r=>({fert:r.fert,when:r.when||''}));p.fert=p.ferts.length?p.ferts[0].fert:'';
   if(!p.created)p.created=new Date().toISOString();
   savePlant(p);
   Object.entries(nt).forEach(([f,v])=>{if(v&&p[f]===v)addTag(f,v)});
+  fr.forEach(r=>{if(r._new_fert&&r._new_fert===r.fert)addTag('fert',r.fert);if(r._new_when&&r._new_when===r.when)addTag('fwhen',r.when)});
   S.draft=null;showToast(t('Saved.'));go('plant',p.id);
 }
 
