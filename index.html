@@ -1050,7 +1050,7 @@ function renderEdit(){
   }));
   app.querySelectorAll('[data-own]').forEach(el=>el.addEventListener('input',()=>{S.draft[el.dataset.own]=el.value.trim()}));
   $('#photoIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;showToast(t('Adding photo…'),null);
-    try{S.draft.photo=await savePhotoFile(f);hideToast();S.draft._file=f;S.draft._idDone=false;S.draft._idName=null;renderEdit();if(S.view==='add'||!S.draft.kind)identifyDraft()}catch(err){showToast(err.message||t('Could not add the photo.'))}};
+    try{S.draft.photo=await savePhotoFile(f);hideToast();S.draft._file=f;S.draft._idDone=false;S.draft._idName=null;S.draft._idNoCare=false;renderEdit();if(S.view==='add'||!S.draft.kind)identifyDraft()}catch(err){showToast(err.message||t('Could not add the photo.'))}};
   paintId();
 }
 function editJobs(){
@@ -1231,30 +1231,54 @@ function symAdvice(p,x){
    ${mine?`<p class="mine" style="margin-top:14px">${esc(mine)}</p>`:''}
    <h3>${esc(t('Likely reasons'))}</h3><ul>${x.why.map(w=>`<li>${esc(L2(w))}</li>`).join('')}</ul>
    <h3>${esc(t('What to do'))}</h3><ul>${x.todo.map(w=>`<li>${esc(L2(w))}</li>`).join('')}</ul>
-   <div id="aiwrap" hidden><h3>${esc(t('Ask about a photo'))}</h3><p class="muted">${esc(t('Take a close photo of the problem and get advice for this plant.'))}</p>
-   <span class="btn filebtn">${ic('camera')}${esc(t('Add a photo'))}<input type="file" accept="image/*" id="aiphoto" aria-label="${esc(t('Add a photo'))}"></span><div id="aiout" class="note" hidden style="white-space:pre-wrap"></div></div>
    <div class="row" style="margin-top:20px"><button type="button" class="btn quiet" id="symback">${ic('back')}${esc(t('Back'))}</button><button type="button" class="btn main" id="symlog">${ic('note')}${esc(t('Write it in the diary'))}</button></div></div>`;
   openDlg(L2(x.n),body,()=>{
     dlg.scrollTop=0;
     $('#symback').onclick=()=>sickDialog(p);
-    let aiText='';
+    const aiText='',aiPhoto='';
     $('#symlog').onclick=()=>{const q=cur(),undo=JSON.parse(JSON.stringify(q));q.log=q.log||[];
       q.log.push({id:uid(),date:today(),t:Date.now(),type:'other',label:x.n[0],note:aiText?aiText.slice(0,600):'',photo:aiPhoto||''});
       savePlant(q);closeDlg();render();showToast(t('Written in the diary.'),()=>{savePlant(undo);render()})};
-    let aiPhoto='';
-    canSee().then(sm=>{if(!sm||!$('#aiwrap'))return;$('#aiwrap').hidden=false;
-      $('#aiphoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const out=$('#aiout');out.hidden=false;out.textContent=t('Looking at your photo…');
-        try{aiPhoto=await savePhotoFile(f).catch(()=> '')}catch(_){}
-        const prompt=`You are helping an older person who is not a plant expert look after a houseplant. Reply in ${lang==='zh'?'Traditional Chinese as used in Hong Kong':'plain, simple English'}, in at most 6 short lines, no markdown headings, no asterisks. Say what you think is wrong, how sure you are, and 2 to 4 simple steps to fix it. If the photo does not show a plant, say so kindly.
-Plant: ${p.kind||p.name||'unknown'}. Where it lives: ${p.place||'unknown'}. Light it likes: ${p.light||'?'}. Watering: ${p.water||'?'}. She thinks the problem is: ${x.n[0]}.`;
-        try{const r=await sm(prompt,{images:[f],onText:({text})=>{out.textContent=text}});aiText=r.text;out.textContent=r.text}
-        catch(err){sampleErr(err);out.textContent=err&&err.text?err.text:t('Sorry, the photo advice is not available right now.')}};
-    });
   });
 }
 
 /* ---------- automatic plant ID from the photo ---------- */
+const PLANTNET_KEY='';
+const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
+/* Pl@ntNet genus/species/family -> preset index */
+const PN_MAP=[[/^Monstera\b/,0],[/^Epipremnum\b/,1],[/^(Sansevieria\b|Dracaena trifasciata)/,2],[/^Spathiphyllum\b/,3],[/^Zamioculcas\b/,5],[/^Chlorophytum\b/,6],
+ [/^Aloe vera\b/,7],[/^Crassula ovata\b/,9],[/^Ficus lyrata\b/,10],[/^Nephrolepis\b/,11],[/^Rosa\b/,13],[/^Solanum lycopersicum\b/,14],
+ [/^(Ocimum|Mentha|Thymus|Petroselinum|Origanum|Coriandrum|Salvia rosmarinus|Rosmarinus|Allium schoenoprasum)\b/,15],[/^Citrus\b/,16]];
+const PN_FAM=[[/^Orchidaceae$/,4],[/^Marantaceae$/,12],[/^(Cactaceae|Crassulaceae)$/,8],[/^Aloe\b/,8]];
+async function identifyPlantNet(force){
+  const d=S.draft;if(!d||!d._file||(d._idDone&&!force)||!PLANTNET_KEY)return;
+  d._idDone=true;d._idState='busy';paintId();
+  try{
+    const img=await shrink(d._file);
+    const fd=new FormData();fd.append('images',img,'plant.jpg');fd.append('organs','auto');
+    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),30000);
+    const r=await fetch('https://my-api.plantnet.org/v2/identify/all?api-key='+encodeURIComponent(PLANTNET_KEY)+'&lang=en&nb-results=3&include-related-images=false',{method:'POST',body:fd,signal:ctl.signal});
+    clearTimeout(tm);
+    if(S.draft!==d)return;
+    if(r.status===404){d._idState='none';return paintId()}
+    if(!r.ok)throw new Error('plantnet '+r.status);
+    const j=await r.json();const top=j&&j.results&&j.results[0];
+    if(!top||!top.species||top.score<0.08){d._idState='none';return paintId()}
+    const sp=top.species,sci=sp.scientificNameWithoutAuthor||'',fam=(sp.family&&sp.family.scientificNameWithoutAuthor)||'';
+    const common=(sp.commonNames||[])[0]||'';
+    let m=-1;for(const[re,i]of PN_MAP)if(re.test(sci)){m=i;break}
+    if(m<0)for(const[re,i]of PN_FAM)if(re.test(fam)||re.test(sci)){m=i;break}
+    d._idState='';d._idSure=top.score>=0.5?'high':top.score>=0.2?'medium':'low';
+    if(m>=0){d._idName=[PRESETS[m].k[0]+(common&&!PRESETS[m].k[0].toLowerCase().includes(common.toLowerCase())?' ('+common+')':''),PRESETS[m].k[1]];
+      const nm=d.name;applyPreset(m,true);if(nm)d.name=nm;return}
+    const label=common?common.charAt(0).toUpperCase()+common.slice(1)+' ('+sci+')':sci;
+    d._idName=[label,label];d._idNoCare=true;
+    if(!d.kind)d.kind=label;if(!d.name)d.name=common?common.charAt(0).toUpperCase()+common.slice(1):sci;
+    renderEdit();
+  }catch(e){if(S.draft===d){d._idState='fail';paintId()}}
+}
 async function identifyDraft(force){
+  if(!inClaude())return identifyPlantNet(force);
   const d=S.draft;if(!d||!d._file||(d._idDone&&!force))return;
   const sm=await canSee();if(!sm)return;
   d._idDone=true;d._idState='busy';paintId();
@@ -1295,7 +1319,8 @@ function paintId(){
   else if(d._idState==='none')h=`<div class="idbox">${esc(t('I couldn’t tell what plant this is. Please pick it from the list below.'))}</div>`;
   else if(d._idState==='fail')h=`<div class="idbox">${esc(t('Plant finder isn’t available right now. Please pick it from the list below.'))}</div>`;
   else if(d._idName&&d._idName[0]){const nm=L2(d._idName)||d._idName[0];const sure=d._idSure==='high'?t('quite sure'):d._idSure==='medium'?t('fairly sure'):t('not sure');
-    h=`<div class="idbox">${ic('check')} ${esc(lang==='zh'?`看起來是「${nm}」（${sure}）。已經自動填好打理方法。`:`This looks like ${nm} (${sure}). Its care has been filled in for you.`)}<br><span class="muted" style="font-weight:400">${esc(t('Not right? Pick the correct plant below.'))}</span></div>`}
+    h=d._idNoCare?`<div class="idbox">${ic('check')} ${esc(lang==='zh'?`看起來是「${nm}」（${sure}）。這種植物不在常見植物清單裏，請在下面填寫打理方法，或選一種相似的植物。`:`This looks like ${nm} (${sure}). It isn’t in the list of common plants, so please fill in its care below or pick a similar plant.`)}</div>`:
+    `<div class="idbox">${ic('check')} ${esc(lang==='zh'?`看起來是「${nm}」（${sure}）。已經自動填好打理方法。`:`This looks like ${nm} (${sure}). Its care has been filled in for you.`)}<br><span class="muted" style="font-weight:400">${esc(t('Not right? Pick the correct plant below.'))}</span></div>`}
   box.innerHTML=h;
 }
 
@@ -1310,8 +1335,27 @@ const SEASON=[
 SEASON.forEach(x=>{addPh(x.n);x.tips.forEach(addPh)});
 let wx=null,wxBusy=false,wxTried=false;
 try{const c=JSON.parse(localStorage.getItem('pn-wx')||'null');if(c&&c.date===today())wx=c}catch(e){}
+const WX_LAT=51.4146,WX_LON=-2.5835;
+const WMO=c=>c===0||c===1?['sun','Sunny','天晴']:c===2?['cloud','Some sun and some cloud','時晴時多雲']:c===3?['cloud','Cloudy','多雲']:c===45||c===48?['cloud','Foggy','有霧']:
+ (c>=51&&c<=57)?['rain','Drizzle','毛毛雨']:(c>=61&&c<=67)||(c>=80&&c<=82)?['rain','Rain','有雨']:(c>=71&&c<=77)||c===85||c===86?['snow','Snow','下雪']:c>=95?['rain','Thunderstorms','雷暴']:['cloud','Mixed weather','天氣多變'];
+async function openMeteo(){
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+WX_LAT+'&longitude='+WX_LON+'&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max&timezone=Europe%2FLondon&forecast_days=4';
+  const r=await fetch(u);if(!r.ok)throw new Error('weather '+r.status);const j=await r.json();const dl=j.daily;
+  const code=Number(dl.weather_code[0]),[icon,en,zh]=WMO(code);
+  const lo=Number(dl.temperature_2m_min[0]),hi=Number(dl.temperature_2m_max[0]),rain=Number(dl.precipitation_sum[0])||0,gust=Number(dl.wind_gusts_10m_max[0])||0;
+  const minNext=Math.min(...dl.temperature_2m_min.slice(0,4).map(Number).filter(isFinite));
+  const frost=minNext<3,windy=gust>=50,dry=dl.precipitation_sum.slice(0,4).every(x=>!(Number(x)>0.5));
+  const tips=[];
+  if(hi<=6)tips.push(['A cold day. Keep houseplants off cold windowsills and away from draughty doors.','今天很冷。室內植物不要放在冰冷的窗台，也要避開有風的門口。']);
+  if(rain>=5)tips.push(['A wet day. No need to water outdoor pots. Check they can drain and aren’t sitting in water.','今天下雨。戶外盆栽不用淋水。檢查花盆可以排水，沒有浸在水裏。']);
+  if(windy)tips.push(['Strong wind is expected. Move tall or light pots to a sheltered spot.','預計有強風。把高或輕的盆栽搬到有遮擋的地方。']);
+  if(hi>=25)tips.push(['A hot day. Water outdoor pots in the evening and keep delicate plants out of strong sun.','今天很熱。傍晚為戶外盆栽淋水，嬌嫩的植物要避開猛烈陽光。']);
+  if(dry&&hi>=15)tips.push(['No rain for a few days. Check outdoor pots every day, as they dry out quickly.','未來幾天沒有雨。每天檢查戶外盆栽，因為它們很快會乾。']);
+  return {date:today(),now_en:en+' today.',now_zh:'今天'+zh+'。',low:lo,high:hi,icon:frost&&icon==='sun'?'frost':icon,frost,tips:tips.slice(0,3),sources:['https://open-meteo.com/']};
+}
 async function loadWeather(){
   if(wxBusy||wxTried||(wx&&wx.date===today()))return;wxBusy=true;wxTried=true;
+  if(!inClaude()){try{wx=await openMeteo();try{localStorage.setItem('pn-wx',JSON.stringify(wx))}catch(e){};maybeRender()}catch(e){}finally{wxBusy=false}return}
   try{
     if(mode==='cloud'&&db){const sn=await db.doc('meta/weather').get();const v=sn.exists&&sn.data();if(v&&v.date===today()&&v.now_en){wx=v;try{localStorage.setItem('pn-wx',JSON.stringify(wx))}catch(e){};maybeRender();return}}
     const sm=await getSample();if(!sm||sampleOff)return;
