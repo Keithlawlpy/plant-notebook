@@ -178,6 +178,7 @@ dialog.wide{width:min(1000px,calc(100vw - 20px))}
 .size .langbtn{min-width:96px;background:#fff;color:var(--leafdeep);border-color:#fff;font-size:1rem;margin-inline-end:8px}
 .tag{display:inline-block;font-size:.7rem;font-weight:700;background:var(--sun);color:#1a1a1a;border-radius:8px;padding:2px 8px;vertical-align:middle}
 .status{font-size:.8rem;color:#d8eedd;width:100%}
+ul.tagl{list-style:none;padding:0;margin:8px 0}ul.tagl li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:2px solid var(--line)}ul.tagl .tn{font-weight:700;font-size:1.1rem;flex:1 1 10em}ul.tagl .tb{display:flex;gap:8px;flex-wrap:wrap}ul.tagl input{flex:1 1 12em;min-height:56px;padding:10px 14px;border:3px solid var(--line);border-radius:14px;font-size:1.05rem}
 .acct{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer;padding:4px 0 4px 10px;min-height:0}
 .signin{max-width:620px;margin:10px auto}
 .signin #si-id{width:100%;min-height:64px;padding:12px 16px;border:3px solid var(--line);border-radius:14px;background-color:var(--card);font-size:1.2rem}
@@ -289,6 +290,12 @@ const ZH={
 '1. What kind of plant is it?':'1. 這是甚麼植物？',
 'Pick one and its care is filled in for you. You can change anything afterwards.':'選一個，打理方法會自動填好。之後可以隨時更改。',
 'Something else':'其他','I’ll fill it in myself':'我自己填寫',
+'＋ Make a new one (type it)':'＋ 新增一個（自己輸入）','＋ Make a new one':'＋ 新增一個','✎ Change or delete my own':'✎ 更改或刪除我自己的',
+'Change or delete my own':'更改或刪除我自己的','My own choices':'我自己的選項','Rename':'改名','Delete':'刪除','Yes, delete':'確定刪除',
+'New name':'新名稱','Save':'儲存','You haven’t made any of your own yet.':'你還未新增自己的選項。',
+'Deleting only removes it from the list. Plants that already use it keep it.':'刪除只會從清單移走，已經用緊的植物會保留。',
+'Name of the new label':'新標籤的名稱','Use this label':'用這個標籤','Name of the new job':'新工作的名稱','Your new one is saved for next time.':'已儲存，下次可以再用。',
+'Where it lives':'擺放位置','Type of plant':'植物種類','Temperature':'溫度','Feeding':'施肥','Jobs':'工作','Photo labels':'相片標籤',
 '2. About your plant':'2. 關於你的植物','Change photo':'更換相片','Take or choose a photo':'影相或選擇相片','Plant photo':'植物相片',
 'What do you call it?':'你叫它做甚麼？','For example “Big monstera” or “Kitchen basil”':'例如「大龜背竹」或「廚房羅勒」',
 'What type of plant is it?':'這是甚麼品種？','Where does it live?':'它放在哪裡？','For example “Living room window” or “Back garden”':'例如「客廳窗邊」或「後花園」',
@@ -426,18 +433,34 @@ roots:{l:['Roots','根部'],i:'roots',c:'#8a5a32'},
 soil:{l:['Soil','泥土'],i:'soil',c:'#6d4c3d'},
 problem:{l:['Problem spot','問題位置'],i:'help',c:'#c0392b'},
 other:{l:['Other','其他'],i:'camera',c:'#55606a'}};
-const partOf=k=>PARTS[k]?k:'other';
-const partIc=(k,small)=>`<span class="bi${small?' s':''}" style="background:${PARTS[partOf(k)].c}" aria-hidden="true">${ic(PARTS[partOf(k)].i)}</span>`;
-const partName=k=>L2(PARTS[partOf(k)].l);
-const partTiles=(id,sel)=>`<div class="tiles" id="${id}">`+Object.keys(PARTS).map(k=>`<button type="button" class="chip tile" data-v="${k}" aria-pressed="${sel===k}">${partIc(k)}<span>${esc(partName(k))}</span></button>`).join('')+'</div>';
+const partOf=k=>PARTS[k]?k:(typeof k==='string'&&k.startsWith('c:')&&k.length>2?k:'other');
+const partDef=k=>PARTS[k]||PARTS.other;
+const partIc=(k,small)=>`<span class="bi${small?' s':''}" style="background:${partDef(partOf(k)).c}" aria-hidden="true">${ic(partDef(partOf(k)).i)}</span>`;
+const partName=k=>{k=partOf(k);return k.startsWith('c:')?k.slice(2):L2(PARTS[k].l)};
+const partTiles=(id,sel)=>`<div id="${id}-wrap"><div class="tiles" id="${id}">`+Object.keys(PARTS).map(k=>`<button type="button" class="chip tile" data-v="${k}" aria-pressed="${sel===k}">${partIc(k)}<span>${esc(partName(k))}</span></button>`).join('')+
+  tagList('part').map(n=>`<button type="button" class="chip tile" data-v="${esc('c:'+n)}" aria-pressed="${sel==='c:'+n}">${partIc('other')}<span>${esc(n)}</span></button>`).join('')+
+  `<button type="button" class="chip tile" data-v="__new" aria-pressed="false">${partIc('other')}<span>${esc(t('＋ Make a new one'))}</span></button></div>
+  <div class="newtag" id="${id}-new" hidden><label class="f" for="${id}-newin">${esc(t('Name of the new label'))}</label><input type="text" id="${id}-newin"><button type="button" class="btn main" id="${id}-newok" style="margin-top:10px">${ic('check')}${esc(t('Use this label'))}</button></div>`+
+  (tagList('part').length?`<p style="margin-top:8px"><button type="button" class="btn sm quiet" data-act="tags" data-f="part">${esc(t('Change or delete my own'))}</button></p>`:'')+'</div>';
+function wirePartTiles(id,onPick){
+  const box=$('#'+id);if(!box)return;
+  box.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.v;
+    if(k==='__new'){$('#'+id+'-new').hidden=false;$('#'+id+'-newin').focus();return}
+    box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));onPick(k)};
+  const ok=()=>{const n=$('#'+id+'-newin').value.trim();if(!n)return;
+    let k=Object.keys(PARTS).find(x=>PARTS[x].l.some(y=>y.toLowerCase()===n.toLowerCase()));
+    if(!k){const ex=tagList('part').find(x=>x.toLowerCase()===n.toLowerCase());if(!ex)addTag('part',n);k='c:'+(ex||n)}
+    $('#'+id+'-wrap').outerHTML=partTiles(id,k);wirePartTiles(id,onPick);onPick(k)};
+  $('#'+id+'-newok').onclick=ok;$('#'+id+'-newin').onkeydown=e=>{if(e.key==='Enter')ok()};
+}
 /* every photo of a plant: saved album first, then older photos from the diary and the main photo */
 function albumOf(p){
   const out=[],seen=new Set(),add=o=>{if(o&&o.id&&!seen.has(o.id)){seen.add(o.id);out.push(o)}};
   (p.photos||[]).forEach(o=>add({id:o.id,part:partOf(o.part),date:o.date||'',note:o.note||''}));
   (p.log||[]).forEach(e=>{if(e.photo)add({id:e.photo,part:partOf(e.part||(e.photo===p.photo?'whole':'other')),date:e.date||'',note:e.note||''})});
   if(p.photo)add({id:p.photo,part:'whole',date:'',note:''});
-  const ord=Object.keys(PARTS);
-  return out.sort((a,b)=>ord.indexOf(a.part)-ord.indexOf(b.part)||((b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:0));
+  const ord=Object.keys(PARTS),po=k=>{const i=ord.indexOf(k);return i<0?ord.length-1:i};
+  return out.sort((a,b)=>po(a.part)-po(b.part)||((b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:0));
 }
 const jobName=j=>j.type==='other'?(tx(j.label)||t('Job')):jl(j.type);
 const howOften=j=>{
@@ -500,6 +523,76 @@ const OPTS={
 };
 addPh(['Normal room temperature','一般室溫']);addPh(['No feeding needed','不需要施肥']);
 const tx=s=>{const p=PH[s];return p?p[lang==='zh'?1:0]:(s||'')};
+
+/* ---------- my own choices (tags), shared through the same store as the plants ---------- */
+const TAG_ID='__tags',TAG_FIELDS=['place','kind','temp','soil','feed','job','part'];
+const TAG_NAMES={place:['Where it lives','擺放位置'],kind:['Type of plant','植物種類'],temp:['Temperature','溫度'],soil:['Soil','泥土'],feed:['Feeding','施肥'],job:['Jobs','工作'],part:['Photo labels','相片標籤']};
+let TAGS={};
+const tagList=f=>Array.isArray(TAGS[f])?TAGS[f]:[];
+function takeTags(list){
+  const r=list.find(p=>p&&p.id===TAG_ID);
+  if(r){TAGS={};TAG_FIELDS.forEach(f=>{if(Array.isArray(r[f]))TAGS[f]=r[f].map(String).filter(Boolean)})}
+  return list.filter(p=>p&&p.id!==TAG_ID);
+}
+function saveTags(){
+  const body={};TAG_FIELDS.forEach(f=>body[f]=tagList(f));
+  const run=async()=>{
+    if(mode==='cloud')await db.collection('plants').doc(TAG_ID).set(body);
+    else if(mode==='supa'){const{error}=await sb.from('plants').upsert({user_id:sbUser.id,id:TAG_ID,data:body,updated_at:new Date().toISOString()},{onConflict:'user_id,id'});if(error)throw new Error(error.message)}
+    else if(mode==='local')await Local.put(Object.assign({id:TAG_ID},body));
+  };
+  pending++;
+  return run().catch(e=>showToast(t('Could not save. Please try again.')+' ('+(e&&e.message||e)+')')).finally(()=>{pending--});
+}
+function builtIn(f,v){
+  v=String(v).toLowerCase();
+  if(f==='job')return Object.values(JOBS).some(x=>x.l.some(y=>y.toLowerCase()===v));
+  if(f==='part')return Object.values(PARTS).some(x=>x.l.some(y=>y.toLowerCase()===v));
+  return OPTS[f]().some(o=>o.some(y=>String(y).toLowerCase()===v));
+}
+function addTag(f,v){
+  v=String(v||'').trim();if(!v||v.length>80||builtIn(f,v)||tagList(f).some(x=>x.toLowerCase()===v.toLowerCase()))return;
+  TAGS[f]=[...tagList(f),v];saveTags();showToast(t('Your new one is saved for next time.'));
+}
+function renameTag(f,old,nv){
+  const L=tagList(f);
+  TAGS[f]=L.some(x=>x!==old&&x.toLowerCase()===nv.toLowerCase())?L.filter(x=>x!==old):L.map(x=>x===old?nv:x);
+  saveTags();
+  plants.slice().forEach(p0=>{const p=JSON.parse(JSON.stringify(p0));let ch=false;
+    if(f==='job'){(p.jobs||[]).forEach(j=>{if(j.type==='other'&&j.label===old){j.label=nv;ch=true}});(p.log||[]).forEach(e=>{if(e.type==='other'&&e.label===old){e.label=nv;ch=true}})}
+    else if(f==='part'){(p.photos||[]).forEach(o=>{if(o.part==='c:'+old){o.part='c:'+nv;ch=true}});(p.log||[]).forEach(e=>{if(e.part==='c:'+old){e.part='c:'+nv;ch=true}})}
+    else if(p[f]===old){p[f]=nv;ch=true}
+    if(ch)savePlant(p)});
+  if(S.draft){if(f!=='job'&&f!=='part'&&S.draft[f]===old)S.draft[f]=nv;if(f==='job')(S.draft.jobs||[]).forEach(j=>{if(j.type==='other'&&j.label===old)j.label=nv})}
+  if(f==='place'&&roomSel===old)roomSel=nv;
+  if(f==='part'&&albumPart==='c:'+old)albumPart='c:'+nv;
+}
+function tagsDialog(only){
+  const fields=only?[only]:TAG_FIELDS;
+  const draw=()=>{
+    let h='';
+    const any=fields.some(f=>tagList(f).length);
+    if(!any)h+=`<p>${esc(t('You haven’t made any of your own yet.'))}</p>`;
+    fields.forEach(f=>{const L=tagList(f);if(!L.length)return;
+      h+=`<h3>${esc(L2(TAG_NAMES[f]))}</h3><ul class="tagl">`+L.map((n,i)=>`<li data-f="${f}" data-i="${i}"><span class="tn">${esc(n)}</span><span class="tb"><button type="button" class="btn sm quiet" data-tg="ren">${ic('pencil')}${esc(t('Rename'))}</button><button type="button" class="btn sm danger" data-tg="del">${ic('trash')}${esc(t('Delete'))}</button></span></li>`).join('')+'</ul>'});
+    if(any)h+=`<p class="muted" style="margin-top:14px">${esc(t('Deleting only removes it from the list. Plants that already use it keep it.'))}</p>`;
+    h+=`<div class="row" style="margin-top:16px"><button type="button" class="btn main" data-act="close">${ic('check')}${esc(t('Done'))}</button></div>`;
+    dlg.querySelector('.db').innerHTML=h;
+  };
+  openDlg(t('My own choices'),'',()=>{
+    draw();
+    dlg.addEventListener('close',()=>{if(S.view==='edit'||S.view==='add')renderEdit()},{once:true});
+    dlg.querySelector('.db').onclick=e=>{
+      const b=e.target.closest('[data-tg]');if(!b)return;const li=b.closest('li'),f=li.dataset.f,i=Number(li.dataset.i),old=tagList(f)[i];if(old===undefined)return draw();
+      if(b.dataset.tg==='del'){if(li.dataset.sure){TAGS[f]=tagList(f).filter((_,j)=>j!==i);saveTags();draw();if(S.view!=='edit'&&S.view!=='add')render();return}
+        li.dataset.sure='1';b.innerHTML=ic('trash')+esc(t('Yes, delete'));return}
+      if(b.dataset.tg==='ren'){li.innerHTML=`<input type="text" value="${esc(old)}" aria-label="${esc(t('New name'))}"><span class="tb"><button type="button" class="btn sm quiet" data-tg="no">${esc(t('Cancel'))}</button><button type="button" class="btn sm main" data-tg="ok">${ic('check')}${esc(t('Save'))}</button></span>`;
+        const inp=li.querySelector('input');inp.focus();inp.onkeydown=ev=>{if(ev.key==='Enter')li.querySelector('[data-tg=ok]').click()};return}
+      if(b.dataset.tg==='no')return draw();
+      if(b.dataset.tg==='ok'){const nv=li.querySelector('input').value.trim();if(nv&&nv!==old){renameTag(f,old,nv);if(S.view!=='edit'&&S.view!=='add')render()}draw()}
+    };
+  });
+}
 
 /* ---------- storage ---------- */
 let plants=[], mode='loading', db=null, assets=null, loaded=false, readOnly=false, statusKey='Opening your notebook…';
@@ -595,7 +688,7 @@ async function boot(){
     try{assets=await Promise.race([window.claude.use('assets'),sleep(15000).then(()=>null)])}catch(e){assets=null}
     let timer=setTimeout(()=>{if(!loaded)setStatus('Can’t reach your notebook yet. Check the internet connection.')},10000);
     db.collection('plants').onSnapshot(snap=>{
-      plants=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));
+      plants=takeTags(snap.docs.map(d=>Object.assign({},d.data(),{id:d.id})));
       if(!snap.metadata.fromCache){loaded=true;clearTimeout(timer);setStatus('Saved online. Open this page on any device to see your plants.')}
       else if(!loaded)setStatus('Showing your last saved copy…');
       loaded=loaded||snap.size>0;
@@ -622,7 +715,7 @@ async function boot(){
 }
 function startLocal(localOK){
   signin=null;$('#acct').hidden=!sb;$('#acct').textContent=t('Sign in');
-  if(localOK){mode='local';Local.all().then(a=>{plants=a;loaded=true;setStatus('Saved on this device and this browser only.');render()})}
+  if(localOK){mode='local';Local.all().then(a=>{plants=takeTags(a);loaded=true;setStatus('Saved on this device and this browser only.');render()})}
   else{mode='memory';loaded=true;setStatus('This browser can’t save. Your changes will be lost when you close the page.');render()}
 }
 
@@ -648,7 +741,8 @@ async function startSupa(user){
   await sbLoad();
   try{
     if(!plants.length&&Local.db){
-      const local=await Local.all();
+      const all=await Local.all(),lt=all.find(p=>p.id===TAG_ID),local=all.filter(p=>p.id!==TAG_ID);
+      if(lt){TAG_FIELDS.forEach(f=>{(Array.isArray(lt[f])?lt[f]:[]).forEach(v=>{if(!tagList(f).some(x=>x.toLowerCase()===String(v).toLowerCase()))TAGS[f]=[...tagList(f),String(v)]})});saveTags()}
       if(local.length){
         showToast(t('Copying your plants from this device to your online notebook…'),null);
         for(const p of local){const q=await movePhotos(p);await savePlant(q)}
@@ -667,7 +761,7 @@ async function sbLoad(){
   const{data,error}=await sb.from('plants').select('id,data');
   if(error){if(!loaded){loaded=true;render()}setStatus('Your notebook can’t be reached right now. Changes may not save.');return}
   if(pending>0)return sbLoad();
-  plants=(data||[]).map(r=>Object.assign({},r.data,{id:r.id}));
+  plants=takeTags((data||[]).map(r=>Object.assign({},r.data,{id:r.id})));
   const first=!loaded;loaded=true;setStatus('Saved online. Your plants show on every device where you sign in.');
   first?render():maybeRender();
 }
@@ -842,6 +936,7 @@ function renderPlants(){
   else if(rooms.length>1)h+=`<div class="chips rooms" role="group" aria-label="${esc(t('Show plants in'))}"><button type="button" class="chip" data-room="" aria-pressed="${!roomSel}">${esc(t('Everywhere'))}</button>${rooms.map(r=>`<button type="button" class="chip" data-room="${esc(r)}" aria-pressed="${r===roomSel}">${esc(tx(r))} <span class="n">${plants.filter(p=>p.place===r).length}</span></button>`).join('')}</div>`;
   if(plants.length>6)h+=`<div class="search"><label class="f" for="q">${esc(t('Find a plant'))}</label><input type="text" id="q" placeholder="${esc(t('Type a name'))}" value="${esc(plantQ)}"></div>`;
   h+='<div id="pgrid"></div>';
+  if(TAG_FIELDS.some(f=>tagList(f).length))h+=`<p style="margin-top:28px"><button class="btn quiet" data-act="tags">${ic('pencil')}${esc(t('My own choices'))}</button></p>`;
   app.innerHTML=h;
   paintGrid();
   const q=$('#q');if(q)q.oninput=()=>{plantQ=q.value;plantPage=1;paintGrid()};
@@ -917,7 +1012,7 @@ function albumBlock(p){
   const list=albumPart?all.filter(x=>x.part===albumPart):all;
   let h=`<h2 id="photos">${ic('camera')}${esc(t('Photos'))} <span class="muted" style="font-size:1rem">(${all.length})</span></h2>`;
   if(!all.length)return h+`<p class="muted">${esc(t('No photos yet. Add the whole plant, then close-ups of the leaves, stem and flowers, so you can see every part.'))}</p>`;
-  const used=Object.keys(PARTS).filter(k=>cnt[k]);
+  const used=[...Object.keys(PARTS),...Object.keys(cnt).filter(k=>!PARTS[k])].filter(k=>cnt[k]);
   if(used.length>1)h+=`<div class="chips" role="group" style="margin-bottom:14px"><button class="chip" data-act="apart" data-v="" aria-pressed="${!albumPart}">${esc(t('All'))} (${all.length})</button>`+used.map(k=>`<button class="chip" data-act="apart" data-v="${k}" aria-pressed="${albumPart===k}">${partIc(k,1)}${esc(partName(k))} (${cnt[k]})</button>`).join('')+'</div>';
   h+=`<div class="album">`+list.map(x=>`<button class="aph" data-act="view" data-ph="${esc(x.id)}" aria-label="${esc(partName(x.part)+(x.date?', '+nice(x.date):''))}"><img data-ph="${esc(x.id)}" alt="" loading="lazy">${x.id===p.photo?`<span class="star" title="${esc(t('Main photo'))}">${ic('star')}</span>`:''}<span class="cap">${partIc(x.part,1)}<span>${esc(partName(x.part))}${x.date?`<small>${esc(nice(x.date))}</small>`:''}</span></span></button>`).join('')+'</div>';
   return h+`<p class="hint" style="margin-top:8px">${esc(t('Tap a photo to see it big. You can zoom in and go to the next one.'))}</p>`;
@@ -931,7 +1026,7 @@ function addPhotosDialog(files){
    <label class="f" for="pnote">${esc(t('Note'))} <span class="hint">${esc(t('If you like'))}</span></label><input type="text" id="pnote" placeholder="${esc(t('For example “new leaf at the top”'))}">
    <div class="row" style="margin-top:22px"><button type="button" class="btn quiet" data-act="close">${esc(t('Cancel'))}</button><button type="button" class="btn main" id="psave">${ic('check')}${esc(files.length>1?tf('Save {n} photos','儲存 {n} 張相片',{n:files.length}):t('Save photo'))}</button></div>`;
   openDlg(t('Add photos'),body,()=>{
-    $('#ppart').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;part=b.dataset.v;$('#ppart').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))};
+    wirePartTiles('ppart',k=>{part=k});
     $('#psave').onclick=async()=>{
       const note=$('#pnote').value.trim(),pid=S.id;closeDlg();urls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});
       let done=0,err=null;const q=JSON.parse(JSON.stringify(plants.find(x=>x.id===pid)));q.photos=albumOf(q);q.log=q.log||[];
@@ -982,7 +1077,7 @@ function photoViewer(id){
       dlg.onkeydown=e=>{if(!$('#zw'))return;if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}};
       const m=$('#vmain');if(m)m.onclick=async()=>{const q=cur();q.photo=x.id;await savePlant(q);showToast(t('Main photo changed.'));draw()};
       $('#vlabel').onclick=()=>{relabel=!relabel;$('#vparts').hidden=!relabel;$('#vlabel').setAttribute('aria-expanded',relabel)};
-      $('#vpart').onclick=async e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.v;const q=cur();q.photos=albumOf(q);const o=q.photos.find(y=>y.id===x.id);if(o)o.part=k;(q.log||[]).forEach(en=>{if(en.photo===x.id)en.part=k});await savePlant(q);x.part=k;relabel=false;showToast(t('Label changed.'));draw()};
+      wirePartTiles('vpart',async k=>{const q=cur();q.photos=albumOf(q);const o=q.photos.find(y=>y.id===x.id);if(o)o.part=k;(q.log||[]).forEach(en=>{if(en.photo===x.id)en.part=k});await savePlant(q);x.part=k;relabel=false;showToast(t('Label changed.'));draw()});
       $('#vdel').onclick=async()=>{const q=cur(),undo=JSON.parse(JSON.stringify(q));q.photos=albumOf(q).filter(y=>y.id!==x.id);q.log=(q.log||[]).filter(en=>!(en.type==='photo'&&en.photo===x.id)).map(en=>{if(en.photo===x.id){en=Object.assign({},en);delete en.photo}return en});
         if(q.photo===x.id)q.photo=((q.photos.find(y=>y.part==='whole')||q.photos[0])||{}).id||'';
         await savePlant(q);list=list.filter(y=>y.id!==x.id);if(i>=list.length)i=list.length-1;
@@ -998,11 +1093,12 @@ function pick(f,label,hint=''){
   const cur=S.draft[f]||'';
   let opts=OPTS[f]().map(o=>o[0]);
   if(f==='place')plants.forEach(p=>{if(p.place&&!opts.includes(p.place)&&!PH[p.place])opts.push(p.place)});
+  tagList(f).forEach(x=>{if(!opts.includes(x))opts.push(x)});
   const known=!cur||opts.includes(cur)||(PH[cur]&&opts.includes(PH[cur][0]));
   const val=PH[cur]?PH[cur][0]:cur;
   if(cur&&!known)opts.push(cur);
   return`<label class="f" for="f-${f}">${esc(t(label))}${hint?`<span class="hint">${esc(t(hint))}</span>`:''}</label>
-  <select id="f-${f}" data-pick="${f}"><option value="">${esc(t('Choose…'))}</option>${opts.map(o=>`<option value="${esc(o)}"${o===val?' selected':''}>${esc(tx(o))}</option>`).join('')}<option value="__other">${esc(t('Something else (type it)'))}</option></select>
+  <select id="f-${f}" data-pick="${f}"><option value="">${esc(t('Choose…'))}</option>${opts.map(o=>`<option value="${esc(o)}"${o===val?' selected':''}>${esc(tx(o))}</option>`).join('')}<option value="__other">${esc(t('＋ Make a new one (type it)'))}</option>${tagList(f).length?`<option value="__manage">${esc(t('✎ Change or delete my own'))}</option>`:''}</select>
   <input type="text" id="f-${f}-own" class="own" data-own="${f}" placeholder="${esc(t('Type it here'))}" hidden aria-label="${esc(t(label))}">`;
 }
 function field(f,label,hint='',type='text'){
@@ -1045,10 +1141,11 @@ function renderEdit(){
   app.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{S.draft[el.dataset.f]=el.value}));
   app.querySelectorAll('[data-pick]').forEach(sel=>sel.addEventListener('change',()=>{
     const f=sel.dataset.pick,own=$('#f-'+f+'-own');
+    if(sel.value==='__manage'){const v=S.draft[f]||'';sel.value=[...sel.options].some(o=>o.value===v)?v:(PH[v]&&[...sel.options].some(o=>o.value===PH[v][0])?PH[v][0]:'');return tagsDialog(f)}
     if(sel.value==='__other'){own.hidden=false;own.value='';S.draft[f]='';own.focus()}
     else{own.hidden=true;S.draft[f]=sel.value}
   }));
-  app.querySelectorAll('[data-own]').forEach(el=>el.addEventListener('input',()=>{S.draft[el.dataset.own]=el.value.trim()}));
+  app.querySelectorAll('[data-own]').forEach(el=>el.addEventListener('input',()=>{const v=el.value.trim();S.draft[el.dataset.own]=v;S.draft._newTags=S.draft._newTags||{};S.draft._newTags[el.dataset.own]=v}));
   $('#photoIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;showToast(t('Adding photo…'),null);
     try{S.draft.photo=await savePhotoFile(f);hideToast();S.draft._file=f;S.draft._idDone=false;S.draft._idName=null;S.draft._idNoCare=false;renderEdit();if(S.view==='add'||!S.draft.kind)identifyDraft()}catch(err){showToast(err.message||t('Could not add the photo.'))}};
   paintId();
@@ -1069,10 +1166,12 @@ function applyPreset(i,fromId){
   renderEdit();
 }
 function saveDraft(){
+  const nt=S.draft._newTags||{};
   const p=JSON.parse(JSON.stringify(S.draft));for(const k of Object.keys(p))if(k[0]==='_')delete p[k];
   p.name=(p.name||'').trim()||p.kind||t('My plant');
   if(!p.created)p.created=new Date().toISOString();
   savePlant(p);
+  Object.entries(nt).forEach(([f,v])=>{if(v&&p[f]===v)addTag(f,v)});
   S.draft=null;showToast(t('Saved.'));go('plant',p.id);
 }
 
@@ -1092,11 +1191,20 @@ function closeDlg(){
   dlg.removeAttribute('open');const bg=$('#shimbg');if(bg)bg.remove();if(S.view==='home'||S.view==='plant')render();
 }
 dlg.addEventListener('close',()=>{if(['home','plant','plants','soon'].includes(S.view))render()});
-const typeChips=(id,sel)=>`<div class="tiles" id="${id}">`+Object.entries(JOBS).map(([k,v])=>`<button type="button" class="chip tile" data-v="${k}" aria-pressed="${sel===k}">${bigIc(k)}<span>${esc(L2(v.l))}</span></button>`).join('')+'</div>';
+const isJobTag=l=>!!l&&tagList('job').some(n=>n.toLowerCase()===String(l).toLowerCase());
+const typeChips=(id,sel,selLabel)=>`<div class="tiles" id="${id}">`+Object.entries(JOBS).filter(([k])=>k!=='other').map(([k,v])=>`<button type="button" class="chip tile" data-v="${k}" aria-pressed="${sel===k}">${bigIc(k)}<span>${esc(L2(v.l))}</span></button>`).join('')+
+  tagList('job').map(n=>`<button type="button" class="chip tile" data-v="other" data-label="${esc(n)}" aria-pressed="${sel==='other'&&String(selLabel||'').toLowerCase()===n.toLowerCase()}">${bigIc('other')}<span>${esc(n)}</span></button>`).join('')+
+  `<button type="button" class="chip tile" data-v="other" data-new="1" aria-pressed="${sel==='other'&&!isJobTag(selLabel)}">${bigIc('other')}<span>${esc(t('＋ Make a new one'))}</span></button></div>`+
+  (tagList('job').length?`<p style="margin-top:8px"><button type="button" class="btn sm quiet" data-act="tags" data-f="job">${esc(t('Change or delete my own'))}</button></p>`:'');
+function jobTileClick(id,wrap,input,e,set){const b=e.target.closest('.chip');if(!b)return;
+  $('#'+id).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  if(b.dataset.label){set(b.dataset.v,b.dataset.label);$('#'+wrap).hidden=true}
+  else{set(b.dataset.v,'');$('#'+wrap).hidden=b.dataset.v!=='other';if(b.dataset.new){$('#'+input).value='';$('#'+input).focus()}}}
 function jobDialog(existing,onSave){
   const j=existing?Object.assign({},existing):{id:uid(),type:'water',label:'',note:'',every:7,unit:'d',next:today(),last:''};
-  const body=`<label class="f">${esc(t('What needs doing?'))}</label>`+typeChips('jtype',j.type)+`
-   <div id="jlabelWrap" ${j.type==='other'?'':'hidden'}><label class="f" for="jlabel">${esc(t('Name of the job'))}</label><input type="text" id="jlabel" value="${esc(tx(j.label))}" placeholder="${esc(t('For example “Tie up the stem”'))}"></div>
+  const startTag=j.type==='other'&&isJobTag(tx(j.label))?tagList('job').find(n=>n.toLowerCase()===tx(j.label).toLowerCase()):'';
+  const body=`<label class="f">${esc(t('What needs doing?'))}</label>`+typeChips('jtype',j.type,tx(j.label))+`
+   <div id="jlabelWrap" ${j.type==='other'&&!startTag?'':'hidden'}><label class="f" for="jlabel">${esc(t('Name of the job'))}</label><input type="text" id="jlabel" value="${esc(tx(j.label))}" placeholder="${esc(t('For example “Tie up the stem”'))}"></div>
    <label class="f">${esc(t('How often?'))}</label><div class="chips" id="jfreq">
     <button type="button" class="chip" data-v="repeat" aria-pressed="${j.unit!=='once'}">${esc(t('Again and again'))}</button>
     <button type="button" class="chip" data-v="once" aria-pressed="${j.unit==='once'}">${esc(t('Just once'))}</button></div>
@@ -1108,11 +1216,13 @@ function jobDialog(existing,onSave){
     let type=j.type,freq=j.unit==='once'?'once':'repeat';
     $('#junit').value=j.unit==='once'?'d':j.unit;
     const origLabel=tx(j.label),origNote=tx(j.note);
-    $('#jtype').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;type=b.dataset.v;$('#jtype').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#jlabelWrap').hidden=type!=='other'};
+    let tagLabel=startTag;
+    $('#jtype').onclick=e=>jobTileClick('jtype','jlabelWrap','jlabel',e,(v,l)=>{type=v;tagLabel=l});
     $('#jfreq').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;freq=b.dataset.v;$('#jfreq').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#jrep').hidden=freq==='once'};
     $('#jsave').onclick=()=>{
       const n=$('#jnext').value,lab=$('#jlabel').value.trim(),nt=$('#jnote').value.trim();
-      Object.assign(j,{type,label:type==='other'?(lab===origLabel?j.label:lab)||t('Job'):'',note:nt===origNote?j.note:nt,unit:freq==='once'?'once':$('#junit').value,every:Math.max(1,Math.min(365,parseInt($('#jevery').value)||1)),next:okDate(n)?n:today()});
+      if(type==='other'&&!tagLabel&&lab&&lab!==origLabel)addTag('job',lab);
+      Object.assign(j,{type,label:type==='other'?(tagLabel||(lab===origLabel?j.label:lab)||t('Job')):'',note:nt===origNote?j.note:nt,unit:freq==='once'?'once':$('#junit').value,every:Math.max(1,Math.min(365,parseInt($('#jevery').value)||1)),next:okDate(n)?n:today()});
       closeDlg();onSave(j);
     };
     if(existing)$('#jdel').onclick=()=>{closeDlg();onSave(null)};
@@ -1128,13 +1238,15 @@ function logDialog(p){
    <label class="f">${esc(t('Photo'))} <span class="hint">${esc(t('If you like'))}</span></label><div class="photoPick"><span id="lph" class="ph0">${ic('camera')}</span><span class="btn filebtn">${ic('camera')}${esc(t('Add a photo'))}<input type="file" accept="image/*" id="lphoto" aria-label="${esc(t('Add a photo'))}"></span></div>
    <div class="row" style="margin-top:22px"><button type="button" class="btn main big" id="lsave">${ic('check')}${esc(t('Write it in the diary'))}</button></div>`;
   openDlg(t('I did a job'),body,()=>{
-    $('#ltype').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;type=b.dataset.v;$('#ltype').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#llabelWrap').hidden=type!=='other'};
+    let tagLabel='';
+    $('#ltype').onclick=e=>jobTileClick('ltype','llabelWrap','llabel',e,(v,l)=>{type=v;tagLabel=l});
     $('#lquick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const ta=$('#lnote'),v=ta.value.trim();ta.value=v?v+(lang==='zh'?'，':', ')+b.dataset.q:b.dataset.q;b.setAttribute('aria-pressed','true')};
     $('#lphoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#lph').textContent=t('Adding…');
       try{photo=await savePhotoFile(f);const u=await photoUrl(photo);$('#lph').outerHTML=`<img id="lph" src="${esc(u)}" alt="${esc(t('New photo'))}">`}catch(err){$('#lph').textContent=err.message||t('Could not add')}};
     $('#lsave').onclick=()=>{
       const date=okDate($('#ldate').value)?$('#ldate').value:today();
-      const label=$('#llabel').value.trim();
+      const label=type==='other'?(tagLabel||$('#llabel').value.trim()):'';
+      if(type==='other'&&!tagLabel&&label)addTag('job',label);
       const q=cur(),undo=JSON.parse(JSON.stringify(q));
       q.log=q.log||[];q.log.push({id:uid(),date,t:Date.now(),type,label:type==='other'?label||t('Note'):'',note:$('#lnote').value.trim(),photo});
       if(photo&&!q.photo)q.photo=photo;
@@ -1408,6 +1520,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.room!==undefined){roomSel=b.dataset.room;plantPage=1;b.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));paintGrid();return}
   if(b.dataset.chip){const k=b.dataset.chip,v=b.dataset.v;S.draft[k]=S.draft[k]===v?'':v;b.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',S.draft[k]===c.dataset.v));return}
   if(a==='close')return closeDlg();
+  if(a==='tags')return tagsDialog(b.dataset.f||'');
   if(a==='tab'){const v=b.dataset.v;if(v==='plants')plantPage=1;return go(v)}
   if(a==='alldue'){showAllDue=true;return render()}
   if(a==='moredays'){soonDays=soonDays===7?30:60;return render()}
