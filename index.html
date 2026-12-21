@@ -180,7 +180,7 @@ dialog.wide{width:min(1000px,calc(100vw - 20px))}
 .status{font-size:.8rem;color:#d8eedd;width:100%}
 .acct{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer;padding:4px 0 4px 10px;min-height:0}
 .signin{max-width:620px;margin:10px auto}
-.signin input[type=email],.signin input[type=password],.signin #si-pass{width:100%;min-height:64px;padding:12px 16px;border:3px solid var(--line);border-radius:14px;background-color:var(--card);font-size:1.2rem}
+.signin #si-id{width:100%;min-height:64px;padding:12px 16px;border:3px solid var(--line);border-radius:14px;background-color:var(--card);font-size:1.2rem}
 .signin .showpw{display:inline-flex;align-items:center;gap:12px;font-size:1.05rem;cursor:pointer;min-height:48px}.signin .showpw input{width:28px;height:28px}
 .signin .err{color:var(--late);font-weight:700}
 .search{margin:0 0 14px}
@@ -239,6 +239,10 @@ const ZH={
 'Sign in':'登入','Sign out':'登出','Account':'帳戶',
 'Sign in to your plant notebook':'登入你的植物筆記簿',
 'Sign in once on each phone or tablet, and your plants and photos will be the same on all of them.':'在每部手機或平板電腦登入一次，所有裝置都會看到相同的植物和相片。',
+'Type your family ID once on each phone, tablet or computer. Everyone who uses the same family ID sees the same plants and photos.':'在每部手機、平板電腦或電腦輸入一次家庭編號。使用同一個家庭編號的人都會看到相同的植物和相片。',
+'Family ID':'家庭編號','Please type your family ID.':'請輸入家庭編號。',
+'That family ID didn’t work. Please check it and try again.':'這個家庭編號不正確。請再檢查一次。',
+'You are signed in with your family ID.':'你已經用家庭編號登入。',
 'Your email address':'你的電郵地址','Your password':'你的密碼','Show the password':'顯示密碼','Checking…':'正在檢查…','Open my notebook':'打開我的筆記簿',
 'Please type your email address.':'請輸入你的電郵地址。','Please type your password.':'請輸入你的密碼。',
 'That email or password didn’t work. Please check them and try again.':'電郵或密碼不正確。請再檢查一次。',
@@ -623,6 +627,7 @@ function startLocal(localOK){
 }
 
 /* ---------- online notebook (Supabase), used outside claude.ai ---------- */
+const FAMILY_EMAIL='family@keithlawlpy.github.io';
 const SB_URL='https://phhnmzoujcluwhcybqhe.supabase.co',SB_KEY='sb_publishable_fRgXYDcsg1pQbN0VgoMDpw_cDOG1kFA';
 let sb=null,sbUser=null,signin=null,sbTimer=null;
 const sbPath=id=>sbUser.id+'/'+id+'.jpg';
@@ -682,44 +687,37 @@ async function movePhotos(p){
   return await walk(p);
 }
 function showSignIn(){
-  signin=signin||{email:'',err:'',busy:false,show:false};
-  try{const e=localStorage.getItem('pn-email');if(e&&!signin.email)signin.email=e}catch(e){}
+  signin=signin||{err:'',busy:false,typed:''};
   loaded=true;$('#acct').hidden=true;setStatus('');render();
 }
 function renderSignIn(){
   const s=signin,tb=$('#tabs');if(tb){tb.hidden=true;document.body.classList.remove('hastabs')}
-  app.innerHTML=`<div class="signin"><h2>${esc(t('Sign in to your plant notebook'))}</h2><p>${esc(t('Sign in once on each phone or tablet, and your plants and photos will be the same on all of them.'))}</p>
-    <label class="f" for="si-email">${esc(t('Your email address'))}</label>
-    <input type="email" id="si-email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(s.email)}">
-    <label class="f" for="si-pass">${esc(t('Your password'))}</label>
-    <input type="${s.show?'text':'password'}" id="si-pass" autocomplete="current-password" autocapitalize="off" spellcheck="false">
-    <p><label class="showpw"><input type="checkbox" id="si-show"${s.show?' checked':''}> ${esc(t('Show the password'))}</label></p>
+  app.innerHTML=`<div class="signin"><h2>${esc(t('Sign in to your plant notebook'))}</h2><p>${esc(t('Type your family ID once on each phone, tablet or computer. Everyone who uses the same family ID sees the same plants and photos.'))}</p>
+    <label class="f" for="si-id">${esc(t('Family ID'))}</label>
+    <input type="text" id="si-id" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="">
     ${s.err?`<p class="err" role="alert">${esc(t(s.err))}</p>`:''}
     <div style="margin-top:20px"><button class="btn main big" id="si-go"${s.busy?' disabled':''}>${esc(t(s.busy?'Checking…':'Open my notebook'))}</button></div>
     <p style="margin-top:34px"><button class="btn quiet" id="si-local">${esc(t('Use on this device only'))}</button></p></div>`;
+  if(s.typed)$('#si-id').value=s.typed;
   const go=async()=>{
-    const em=$('#si-email').value.trim(),pw=$('#si-pass').value;s.email=em;
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){s.err='Please type your email address.';return renderSignIn()}
-    if(!pw){s.err='Please type your password.';renderSignIn();return $('#si-pass').focus()}
-    s.busy=true;s.err='';renderSignIn();$('#si-pass').value=pw;
-    let res=null;try{res=await sb.auth.signInWithPassword({email:em,password:pw})}catch(e){res={error:e}}
+    const raw=$('#si-id').value;s.typed=raw;const id=raw.toLowerCase().replace(/\s+/g,'');
+    if(!id){s.err='Please type your family ID.';renderSignIn();return $('#si-id').focus()}
+    s.busy=true;s.err='';renderSignIn();
+    let res=null;try{res=await sb.auth.signInWithPassword({email:FAMILY_EMAIL,password:id})}catch(e){res={error:e}}
     s.busy=false;
     if(res.error||!res.data||!res.data.user){
-      s.err=navigator.onLine===false||(res.error&&/fetch|network/i.test(res.error.message||''))?'Can’t connect to the internet. You can still use the notebook on this device only.':'That email or password didn’t work. Please check them and try again.';
+      s.err=navigator.onLine===false||(res.error&&/fetch|network/i.test(res.error.message||''))?'Can’t connect to the internet. You can still use the notebook on this device only.':'That family ID didn’t work. Please check it and try again.';
       return renderSignIn();
     }
-    try{localStorage.setItem('pn-email',em)}catch(e){}
-    startSupa(res.data.user);
+    s.typed='';startSupa(res.data.user);
   };
   $('#si-go').onclick=go;
-  $('#si-email').onkeydown=e=>{if(e.key==='Enter')$('#si-pass').focus()};
-  $('#si-pass').onkeydown=e=>{if(e.key==='Enter')go()};
-  $('#si-show').onchange=e=>{s.show=e.target.checked;$('#si-pass').type=s.show?'text':'password'};
+  $('#si-id').onkeydown=e=>{if(e.key==='Enter')go()};
   $('#si-local').onclick=()=>{try{localStorage.setItem('pn-localonly','1')}catch(e){};startLocal(!!Local.db)};
 }
 $('#acct').onclick=()=>{
   if(mode!=='supa'){try{localStorage.removeItem('pn-localonly')}catch(e){};showSignIn();return}
-  openDlg(t('Account'),`<p style="font-size:1.1rem">${esc(t('Signed in as'))} <b>${esc(sbUser&&sbUser.email||'')}</b></p><p>${esc(t('Sign out on this device? Your plants stay saved online.'))}</p>
+  openDlg(t('Account'),`<p style="font-size:1.1rem">${esc(t('You are signed in with your family ID.'))}</p><p>${esc(t('Sign out on this device? Your plants stay saved online.'))}</p>
   <div class="row" style="margin-top:20px"><button class="btn quiet" data-act="close">${esc(t('Cancel'))}</button><button class="btn danger" id="so-yes">${esc(t('Yes, sign out'))}</button></div>`,
   ()=>{$('#so-yes').onclick=async()=>{try{await sb.auth.signOut()}catch(e){};location.reload()}});
 };
