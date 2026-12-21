@@ -29,6 +29,10 @@ h2{letter-spacing:.02em}.pc,.job,.fact,.wx{border-radius:12px}
 header .in{max-width:1000px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{margin:0;font-size:1.5rem;line-height:1.1;flex:1 1 9em;display:flex;align-items:center;gap:10px;cursor:pointer}
 header h1 svg{width:1.4em;height:1.4em;stroke:#bfe8c9}
+.mascot{width:64px;height:64px;flex:none;transform-origin:50% 90%}
+.mascot svg,.mascot img{width:100%;height:100%;display:block;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.mascot{animation:wobble 2.8s ease-in-out infinite}}
+@keyframes wobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 .size{display:flex;gap:6px;align-items:center;font-size:.8rem}
 .size button{background:#ffffff1f;border:2px solid #ffffff66;color:#fff;border-radius:12px;min-width:52px;min-height:48px;font-weight:700;cursor:pointer}
 main{max-width:1000px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) calc(140px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -209,6 +213,7 @@ h3.day{margin:22px 0 6px;font-size:1.2rem}
 </head>
 <body>
 <header><div class="in">
+  <div class="mascot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="36" fill="#ffd9b8" stroke="#3b2a1e" stroke-width="3"/><ellipse cx="14" cy="57" rx="7" ry="9" fill="#ffd9b8" stroke="#3b2a1e" stroke-width="3"/><ellipse cx="86" cy="57" rx="7" ry="9" fill="#ffd9b8" stroke="#3b2a1e" stroke-width="3"/><circle cx="50" cy="55" r="34.5" fill="#ffd9b8"/><path d="M16 50 C14 20 40 10 52 14 C62 6 86 16 84 46 C78 34 70 30 60 32 C56 24 46 22 40 30 C32 28 22 36 16 50Z" fill="#3b2a1e"/><path d="M50 14 C46 6 54 2 58 6" fill="none" stroke="#3b2a1e" stroke-width="4" stroke-linecap="round"/><ellipse cx="37" cy="58" rx="4.5" ry="6" fill="#2a1d14"/><ellipse cx="63" cy="58" rx="4.5" ry="6" fill="#2a1d14"/><circle cx="38.5" cy="56" r="1.6" fill="#fff"/><circle cx="64.5" cy="56" r="1.6" fill="#fff"/><ellipse cx="28" cy="70" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/><ellipse cx="72" cy="70" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/><path d="M42 72 Q50 81 58 72" fill="none" stroke="#2a1d14" stroke-width="3" stroke-linecap="round"/></svg></div>
   <h1 id="home"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/></svg><span id="title">My plant notebook</span></h1>
   <div class="size"><button id="lang" lang="zh-Hant" class="langbtn">中文</button><span id="sizeLbl">Text size</span><button id="smaller" aria-label="Smaller text">A−</button><button id="bigger" aria-label="Bigger text">A+</button></div>
   <div class="status"><span id="status">Opening your notebook…</span><button id="acct" class="acct" hidden></button></div>
@@ -290,6 +295,12 @@ const ZH={
 '1. What kind of plant is it?':'1. 這是甚麼植物？',
 'Pick one and its care is filled in for you. You can change anything afterwards.':'選一個，打理方法會自動填好。之後可以隨時更改。',
 'Something else':'其他','I’ll fill it in myself':'我自己填寫',
+'Indoors or outdoors?':'室內還是室外？','Indoors':'室內','Outdoors':'室外','All':'全部',
+'Which fertiliser to use':'使用哪種肥料','Fertiliser to use':'使用的肥料','Use:':'用：','My fertilisers':'我的肥料',
+'Fertilisers you have, and which plants use each one.':'你有的肥料，以及每種肥料給哪些植物使用。',
+'No plant uses this yet.':'還沒有植物使用。','Add a fertiliser you have':'加入你有的肥料','Add':'加入',
+'You haven’t added any fertilisers yet. Pick one when you change a plant, or add one here.':'你還未加入任何肥料。可以在更改植物資料時選擇，或者在這裏加入。',
+'Leave blank':'不填','You can leave this blank':'可以留空',
 '＋ Make a new one (type it)':'＋ 新增一個（自己輸入）','＋ Make a new one':'＋ 新增一個','✎ Change or delete my own':'✎ 更改或刪除我自己的',
 'Change or delete my own':'更改或刪除我自己的','My own choices':'我自己的選項','Rename':'改名','Delete':'刪除','Yes, delete':'確定刪除',
 'New name':'新名稱','Save':'儲存','You haven’t made any of your own yet.':'你還未新增自己的選項。',
@@ -475,8 +486,11 @@ const CHOICES={
 light:[['full','Full sun','全日照'],['bright','Bright, no direct sun','光猛但不要直曬'],['part','Some shade','半陰'],['low','Low light is OK','光線少也可以']],
 water:[['moist','Keep soil damp','保持泥土濕潤'],['topdry','Water when the top is dry','表面乾了才淋'],['dry','Let it dry out fully','完全乾透才淋']],
 humid:[['high','Likes humid air','喜歡潮濕'],['normal','Normal room air','一般室內空氣'],['dry','Dry air is fine','乾燥也可以']],
+io:[['in','Indoors','室內'],['out','Outdoors','室外']],
 pets:[['safe','Safe for pets','對寵物安全'],['toxic','Poisonous to pets and children','對寵物和小朋友有毒'],['unsure','Not sure','不確定']]
 };
+const OUT_PLACES=['Balcony','Front garden','Back garden','Garden','Greenhouse'];
+const ioOf=p=>p.io==='in'||p.io==='out'?p.io:(OUT_PLACES.includes(p.place)||(PH[p.place]&&OUT_PLACES.includes(PH[p.place][0]))?'out':'in');
 const choiceLabel=(k,v)=>{const c=CHOICES[k].find(c=>c[0]===v);return c?c[lang==='zh'?2:1]:''};
 
 /* Common plants: general care guide, in both languages. */
@@ -513,20 +527,23 @@ const PLACES=[['Living room','客廳'],['Living room window','客廳窗邊'],['K
 PLACES.forEach(addPh);
 const QUICK=[['Looks healthy','看起來很健康'],['New leaf coming','長出新葉'],['Flowering','開花了'],['Yellow leaves','有黃葉'],['Brown tips','葉尖變啡'],['Drooping','葉子下垂'],['Bugs spotted','發現害蟲'],['Soil was very dry','泥土很乾'],['Soil still wet','泥土仍然濕']];
 QUICK.forEach(addPh);
+const FERTS=[['General houseplant feed (liquid)','一般室內植物液體肥'],['Tomato feed','番茄肥'],['Orchid feed','蘭花肥'],['Cactus and succulent feed','仙人掌及多肉植物肥'],
+ ['Slow-release pellets','緩釋肥粒'],['Seaweed feed','海藻肥'],['Rose feed','玫瑰肥'],['Citrus feed','柑橘肥'],['Ericaceous feed (for acid-loving plants)','酸性植物肥'],['Chicken manure pellets','雞糞肥粒']];
 const uniq=(f,extra=[])=>{const seen=new Set(),out=[];[...PRESETS.map(p=>p[f]),...extra].forEach(x=>{if(!seen.has(x[0])){seen.add(x[0]);out.push(x)}});return out};
 const OPTS={
  place:()=>PLACES,
  kind:()=>PRESETS.map(p=>p.k),
  temp:()=>uniq('temp',[['Normal room temperature','一般室溫']]).sort((a,b)=>a[0].localeCompare(b[0])),
  soil:()=>uniq('soil'),
- feed:()=>uniq('feed',[['No feeding needed','不需要施肥']])
+ feed:()=>uniq('feed',[['No feeding needed','不需要施肥']]),
+ fert:()=>FERTS
 };
-addPh(['Normal room temperature','一般室溫']);addPh(['No feeding needed','不需要施肥']);
+FERTS.forEach(x=>addPh(x));addPh(['Normal room temperature','一般室溫']);addPh(['No feeding needed','不需要施肥']);
 const tx=s=>{const p=PH[s];return p?p[lang==='zh'?1:0]:(s||'')};
 
 /* ---------- my own choices (tags), shared through the same store as the plants ---------- */
-const TAG_ID='__tags',TAG_FIELDS=['place','kind','temp','soil','feed','job','part'];
-const TAG_NAMES={place:['Where it lives','擺放位置'],kind:['Type of plant','植物種類'],temp:['Temperature','溫度'],soil:['Soil','泥土'],feed:['Feeding','施肥'],job:['Jobs','工作'],part:['Photo labels','相片標籤']};
+const TAG_ID='__tags',TAG_FIELDS=['place','kind','temp','soil','feed','fert','job','part'];
+const TAG_NAMES={place:['Where it lives','擺放位置'],kind:['Type of plant','植物種類'],temp:['Temperature','溫度'],soil:['Soil','泥土'],feed:['Feeding','施肥'],fert:['My fertilisers','我的肥料'],job:['Jobs','工作'],part:['Photo labels','相片標籤']};
 let TAGS={};
 const tagList=f=>Array.isArray(TAGS[f])?TAGS[f]:[];
 function takeTags(list){
@@ -566,6 +583,22 @@ function renameTag(f,old,nv){
   if(S.draft){if(f!=='job'&&f!=='part'&&S.draft[f]===old)S.draft[f]=nv;if(f==='job')(S.draft.jobs||[]).forEach(j=>{if(j.type==='other'&&j.label===old)j.label=nv})}
   if(f==='place'&&roomSel===old)roomSel=nv;
   if(f==='part'&&albumPart==='c:'+old)albumPart='c:'+nv;
+}
+function fertDialog(){
+  const draw=()=>{
+    const names=[...tagList('fert')];plants.forEach(p=>{if(p.fert&&!names.some(n=>n===p.fert||(PH[p.fert]&&PH[p.fert][0]===n)))names.push(p.fert)});
+    let h=`<p>${esc(t('Fertilisers you have, and which plants use each one.'))}</p>`;
+    if(!names.length)h+=`<p class="note">${esc(t('You haven’t added any fertilisers yet. Pick one when you change a plant, or add one here.'))}</p>`;
+    else h+='<ul class="tagl">'+names.map(n=>{const us=plants.filter(p=>p.fert===n||(PH[p.fert]&&PH[p.fert][0]===n)||(PH[n]&&PH[n][0]===p.fert));
+      return `<li><span class="tn">${ic('food')} ${esc(tx(n))}<br><span class="muted" style="font-weight:400;font-size:1rem">${us.length?us.map(p=>esc(pname(p))).join('、'):esc(t('No plant uses this yet.'))}</span></span></li>`}).join('')+'</ul>';
+    h+=`<label class="f" for="fnew">${esc(t('Add a fertiliser you have'))}</label><select id="fnewsel"><option value="">${esc(t('Choose…'))}</option>${FERTS.filter(x=>!tagList('fert').includes(x[0])).map(x=>`<option value="${esc(x[0])}">${esc(L2(x))}</option>`).join('')}</select>
+      <input type="text" id="fnew" placeholder="${esc(t('Type it here'))}" style="margin-top:10px"><div class="row" style="margin-top:12px"><button type="button" class="btn" id="fadd">${ic('plus')}${esc(t('Add'))}</button>${tagList('fert').length?`<button type="button" class="btn quiet" data-act="tags" data-f="fert">${ic('pencil')}${esc(t('Change or delete my own'))}</button>`:''}<button type="button" class="btn main" data-act="close">${ic('check')}${esc(t('Done'))}</button></div>`;
+    dlg.querySelector('.db').innerHTML=h;
+    const add=()=>{const v=($('#fnew').value.trim()||$('#fnewsel').value);if(!v)return;
+      if(!tagList('fert').some(x=>x.toLowerCase()===v.toLowerCase())){TAGS.fert=[...tagList('fert'),v];saveTags()}draw()};
+    $('#fadd').onclick=add;$('#fnew').onkeydown=e=>{if(e.key==='Enter')add()};
+  };
+  openDlg(t('My fertilisers'),'',draw);
 }
 function tagsDialog(only){
   const fields=only?[only]:TAG_FIELDS;
@@ -902,10 +935,10 @@ function allJobs(){
   return out.sort((a,b)=>a.j.next<b.j.next?-1:a.j.next>b.j.next?1:0);
 }
 const PAGE=12,DUECAP=12;
-let plantPage=1,soonDays=7,showAllDue=false,plantQ='';
+let plantPage=1,soonDays=7,showAllDue=false,plantQ='',ioSel='';
 const jobRow=({p,j},td)=>{const late=j.next<td;return`<li class="job${late?' late':''}">
       <button class="th" data-act="open" data-p="${esc(p.id)}" aria-label="${esc(pname(p))}">${p.photo?`<img class="th" data-ph="${esc(p.photo)}" alt="" loading="lazy">`:ic('leaf')}</button>
-      <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(pname(p))}${p.place?' · '+esc(tx(p.place)):''}</span>${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc(when(j.next))}</span></div>
+      <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(pname(p))}${p.place?' · '+esc(tx(p.place)):''}</span>${j.type==='feed'&&p.fert?`<span>${esc(t('Use:'))} <b>${esc(tx(p.fert))}</b></span>`:''}${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc(when(j.next))}</span></div>
       <button class="btn ok" data-act="done" data-p="${esc(p.id)}" data-j="${esc(j.id)}">${ic('check')}${esc(t('Done'))}</button></li>`};
 function renderHome(){
   const td=today(),js=allJobs();
@@ -932,20 +965,23 @@ function renderPlants(){
   if(!plants.length){app.innerHTML=h+`<div class="empty">${ic('leaf')}<p><b>${esc(t('Your notebook is empty.'))}</b></p><button class="btn main big" data-act="add">${ic('plus')}${esc(t('Add a new plant'))}</button></div>`;return}
   const rooms=[...new Set(plants.map(p=>p.place).filter(Boolean))].sort((a,b)=>tx(a).localeCompare(tx(b)));
   if(roomSel&&!rooms.includes(roomSel))roomSel='';
+  const ios=new Set(plants.map(ioOf));if(ioSel&&!ios.has(ioSel))ioSel='';
+  if(ios.size>1)h+=`<div class="chips" role="group" id="iofilter" style="margin-bottom:10px">`+[['','All'],['in','Indoors'],['out','Outdoors']].map(([v,l])=>`<button type="button" class="chip" data-io="${v}" aria-pressed="${ioSel===v}">${esc(t(l))} (${v?plants.filter(p=>ioOf(p)===v).length:plants.length})</button>`).join('')+'</div>';
   if(rooms.length>5)h+=`<div class="search"><label class="f" for="room">${esc(t('Show plants in'))}</label><select id="room"><option value="">${esc(t('Everywhere'))} (${plants.length})</option>${rooms.map(r=>`<option value="${esc(r)}"${r===roomSel?' selected':''}>${esc(tx(r))} (${plants.filter(p=>p.place===r).length})</option>`).join('')}</select></div>`;
   else if(rooms.length>1)h+=`<div class="chips rooms" role="group" aria-label="${esc(t('Show plants in'))}"><button type="button" class="chip" data-room="" aria-pressed="${!roomSel}">${esc(t('Everywhere'))}</button>${rooms.map(r=>`<button type="button" class="chip" data-room="${esc(r)}" aria-pressed="${r===roomSel}">${esc(tx(r))} <span class="n">${plants.filter(p=>p.place===r).length}</span></button>`).join('')}</div>`;
   if(plants.length>6)h+=`<div class="search"><label class="f" for="q">${esc(t('Find a plant'))}</label><input type="text" id="q" placeholder="${esc(t('Type a name'))}" value="${esc(plantQ)}"></div>`;
   h+='<div id="pgrid"></div>';
-  if(TAG_FIELDS.some(f=>tagList(f).length))h+=`<p style="margin-top:28px"><button class="btn quiet" data-act="tags">${ic('pencil')}${esc(t('My own choices'))}</button></p>`;
+  h+=`<div class="row" style="margin-top:28px"><button class="btn quiet" data-act="ferts">${ic('food')}${esc(t('My fertilisers'))}</button>${TAG_FIELDS.some(f=>tagList(f).length)?`<button class="btn quiet" data-act="tags">${ic('pencil')}${esc(t('My own choices'))}</button>`:''}</div>`;
   app.innerHTML=h;
   paintGrid();
   const q=$('#q');if(q)q.oninput=()=>{plantQ=q.value;plantPage=1;paintGrid()};
   const rm=$('#room');if(rm)rm.onchange=()=>{roomSel=rm.value;plantPage=1;paintGrid()};
+  const iof=$('#iofilter');if(iof)iof.onclick=e=>{const b=e.target.closest('[data-io]');if(!b)return;ioSel=b.dataset.io;plantPage=1;iof.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));paintGrid()};
 }
 function paintGrid(){
   const box=$('#pgrid');if(!box)return;
   const q=plantQ.trim().toLowerCase();
-  const list=plants.filter(p=>!roomSel||p.place===roomSel).filter(p=>!q||(p.name+' '+pname(p)+' '+p.kind+' '+tx(p.kind)+' '+p.place+' '+tx(p.place)).toLowerCase().includes(q)).sort((a,b)=>pname(a).localeCompare(pname(b)));
+  const list=plants.filter(p=>!ioSel||ioOf(p)===ioSel).filter(p=>!roomSel||p.place===roomSel).filter(p=>!q||(p.name+' '+pname(p)+' '+p.kind+' '+tx(p.kind)+' '+p.place+' '+tx(p.place)).toLowerCase().includes(q)).sort((a,b)=>pname(a).localeCompare(pname(b)));
   if(!list.length){box.innerHTML=`<p class="muted">${esc(t('No plant matches that name.'))}</p>`;return}
   const pages=Math.ceil(list.length/PAGE);plantPage=Math.min(Math.max(1,plantPage),pages);
   const slice=list.slice((plantPage-1)*PAGE,plantPage*PAGE);
@@ -974,7 +1010,7 @@ function renderPlant(){
   const td=today(),kind=tx(p.kind)!==pname(p)?tx(p.kind):'';
   let h=`<button class="btn quiet back" data-act="tab" data-v="plants">${ic('back')}${esc(t('All my plants'))}</button>`;
   h+=`<div class="hero"><div>${p.photo?`<button class="ph" data-act="view" data-ph="${esc(p.photo)}" aria-label="${esc(t('See photo bigger'))}" style="overflow:hidden"><img class="ph" data-ph="${esc(p.photo)}" alt="${esc(t('Photo of')+' '+pname(p))}"></button>`:`<div class="ph">${ic('leaf')}</div>`}</div>
-  <div><h2>${esc(pname(p))}${exTag(p)}</h2>${kind?`<p class="muted" style="font-size:1.1rem">${esc(kind)}</p>`:''}${p.place?`<p>${ic('place')} ${esc(t('Lives in:'))} <b>${esc(tx(p.place))}</b></p>`:''}
+  <div><h2>${esc(pname(p))}${exTag(p)}</h2>${kind?`<p class="muted" style="font-size:1.1rem">${esc(kind)}</p>`:''}<p>${ic('place')} <span class="tag" style="background:${ioOf(p)==='out'?'#cfe8b8':'#f3e1b5'};font-size:.85rem">${esc(choiceLabel('io',ioOf(p)))}</span>${p.place?` ${esc(t('Lives in:'))} <b>${esc(tx(p.place))}</b>`:''}</p>
   ${p.tip?`<p class="note"><b>${esc(t('Good to know:'))}</b> ${esc(tx(p.tip))}</p>`:''}
   <div class="row" style="margin-top:14px"><button class="btn main" data-act="log">${ic('check')}${esc(t('I did a job'))}</button>
   <button class="btn" data-act="sick">${ic('help')}${esc(t('Something looks wrong'))}</button>
@@ -983,10 +1019,10 @@ function renderPlant(){
   const jobs=(p.jobs||[]).slice().sort((a,b)=>(a.next||'9')<(b.next||'9')?-1:1);
   h+=`<h2>${ic('cal')}${esc(t('Jobs for this plant'))}</h2>`;
   h+=jobs.length?'<ul class="jobs">'+jobs.map(j=>{const late=okDate(j.next)&&j.next<td,due=okDate(j.next)&&j.next<=td;return`<li class="job${late?' late':''}">
-    <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(howOften(j))}${j.last?(lang==='zh'?' · 上次：'+ago(j.last):' · last done '+ago(j.last)):''}</span>${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc((lang==='zh'?'下次：':'Next: ')+when(j.next))}</span></div>
+    <div class="jt"><b>${bigIc(j.type,1)}${esc(jobName(j))}</b><span>${esc(howOften(j))}${j.last?(lang==='zh'?' · 上次：'+ago(j.last):' · last done '+ago(j.last)):''}</span>${j.type==='feed'&&p.fert?`<span>${esc(t('Use:'))} <b>${esc(tx(p.fert))}</b></span>`:''}${j.note?`<span class="muted">${esc(tx(j.note))}</span>`:''}<span class="when">${esc((lang==='zh'?'下次：':'Next: ')+when(j.next))}</span></div>
     <div class="row"><button class="btn sm quiet" data-act="editjob" data-j="${esc(j.id)}">${ic('pencil')}${esc(t('Change'))}</button><button class="btn ${due?'ok':''}" data-act="done" data-p="${esc(p.id)}" data-j="${esc(j.id)}">${ic('check')}${esc(t('Done'))}</button></div></li>`}).join('')+'</ul>':`<p class="muted">${esc(t('No jobs yet. Add one so you get a reminder on the home page.'))}</p>`;
   h+=`<div class="row" style="margin-top:12px"><button class="btn" data-act="newjob">${ic('plus')}${esc(t('Add a job'))}</button></div>`;
-  const facts=[['sun','Sunlight',choiceLabel('light',p.light)],['drop','Water',choiceLabel('water',p.water)],['humid','Air moisture',choiceLabel('humid',p.humid)],['temp','Temperature',tx(p.temp)],['soil','Soil',tx(p.soil)],['food','Feeding',tx(p.feed)],['paw','Pets and children',choiceLabel('pets',p.pets)]].filter(f=>f[2]);
+  const facts=[['sun','Sunlight',choiceLabel('light',p.light)],['drop','Water',choiceLabel('water',p.water)],['humid','Air moisture',choiceLabel('humid',p.humid)],['temp','Temperature',tx(p.temp)],['soil','Soil',tx(p.soil)],['food','Feeding',tx(p.feed)],['food','Fertiliser to use',tx(p.fert)],['paw','Pets and children',choiceLabel('pets',p.pets)]].filter(f=>f[2]);
   h+=`<h2>${ic('sun')}${esc(t('What it likes'))}</h2>`;
   h+=facts.length?'<div class="facts">'+facts.map(f=>`<div class="fact">${ic(f[0])}<div><small>${esc(t(f[1]))}</small><span>${esc(f[2])}</span></div></div>`).join('')+'</div>':`<p class="muted">${esc(t('Nothing written yet. Press “Change plant details” below to add it.'))}</p>`;
   const moved=[p.moved,lastOf(p,'move')].filter(okDate).sort().pop();
@@ -1094,6 +1130,7 @@ function pick(f,label,hint=''){
   let opts=OPTS[f]().map(o=>o[0]);
   if(f==='place')plants.forEach(p=>{if(p.place&&!opts.includes(p.place)&&!PH[p.place])opts.push(p.place)});
   tagList(f).forEach(x=>{if(!opts.includes(x))opts.push(x)});
+  if(f==='fert'){const own=tagList('fert');opts=[...own,...opts.filter(o=>!own.includes(o))]}
   const known=!cur||opts.includes(cur)||(PH[cur]&&opts.includes(PH[cur][0]));
   const val=PH[cur]?PH[cur][0]:cur;
   if(cur&&!known)opts.push(cur);
@@ -1103,6 +1140,7 @@ function pick(f,label,hint=''){
 }
 function field(f,label,hint='',type='text'){
   const v=['kind','temp','soil','feed','tip','place','name','notes'].includes(f)?tx(S.draft[f]):S.draft[f];
+  if(type==='date')return`<label class="f" for="f-${f}">${esc(t(label))}<span class="hint">${esc(t('You can leave this blank'))}</span></label><div class="row" style="flex-wrap:nowrap"><input type="date" id="f-${f}" data-f="${f}" value="${esc(v||'')}" style="flex:1 1 auto"><button type="button" class="btn quiet" data-clear="${f}" style="flex:none">${esc(t('Leave blank'))}</button></div>`;
   return`<label class="f" for="f-${f}">${esc(t(label))}${hint?`<span class="hint">${esc(t(hint))}</span>`:''}</label>`+(type==='area'?`<textarea id="f-${f}" data-f="${f}">${esc(v)}</textarea>`:`<input type="${type}" id="f-${f}" data-f="${f}" value="${esc(v)}">`)}
 function renderEdit(){
   if(!S.draft){app.innerHTML=`<p class="note">${esc(t('Opening…'))}</p>`;return}
@@ -1120,6 +1158,8 @@ function renderEdit(){
   }else h+=`<label class="f">${esc(t('Photo'))}</label>`+photoBlock;
   h+=field('name','What do you call it?','For example “Big monstera” or “Kitchen basil”');
   h+=pick('kind','What type of plant is it?');
+  if(!d.io)d.io=ioOf(d);
+  h+=`<label class="f">${esc(t('Indoors or outdoors?'))}</label>`+chipRow('io');
   h+=pick('place','Where does it live?');
   h+=field('planted','Date planted or bought','','date');
   h+=field('moved','Date last moved','','date');
@@ -1131,6 +1171,7 @@ function renderEdit(){
   h+=pick('temp','Temperature it likes');
   h+=pick('soil','Soil');
   h+=pick('feed','Feeding (fertiliser)');
+  h+=pick('fert','Which fertiliser to use');
   h+=`<label class="f">${ic('paw')} ${esc(t('Safe for pets and children?'))}</label>`+chipRow('pets');
   h+=field('tip','Good to know','A tip to remember about this plant','area');
   h+=field('notes','My notes','Anything else: where you bought it, who gave it to you…','area');
@@ -1139,6 +1180,7 @@ function renderEdit(){
   h+=`<div class="savebar"><div class="in"><button class="btn quiet" data-act="cancel">${esc(t('Cancel'))}</button><button class="btn main" data-act="save">${ic('check')}${esc(t('Save plant'))}</button></div></div>`;
   app.innerHTML=h;hydrate(app);
   app.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{S.draft[el.dataset.f]=el.value}));
+  app.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.clear;S.draft[f]='';const i=$('#f-'+f);if(i)i.value=''}));
   app.querySelectorAll('[data-pick]').forEach(sel=>sel.addEventListener('change',()=>{
     const f=sel.dataset.pick,own=$('#f-'+f+'-own');
     if(sel.value==='__manage'){const v=S.draft[f]||'';sel.value=[...sel.options].some(o=>o.value===v)?v:(PH[v]&&[...sel.options].some(o=>o.value===PH[v][0])?PH[v][0]:'');return tagsDialog(f)}
@@ -1521,6 +1563,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.chip){const k=b.dataset.chip,v=b.dataset.v;S.draft[k]=S.draft[k]===v?'':v;b.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',S.draft[k]===c.dataset.v));return}
   if(a==='close')return closeDlg();
   if(a==='tags')return tagsDialog(b.dataset.f||'');
+  if(a==='ferts')return fertDialog();
   if(a==='tab'){const v=b.dataset.v;if(v==='plants')plantPage=1;return go(v)}
   if(a==='alldue'){showAllDue=true;return render()}
   if(a==='moredays'){soonDays=soonDays===7?30:60;return render()}
