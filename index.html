@@ -9,7 +9,7 @@
 <title>My plant notebook</title>
 <meta name="claude:search" content="A digital plant care notebook with very large, easy-to-read text, in English or Traditional Chinese. Add each plant with a photo, record when it was planted, moved or repotted, what light, water and humidity it likes, and set care jobs like watering, pruning or changing the soil. The home screen lists today's jobs with big picture icons and Done buttons, plus weather and season tips; a photo can identify the plant and a symptom helper explains what's wrong. Like a simple plant care diary or garden journal app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;700&family=Kaisei+Opti:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f2e8,#15170f);--ink:light-dark(#23201c,#f1eee4);--soft:light-dark(#5c5548,#c3bca9);
@@ -209,6 +209,37 @@ body.hastabs .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 h3.day{margin:22px 0 6px;font-size:1.2rem}
 .sl{display:flex;gap:14px;align-items:center;color:inherit;text-decoration:none;width:100%}
 @media(prefers-reduced-motion:no-preference){.pc,.btn,.chip{transition:border-color .15s,background .15s}}
+
+/* ---- design refresh: washi paper, display lettering, seasonal colours ---- */
+:root{--kaki:light-dark(#b9481a,#ff9a62);--kakibg:light-dark(#f8e2d2,#3a2114);--ai:light-dark(#1f3f66,#a9c8ee);--aibg:light-dark(#e3eaf3,#14202e);--sumi:light-dark(#2b2a26,#d9d4c4);
+--display:"Kaisei Opti","Noto Serif TC","Songti TC",serif}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.45%20%200%200%200%200%20.38%20%200%200%200%200%20.25%20%200%200%200%20.09%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20filter%3D%27url%28%23n%29%27%2F%3E%3Cg%20stroke%3D%27%238a7a55%27%20stroke-opacity%3D%27.10%27%20fill%3D%27none%27%20stroke-width%3D%27.7%27%3E%3Cpath%20d%3D%27M12%2030c30%206%2052-4%2080%203%27%2F%3E%3Cpath%20d%3D%27M120%2090c25-8%2050%206%2088-2%27%2F%3E%3Cpath%20d%3D%27M30%20170c22%205%2040-6%2070%202%27%2F%3E%3Cpath%20d%3D%27M150%20190c18%204%2030-3%2055%201%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+header{position:relative}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:var(--leafdeep);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%2714%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%200H120V6L114%209%20108%205%20101%2010%2095%206%2088%2011%2080%207%2073%2012%2066%206%2058%2010%2051%205%2044%2011%2037%207%2029%2012%2022%206%2015%2010%208%205%200%209Z%27%2F%3E%3C%2Fsvg%3E") repeat-x 0 0/120px 14px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%2714%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%200H120V6L114%209%20108%205%20101%2010%2095%206%2088%2011%2080%207%2073%2012%2066%206%2058%2010%2051%205%2044%2011%2037%207%2029%2012%2022%206%2015%2010%208%205%200%209Z%27%2F%3E%3C%2Fsvg%3E") repeat-x 0 0/120px 14px;pointer-events:none}
+header h1,h2,.hero h2,.pc .nm,.wx .temp,.gnote h3,.signin h2{font-family:var(--display);font-weight:700;letter-spacing:.01em}
+.status{font-size:.9rem!important}
+body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type{margin:22px 0 16px;padding:16px 18px;border-radius:18px;color:#fff;background:var(--band,var(--leaf)) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%271.2%27%3E%3Cpath%20d%3D%27M0%200L40%2040M40%200L0%2040M20%200V40M0%2020H40M20%200L40%2020L20%2040L0%2020Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");box-shadow:0 3px 0 color-mix(in srgb,var(--band,var(--leaf)) 60%,#000)}
+body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type .count{background:#ffffffe0;color:var(--band,var(--leaf))}
+body[data-view=home]{--band:var(--kaki)}body[data-view=soon]{--band:var(--ai)}body[data-view=notes]{--band:var(--sumi)}
+@media(prefers-color-scheme:dark){body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type{color:#15170f}body{background-image:none}}
+:root[data-theme=dark] body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type{color:#15170f}
+.job{border-inline-start:8px solid var(--kaki)}.job.late{border-inline-start-color:var(--late)}
+.wx{background:var(--aibg);border:0;border-inline-start:8px solid var(--ai)}
+.wx .temp{color:var(--ai)}
+.pc{box-shadow:0 2px 0 var(--line)}.pc:hover{transform:translateY(-2px)}
+.hero h2{font-size:2.1rem}
+@media(max-width:480px){header h1{font-size:1.3rem}}
+.fact{border-inline-start:6px solid var(--leaf)}
+.gnote h3{border-bottom:3px solid var(--kaki);padding-bottom:6px;display:inline-block}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}.pc .nm{font-size:1.05rem}.pc .tx{padding:10px 12px 12px}.pc .ph{aspect-ratio:1}}
+@media(prefers-reduced-motion:no-preference){
+ .rise{animation:rise .55s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i,0)*55ms)}
+ @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2.rise:first-of-type{animation-name:band}
+ @keyframes band{from{opacity:0;clip-path:inset(0 100% 0 0 round 18px)}to{opacity:1;clip-path:inset(0 0 0 0 round 18px)}}
+ .mascot{animation:drop .7s cubic-bezier(.3,1.5,.5,1) both,wobble 2.8s ease-in-out .7s infinite}
+ @keyframes drop{from{transform:translateY(-40px) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -913,6 +944,12 @@ function go(view,id){
   if(location.hash.slice(1)===h){route();return}
   if(h)location.hash=h;else{history.pushState(null,'',location.pathname+location.search);route()}
 }
+function stagger(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const els=[...app.querySelectorAll('#app>h2:first-of-type,.hero,.pc,.job,.fact,.gnote,.wx,.aph,ul.soon li,.diary li')].slice(0,16);
+  els.forEach((e,i)=>{e.style.setProperty('--i',i);e.classList.add('rise')});
+  setTimeout(()=>els.forEach(e=>e.classList.remove('rise')),2200);
+}
 function route(){
   const h=location.hash.slice(1);
   let v='home',id=null;
@@ -928,7 +965,7 @@ function route(){
     if(v==='edit'&&!base){if(loaded)v='home';S.draft=null}
     else S.draft=base?Object.assign(JSON.parse(JSON.stringify(base)),{_for:id}):newPlant();
   }
-  S.view=v;S.id=id;render();paintTabs();window.scrollTo(0,0);
+  S.view=v;S.id=id;document.body.dataset.view=v;render();paintTabs();window.scrollTo(0,0);stagger();
 }
 addEventListener('hashchange',route);
 addEventListener('popstate',route);
