@@ -8,3 +8,4 @@ Sign in with a shared family ID to keep plants and photos online (Supabase) so t
 
 - `supabase-setup.sql`: run once in the Supabase SQL editor to create the table, photo storage and access rules.
 - `supabase.js`: supabase-js 2.120.1 (MIT), bundled so the site does not depend on a CDN.
+- `icons/share.jpg`: the picture that shows when the link is shared.
