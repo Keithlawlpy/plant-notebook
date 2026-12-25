@@ -1,9 +1,11 @@
-/* Sound for keith's three sites: the loop "Just outside" and eight soft effects. Off until someone turns it on; one choice for
+/* Sound for keith's three sites: the piece "Evening lamp" and eight soft effects. Off until someone turns it on; one choice for
    all three, because they share an address. The same file is used by the tree page, the field guide and the plant notebook.
    Sound.fx(name): click, string, drop, shoot, book, season, photo, water. Sound.button(el, paint): makes el the on/off button.
-   All sounds are made from scratch or CC0. The effects live in this file, so they also work offline; the music needs the internet. */
+   All sounds are made from scratch or CC0; the music is played with GeneralUser GS instruments. The effects live in this file, so they also work offline; the music needs the internet. */
 const Sound=(()=>{
-const MUSIC='https://keithlawlpy.github.io/sound/just-outside.mp3',LOOP=60,VOL=.38;
+/* the music is three loops of different lengths (seconds) and places (left -, right +) played together: they keep lining up
+   differently, so it does not sound like a loop. All notes come from one five-note scale, so any overlap fits. */
+const MUSIC=[[41,0],[97,-.18],[71,.25]].map(([len,pan],i)=>({url:`https://keithlawlpy.github.io/sound/evening-lamp-${i+1}.mp3`,len,pan})),VOL=.5;
 const FX={
 click:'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',
 string:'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q3ks7BokeUHflpXlXFj36giUUiogY0i81TXrFUuUwy2puv2P/tsd/S74oa/+r9jtaRgv//8U6rBMVJBMFQWDwWqyk0a2GqNfZqhqyhgYkDz4UAp4QioeCojAQTdSEiP8e3seqskP//49FUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cERLD/EwAEJoIxgIM2JHoCTDRAAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -30,16 +32,21 @@ const running=async()=>{for(let i=0;i<6&&ac&&ac.state!=='running';i++)await new 
 /* browsers only start sound from a real tap or key, so this runs on every one while sound is on */
 const unlock=()=>{if(!on)return;engine();if(!ac)return;session('playback');if(ac.state!=='running')ac.resume().catch(()=>{});
  quiet??=Object.assign(new Audio('data:audio/wav;base64,'+QUIET),{loop:true});if(quiet.paused)quiet.play().catch(()=>{});
- if(plain&&plain.paused)plain.play().catch(()=>{});
+ if(plain)resume();
  music()};
+const resume=()=>plain.forEach(a=>{if(a.paused)a.play().catch(()=>{})}),pause=()=>plain.forEach(a=>a.pause());
 const fade=v=>bus.gain.setTargetAtTime(v,ac.currentTime,v?.8:.15);
 async function music(){
  if(now||plain||loading)return;loading=true;
  try{if(!await running())throw 0;
-  const r=await fetch(MUSIC);if(!r.ok)throw 0;const b=await decode(await r.arrayBuffer());if(!on)return;
-  /* the file's two ends overlap by a quarter second, so looping inside them leaves no gap; it goes on from where the last page was */
-  const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.2;s.loopEnd=.2+LOOP;s.connect(bus);at%=LOOP;s.start(0,.2+at);t0=ac.currentTime-at;now=s;fade(VOL)
- }catch(_){if(!on)return;const a=new Audio(MUSIC);a.loop=true;a.volume=VOL;try{await a.play();if(on)plain=a;else a.pause()}catch(_){}}
+  const bs=await Promise.all(MUSIC.map(async m=>{const r=await fetch(m.url);if(!r.ok)throw 0;return decode(await r.arrayBuffer())}));if(!on)return;
+  /* each file's two ends overlap by a quarter second, so looping inside them leaves no gap; it goes on from where the last page was */
+  const t=ac.currentTime+.05;
+  bs.forEach((b,i)=>{const{len,pan}=MUSIC[i],s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.2;s.loopEnd=.2+len;
+   let end=s;if(pan&&ac.createStereoPanner){end=ac.createStereoPanner();end.pan.value=pan;s.connect(end)}end.connect(bus);s.start(t,.2+at%len)});
+  t0=t-at;now=true;fade(VOL)
+ }catch(_){if(!on)return;const as=MUSIC.map(m=>Object.assign(new Audio(m.url),{loop:true,volume:VOL}));
+  try{await Promise.all(as.map(a=>a.play()));if(on)plain=as;else throw 0}catch(_){as.forEach(a=>a.pause())}}
  finally{loading=false}}
 /* an effect that can't start at once is skipped: a late sound is worse than none */
 const fx=async n=>{if(!on||!FX[n])return;engine();
@@ -47,17 +54,17 @@ const fx=async n=>{if(!on||!FX[n])return;engine();
  catch(_){if(plain)new Audio('data:audio/mpeg;base64,'+FX[n]).play().catch(()=>{})}};
 const toggle=()=>{on=!on;put('localStorage','site-sound',on?'1':'0');
  if(on){unlock();if(now)fade(VOL);fx('string')}
- else{if(ac){fade(0);setTimeout(()=>{if(!on){ac.suspend();session('auto')}},600)}if(quiet)quiet.pause();if(plain){plain.pause();plain=null}}
+ else{if(ac){fade(0);setTimeout(()=>{if(!on){ac.suspend();session('auto')}},600)}if(quiet)quiet.pause();if(plain){pause();plain=null}}
  paint()};
 const paint=()=>paints.forEach(p=>p(on));
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>';
 const button=(el,p)=>{el.addEventListener('click',toggle);
  paints.push(v=>{el.setAttribute('aria-pressed',v);p?p(v):el.innerHTML=ICON+(v?'<path d="M15.500 9.200c1.400 1.700 1.400 3.900 0 5.600M18 6.800c2.700 3 2.700 7.400 0 10.400"/></svg>':'<path d="M16 9.700l4.600 4.600M20.600 9.700L16 14.300"/></svg>')});paint()};
 for(const e of['touchend','click','keydown'])addEventListener(e,unlock,{capture:true,passive:true});
-addEventListener('pagehide',()=>{if(now)put('sessionStorage','site-sound-at',((ac.currentTime-t0)%LOOP).toFixed(2))});
+addEventListener('pagehide',()=>{if(now)put('sessionStorage','site-sound-at',(ac.currentTime-t0).toFixed(2))});
 document.addEventListener('visibilitychange',()=>{if(!on||!ac)return;
- if(document.hidden){ac.suspend();quiet&&quiet.pause();plain&&plain.pause()}
- else{on=get('localStorage','site-sound')!=='0';paint();if(on){ac.resume().catch(()=>{});plain&&plain.play().catch(()=>{})}}});
+ if(document.hidden){ac.suspend();quiet&&quiet.pause();plain&&pause()}
+ else{on=get('localStorage','site-sound')!=='0';paint();if(on){ac.resume().catch(()=>{});plain&&resume()}}});
 if(on){engine();running().then(r=>r&&music())}
 return{fx,button,paint,get on(){return on}};
 })();
