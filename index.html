@@ -3,25 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#15502b">
+<meta name="theme-color" content="#3b5a22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#26361a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="icons/plant-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="icons/plant.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/plant-180.png">
 <title>My plant notebook</title>
+<meta name="description" content="Today's watering and care jobs for every plant at home, with photos and large, easy-to-read text. In English and 繁體中文.">
+<link rel="canonical" href="https://keithlawlpy.github.io/plant-notebook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My plant notebook">
+<meta property="og:title" content="My plant notebook · 植物手帖">
+<meta property="og:description" content="Today's watering and care jobs for every plant at home, with photos and large, easy-to-read text.">
+<meta property="og:url" content="https://keithlawlpy.github.io/plant-notebook/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="zh_HK">
+<meta property="og:image" content="https://keithlawlpy.github.io/plant-notebook/icons/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A potted plant beside a green paper cover lettered 植物手帖">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A digital plant care notebook with very large, easy-to-read text, in English or Traditional Chinese. Add each plant with a photo, record when it was planted, moved or repotted, what light, water and humidity it likes, and set care jobs like watering, pruning or changing the soil. The home screen lists today's jobs with big picture icons and Done buttons, plus weather and season tips; a photo can identify the plant and a symptom helper explains what's wrong. Like a simple plant care diary or garden journal app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;700&family=Kaisei+Opti:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@500;700&family=Kaisei+Opti:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
 <script>/* the book opens once per visit, only when landing on the first page */
 {let seen=null;try{seen=sessionStorage.getItem('pn-open');sessionStorage.setItem('pn-open','1')}catch(_){}
 if(!seen&&location.hash.length<2&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('op')}</script>
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f6f2e8,#15170f);--ink:light-dark(#23201c,#f1eee4);--soft:light-dark(#5c5548,#c3bca9);
+--bg:light-dark(#f6f2e8,#17150f);--ink:light-dark(#23201c,#f1eee4);--soft:light-dark(#5c5548,#c3bca9);
 --leaf:light-dark(#4f7a2e,#a9cf7e);--leafdeep:light-dark(#3b5a22,#26361a);--leafbg:light-dark(#e8ecd6,#232b18);
---line:light-dark(#d8d0bc,#3a3d2c);--card:light-dark(#fffdf7,#1c1f15);--sun:#f2b300;--late:light-dark(#a8221a,#ff8a80);--latebg:light-dark(#fdeceb,#3a1a18);
+--line:light-dark(#d8d0bc,#3f3a2b);--card:light-dark(#fffdf7,#201d15);--sun:#f2b300;--late:light-dark(#a8221a,#ff8a80);--latebg:light-dark(#fdeceb,#3a1a18);
 --fs:20px;
+/* dyes for the round job and photo icons (white drawing on top, so the same by day and night) */
+--d-ai:#2a5a8c;--d-kon:#1f3f66;--d-kaki:#ad521b;--d-fuji:#6b4f8a;--d-tsuchi:#7d5535;--d-asagi:#2b7072;--d-waka:#4f7a2e;--d-matsu:#3b6b46;--d-shu:#a8321c;--d-beni:#a8436a;--d-karashi:#8a6a14;--d-sumi:#5f5747;--d-koge:#4a3527;
 --waves:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2724%27%20viewBox%3D%270%200%2048%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%27.18%27%20stroke-width%3D%271.5%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2724%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2724%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2724%27%20r%3D%2712%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%2712%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2724%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2724%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2724%27%20r%3D%2712%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%2712%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2712%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2712%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2712%27%20r%3D%2712%27/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{font-size:var(--fs)}
@@ -29,13 +46,14 @@ html{font-size:var(--fs)}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 "Zen Maru Gothic","Noto Sans TC","Microsoft JhengHei","PingFang TC",Verdana,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+:focus-visible{outline:4px solid var(--ai);outline-offset:2px}
+header :focus-visible{outline-color:var(--sun)}
 svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
 header{background:var(--leafdeep) var(--waves);color:#fff}
 h2{letter-spacing:.02em}.pc,.job,.fact,.wx{border-radius:12px}
 header .in{max-width:1000px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{margin:0;font-size:1.5rem;line-height:1.1;flex:1 1 9em;display:flex;align-items:center;gap:10px;cursor:pointer}
-header h1 svg{width:1.4em;height:1.4em;stroke:#bfe8c9}
+header h1 svg{width:1.4em;height:1.4em;stroke:#cfe0b4}
 .mascot{width:64px;height:64px;flex:none;transform-origin:50% 90%}
 .mascot svg,.mascot img{width:100%;height:100%;display:block;border-radius:50%}
 @media(prefers-reduced-motion:no-preference){.mascot{animation:wobble 2.8s ease-in-out infinite}}
@@ -69,7 +87,7 @@ ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .jt .when{font-weight:700}
 .late .when{color:var(--late)}
 .soon{list-style:none;padding:0;margin:0;border-top:2px solid var(--line)}
-.soon li{display:flex;gap:12px;padding:12px 4px;border-bottom:2px solid var(--line);align-items:center;flex-wrap:wrap}
+.soon li{display:flex;gap:12px;padding:12px 0;border-bottom:2px solid var(--line);align-items:center;flex-wrap:wrap}
 .soon .d{font-weight:700;width:8.5em;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 .pc{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);cursor:pointer;text-align:start;padding:0;display:flex;flex-direction:column}
@@ -79,7 +97,7 @@ ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .pc .tx{padding:12px 16px 16px}
 .pc .nm{font-size:1.25rem;font-weight:700;line-height:1.2}
 .empty{text-align:center;padding:30px 16px;border:3px dashed var(--line);border-radius:22px}
-.empty svg{width:90px;height:90px;color:var(--leaf);stroke-width:1.3}
+.empty>svg{width:90px;height:90px;color:var(--leaf);stroke-width:1.3}
 .back{margin:4px 0 12px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -92,7 +110,7 @@ ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .fact small{display:block;color:var(--soft);font-size:.85rem}
 .fact span{font-weight:700}
 .dates{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
-.dates li{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.dates li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px solid var(--line);flex-wrap:wrap}
 .dates b{font-weight:700}
 .diary{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .diary li{display:flex;gap:14px;padding:12px;border-radius:16px;border:2px solid var(--line);align-items:flex-start;flex-wrap:wrap}
@@ -101,13 +119,13 @@ ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .xs{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;font-size:.85rem}
 label.f{display:block;font-weight:700;margin:22px 0 8px;font-size:1.1rem}
 .hint{font-weight:400;color:var(--soft);font-size:.9rem;display:block}
-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d6b3a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:24px;padding-inline-end:52px!important;cursor:pointer}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f7a2e' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:24px;padding-inline-end:52px!important;cursor:pointer}
 input.own{margin-top:10px}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,.btn,.chip,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input[type=text],input[type=date],input[type=number],textarea,select{width:100%;min-height:60px;padding:12px 16px;border:3px solid var(--line);border-radius:14px;background-color:var(--card);font-size:1.05rem}
-input:focus,textarea:focus,select:focus{border-color:var(--leaf);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--leaf)}
 textarea{min-height:110px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{min-height:56px;padding:8px 18px;border-radius:999px;border:3px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px}
@@ -117,26 +135,29 @@ textarea{min-height:110px}
 .bi{width:3.3rem;height:3.3rem;border-radius:50%;display:inline-grid;place-items:center;flex:none;color:#fff;background:var(--leaf)}
 .bi svg{width:1.9rem;height:1.9rem;stroke-width:2.2}
 .bi.s{width:2.6rem;height:2.6rem}.bi.s svg{width:1.5rem;height:1.5rem}
-.bi-water{background:#1e78c8}.bi-feed{background:#d9822b}.bi-prune{background:#7b4fb8}.bi-repot{background:#8a5a32}.bi-mist{background:#1a9a9a}.bi-turn{background:#5b6770}.bi-clean{background:#2e8b57}.bi-bugs{background:#c0392b}.bi-flower{background:#d6458f}.bi-move{background:#3f51b5}.bi-other{background:#55606a}.bi-photo{background:#37474f}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.2rem),1fr));gap:10px}
+.bi-water{background:var(--d-ai)}.bi-feed{background:var(--d-kaki)}.bi-prune{background:var(--d-fuji)}.bi-repot{background:var(--d-tsuchi)}.bi-mist{background:var(--d-asagi)}.bi-turn{background:var(--d-sumi)}.bi-clean{background:var(--d-matsu)}.bi-bugs{background:var(--d-shu)}.bi-flower{background:var(--d-beni)}.bi-move{background:var(--d-kon)}.bi-other,.bi-photo{background:var(--d-sumi)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 5px),8.6rem),1fr));gap:10px}
 .chip.tile{border-radius:18px;display:grid;justify-items:center;align-content:start;text-align:center;gap:8px;padding:12px 8px;min-height:7.6rem;line-height:1.2}
 .chip.tile[aria-pressed=true]{background:var(--leafbg);color:var(--ink);border-color:var(--leaf);box-shadow:0 0 0 3px var(--leaf) inset}
-.symptoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,7.2rem),1fr));gap:10px}
-.sym{display:grid;justify-items:center;gap:8px;text-align:center;padding:14px 8px;border:3px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;font-weight:700;min-height:8rem;line-height:1.2}
+.symptoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:10px}
+.sym{display:flex;align-items:center;gap:14px;text-align:start;padding:10px 14px;border:3px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer;font-weight:700;line-height:1.2}
+.sym .bi{width:2.6rem;height:2.6rem}.sym .bi svg{width:1.5rem;height:1.5rem}
+@media(max-width:360px){dialog[open] .db{padding:0 12px 14px}dialog[open] .dh{padding:14px 12px 0}.sym{gap:8px;padding:9px 8px}.sym .bi{width:2.1rem;height:2.1rem}.sym .bi svg{width:1.25rem;height:1.25rem}
+ .tiles{grid-template-columns:1fr}.chip.tile{display:flex;align-items:center;gap:10px;padding:10px;min-height:60px;text-align:left}}
 .sym:hover{border-color:var(--leaf)}
 .advice h3{margin-top:14px}.advice ul{padding-inline-start:1.2em;margin:.3em 0}.advice li{margin:.3em 0}
 .mine{border-inline-start:6px solid var(--sun);padding:10px 14px;background:var(--leafbg);border-radius:10px;font-weight:700}
-.wx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:22px;background:light-dark(#e9f3fb,#13232f);border:2px solid light-dark(#c4dcef,#23405a)}
+.wx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:22px}
 .wx .big{width:4.6rem;height:4.6rem;border-radius:50%;display:grid;place-items:center;background:light-dark(#fff,#0e1a23)}
-.wx .big svg{width:3rem;height:3rem;color:#e0a100}
-.wx .big.cold svg{color:#3b82c4}
+.wx .big svg{width:3rem;height:3rem;color:light-dark(#b07f00,#f2b300)}
+.wx .big.cold svg{color:var(--ai)}
 .wx .temp{font-size:1.6rem;font-weight:700;line-height:1.1}
 .wx ul{margin:.4em 0 0;padding-inline-start:1.2em}.wx li{margin:.35em 0}
 .wx .src{font-size:.8rem}
 .idbox{margin:12px 0;padding:14px 18px;border-radius:16px;background:var(--leafbg);font-weight:700}
 .idbox.busy{background:light-dark(#fff7e0,#2e2711)}
 @media(max-width:520px){.wx{grid-template-columns:minmax(0,1fr)}}
-.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
 .preset{min-height:64px;border-radius:16px;border:3px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;text-align:start;padding:10px 14px;display:grid}
 .preset small{font-weight:400;color:var(--soft);font-size:.8rem}
 .preset[aria-pressed=true]{border-color:var(--leaf);background:var(--leafbg)}
@@ -144,18 +165,19 @@ textarea{min-height:110px}
 .photoPick img,.photoPick .ph0{width:160px;height:160px;border-radius:18px;object-fit:cover;background:var(--leafbg);display:grid;place-items:center;color:var(--leaf)}
 .photoPick .ph0 svg{width:60px;height:60px}
 .filebtn{position:relative;overflow:hidden}
+.filebtn:has(input:focus-visible){outline:4px solid var(--ai);outline-offset:2px}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .savebar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:3px solid var(--line);padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
 .savebar .in{max-width:1000px;margin:auto;display:flex;gap:12px}
 .savebar .btn{flex:1;white-space:nowrap;padding-inline:12px}
 .ejob{display:flex;gap:12px;align-items:center;padding:12px;border:2px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap}
 .ejob .jt{flex:1 1 160px}
-dialog{overflow:auto;overscroll-behavior:contain;border:0;border-radius:24px;padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
-dialog::backdrop{background:#000a}
+dialog{overflow:auto;overscroll-behavior:contain;border:0;border-radius:24px;padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100svh - 20px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(40 30 8/.46)}
+dialog::backdrop{background:rgb(26 21 10/.66)}
 dialog.shim[open]{position:fixed;inset:10px;margin:auto;z-index:30;height:fit-content}
-.shimbg{position:fixed;inset:0;background:#000a;z-index:29}
+.shimbg{position:fixed;inset:0;background:rgb(26 21 10/.66);z-index:29}
 dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 0;gap:10px}
-dialog .dh h2{margin:0}
+dialog .dh h2{margin:0;text-wrap:balance}
 dialog .db{padding:0 20px 20px}
 dialog .close{min-width:60px;min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:1.4rem;font-weight:700}
 dialog img.full{width:100%;border-radius:16px;display:block}
@@ -168,11 +190,11 @@ dialog.wide{width:min(1000px,calc(100vw - 20px))}
 .aph.more{display:grid;place-items:center;aspect-ratio:1;font-weight:700;font-size:1.3rem}
 .aph .cap{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--card);font-weight:700;line-height:1.2}
 .aph .cap small{display:block;font-weight:400;color:var(--soft);font-size:.8rem}
-.aph .star{position:absolute;top:8px;inset-inline-end:8px;width:40px;height:40px;border-radius:50%;background:var(--sun);color:#1a1a1a;display:grid;place-items:center}
+.aph .star{position:absolute;top:8px;inset-inline-end:8px;width:40px;height:40px;border-radius:50%;background:var(--sun);color:#23201c;display:grid;place-items:center}
 .aph .star svg{width:24px;height:24px;fill:currentColor}
 .aph:focus-visible{outline:4px solid var(--leaf);outline-offset:2px}
-.zw{overflow:auto;max-height:min(62dvh,640px);border-radius:16px;background:#111;display:grid;place-items:center;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
-.zimg{display:block;max-width:100%;max-height:min(62dvh,640px);width:auto;height:auto;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.zw{overflow:auto;max-height:min(62svh,640px);border-radius:16px;background:#15130d;display:grid;place-items:center;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+.zimg{display:block;max-width:100%;max-height:min(62svh,640px);width:auto;height:auto;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
 .zw.z{display:block}
 .zw.z .zimg{max-width:none;max-height:none;width:250%;cursor:zoom-out}
 .vnav{display:flex;gap:12px;align-items:center;margin-top:12px}
@@ -183,27 +205,27 @@ dialog.wide{width:min(1000px,calc(100vw - 20px))}
 .vact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
 .vact .btn{justify-content:center;width:100%}
 @media(max-width:560px){.vnav{flex-wrap:wrap}.vinfo{order:-1;flex:1 1 100%}.vnav .btn{flex:1 1 40%}.vact{grid-template-columns:1fr 1fr}.vact .btn{font-size:.9rem;padding-inline:8px}}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:20;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:18px;display:flex;gap:14px;align-items:center;width:min(640px,calc(100vw - 24px));font-weight:700;box-shadow:0 10px 30px #0006}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:20;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:18px;display:flex;gap:14px;align-items:center;width:min(640px,calc(100vw - 24px));font-weight:700;box-shadow:0 10px 30px rgb(40 30 8/.4)}
 .toast span{flex:1}
-.toast button{background:var(--sun);color:#1a1a1a;border:0;border-radius:12px;min-height:52px;padding:0 18px;font-weight:700;cursor:pointer}
+.toast button{background:var(--sun);color:#23201c;border:0;border-radius:12px;min-height:52px;padding:0 18px;font-weight:700;cursor:pointer}
 .size .sndbtn{display:grid;place-items:center;padding:0;margin-inline-end:8px}.size .sndbtn svg{width:26px;height:26px}
 .size .langbtn{min-width:96px;background:#fff;color:var(--leafdeep);border-color:#fff;font-size:1rem;margin-inline-end:8px}
-.tag{display:inline-block;font-size:.7rem;font-weight:700;background:var(--sun);color:#1a1a1a;border-radius:8px;padding:2px 8px;vertical-align:middle}
-.status{font-size:.8rem;color:#d8eedd;width:100%}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;background:var(--sun);color:#23201c;border-radius:8px;padding:2px 8px;vertical-align:middle}
+.status{font-size:.8rem;color:#e0ecd0;width:100%;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
 ul.tagl{list-style:none;padding:0;margin:8px 0}ul.tagl li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:2px solid var(--line)}ul.tagl .tn{font-weight:700;font-size:1.1rem;flex:1 1 10em}ul.tagl .tb{display:flex;gap:8px;flex-wrap:wrap}ul.tagl input{flex:1 1 12em;min-height:56px;padding:10px 14px;border:3px solid var(--line);border-radius:14px;font-size:1.05rem}
-.acct{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer;padding:4px 0 4px 10px;min-height:0}
+.acct{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer;padding:4px 0;min-height:0}
 .signin{max-width:620px;margin:10px auto}
 .signin #si-id{width:100%;min-height:64px;padding:12px 16px;border:3px solid var(--line);border-radius:14px;background-color:var(--card);font-size:1.2rem}
 .signin .showpw{display:inline-flex;align-items:center;gap:12px;font-size:1.05rem;cursor:pointer;min-height:48px}.signin .showpw input{width:28px;height:28px}
 .signin .err{color:var(--late);font-weight:700}
 .search{margin:0 0 14px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:3px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-shadow:0 -6px 20px #0001}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:3px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-shadow:0 -6px 20px rgb(70 54 16/.1)}
 .tabs button{position:relative;display:grid;justify-items:center;gap:2px;min-height:68px;border:0;background:none;border-radius:14px;cursor:pointer;font-weight:700;font-size:.8rem;color:var(--soft);padding:6px 2px;line-height:1.15}
 .tabs button svg{width:2rem;height:2rem}
 .tabs button[aria-current=page]{color:var(--leaf);background:var(--leafbg)}
 .tabs .addtab{color:var(--leaf)}
 .tabs .addtab svg{background:var(--leaf);color:var(--bg);border-radius:50%;padding:4px}
-.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:1.5rem;height:1.5rem;padding:0 6px;border-radius:999px;background:#c0392b;color:#fff;font-size:.75rem;display:grid;place-items:center}
+.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:1.5rem;height:1.5rem;padding:0 6px;border-radius:999px;background:var(--late);color:var(--bg);font-size:.75rem;display:grid;place-items:center}
 body.hastabs main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 body.hastabs .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);bottom:12px;border:3px solid var(--line);border-radius:22px;padding:6px}}
@@ -215,7 +237,8 @@ body.hastabs .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 .btn[disabled]{opacity:.4;cursor:default}
 .rooms{margin:0 0 16px}.rooms .n{opacity:.7;font-weight:400}
 h3.day{margin:22px 0 6px;font-size:1.2rem}
-.sl{display:flex;gap:14px;align-items:center;color:inherit;text-decoration:none;width:100%}
+.sl{display:flex;gap:14px;align-items:center;color:inherit;text-decoration:none;width:100%;border-radius:2px;transition:background-color .15s,box-shadow .15s}
+@media(hover:hover){.sl:hover{background:var(--leafbg);box-shadow:-10px 0 0 var(--leafbg),10px 0 0 var(--leafbg)}}
 @media(prefers-reduced-motion:no-preference){.pc,.btn,.chip{transition:border-color .15s,background .15s}}
 
 /* ---- design refresh: washi paper, display lettering, seasonal colours ---- */
@@ -227,10 +250,10 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;b
 header h1,h2,.hero h2,.pc .nm,.wx .temp,.gnote h3,.signin h2{font-family:var(--display);font-weight:700;letter-spacing:.01em}
 .status{font-size:.9rem!important}
 body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type{margin:22px 0 16px;padding:16px 18px;border-radius:18px;color:#fff;background:var(--band,var(--leaf)) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%271.2%27%3E%3Cpath%20d%3D%27M0%200L40%2040M40%200L0%2040M20%200V40M0%2020H40M20%200L40%2020L20%2040L0%2020Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");box-shadow:0 3px 0 color-mix(in srgb,var(--band,var(--leaf)) 60%,#000)}
-body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type .count{background:#ffffffe0;color:var(--band,var(--leaf))}
+body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type .count{background:light-dark(#ffffffe0,#17150f);color:var(--band,var(--leaf))}
 body[data-view=home]{--band:var(--kaki)}body[data-view=soon]{--band:var(--ai)}body[data-view=notes]{--band:var(--sumi)}
-@media(prefers-color-scheme:dark){body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type{color:#15170f}body{background-image:none}}
-:root[data-theme=dark] body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type{color:#15170f}
+@media(prefers-color-scheme:dark){body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type{color:#17150f}body{background-image:none}}
+:root[data-theme=dark] body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2:first-of-type{color:#17150f}
 .job{border-inline-start:8px solid var(--kaki)}.job.late{border-inline-start-color:var(--late)}
 .wx{background:var(--aibg);border:0;border-inline-start:8px solid var(--ai)}
 .wx .temp{color:var(--ai)}
@@ -244,17 +267,23 @@ body[data-view=home]{--band:var(--kaki)}body[data-view=soon]{--band:var(--ai)}bo
  .rise{animation:rise .55s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i,0)*55ms)}
  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
  body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2.rise:first-of-type{animation-name:band}
- @keyframes band{from{opacity:0;clip-path:inset(0 100% 0 0 round 18px)}to{opacity:1;clip-path:inset(0 0 0 0 round 18px)}}
+ @keyframes band{from{opacity:0;clip-path:inset(0 100% 0 0 round 18px)}to{opacity:1;clip-path:inset(0 0 -4px 0 round 18px)}}
  .mascot{animation:drop .7s cubic-bezier(.3,1.5,.5,1) both,wobble 2.8s ease-in-out .7s infinite}
  @keyframes drop{from{transform:translateY(-40px) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
 }
 /* title lettering: WDXL Lubrifont (OFL), only the four characters of the title */
 @font-face{font-family:Lubri;src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+/* polish pass: a label on a button stays on one line (fitLabels makes a long one smaller), small text is never thin, quote marks hang outside */
+.btn,.chip,.sym,.preset,.tabs button,.size button,.toast button,.pc .nm,.xs{white-space:nowrap}
+.btn{max-width:100%}
+.hint,.preset small,.aph .cap small,.rooms .n,.muted{font-weight:500!important}
+.signin #si-id{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Noto Sans TC",monospace;font-variant-numeric:slashed-zero}
+p,li,dd,blockquote{hanging-punctuation:first last}
 /* opening: the green cover turns like the front of a book, once per visit (same as the camera guide's red one) */
 .book{display:none}
 .op .book{display:block;position:fixed;inset:0;z-index:50;perspective:1500px;pointer-events:none;animation:bookgone 0s 1.75s forwards}
-.book div{position:absolute;inset:0;color:#f7f1e3;background:#2c5b3c var(--waves);transform-origin:100% 50%;backface-visibility:hidden;box-shadow:-30px 0 60px rgba(0,0,0,.4);animation:bookturn 1s .72s cubic-bezier(.6,.02,.3,1) both}
-.book div::after{content:"";position:absolute;inset:0 0 0 auto;width:34px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.28) 30%,transparent 60%,rgba(0,0,0,.18))}
+.book div{position:absolute;inset:0;color:#f7f1e3;background:#2c5b3c var(--waves);transform-origin:100% 50%;backface-visibility:hidden;box-shadow:-30px 0 60px rgb(12 40 20/.45);animation:bookturn 1s .72s cubic-bezier(.6,.02,.3,1) both}
+.book div::after{content:"";position:absolute;inset:0 0 0 auto;width:34px;background:linear-gradient(90deg,rgb(8 32 16/0) 0.0%,rgb(8 32 16/0.031) 6.4%,rgb(8 32 16/0.106) 12.8%,rgb(8 32 16/0.194) 19.2%,rgb(8 32 16/0.269) 25.6%,rgb(8 32 16/0.3) 32.0%,rgb(8 32 16/0.3) 32.0%,rgb(8 32 16/0.269) 38.4%,rgb(8 32 16/0.194) 44.8%,rgb(8 32 16/0.106) 51.2%,rgb(8 32 16/0.031) 57.6%,rgb(8 32 16/0) 64.0%,rgb(8 32 16/0) 64.0%,rgb(8 32 16/0.021) 71.2%,rgb(8 32 16/0.07) 78.4%,rgb(8 32 16/0.13) 85.6%,rgb(8 32 16/0.179) 92.8%,rgb(8 32 16/0.2) 100.0%)}
 .book b{position:absolute;top:11%;right:15%;writing-mode:vertical-rl;font:400 min(17svh,31vw)/1 Lubri,"Noto Sans TC",sans-serif;letter-spacing:.02em}
 .book svg{position:absolute;left:9%}.book .seal{top:11%;width:58px}.book .pot{bottom:9%;width:76px}
 @keyframes bookgone{to{visibility:hidden}}
@@ -496,15 +525,15 @@ other:{l:['Something else','其他'],i:'note'}
 const L2=a=>a[lang==='zh'?1:0];
 const jl=type=>L2((JOBS[type]||JOBS.other).l);
 const PARTS={
-whole:{l:['Whole plant','整棵植物'],i:'whole',c:'#2e7d4f'},
-leaf:{l:['Leaves','葉子'],i:'leaf',c:'#5a9e3a'},
-stem:{l:['Stem','莖'],i:'stem',c:'#7a8b2e'},
-flower:{l:['Flowers','花'],i:'flower',c:'#d6458f'},
-fruit:{l:['Fruit','果實'],i:'fruit',c:'#d9822b'},
-roots:{l:['Roots','根部'],i:'roots',c:'#8a5a32'},
-soil:{l:['Soil','泥土'],i:'soil',c:'#6d4c3d'},
-problem:{l:['Problem spot','問題位置'],i:'help',c:'#c0392b'},
-other:{l:['Other','其他'],i:'camera',c:'#55606a'}};
+whole:{l:['Whole plant','整棵植物'],i:'whole',c:'var(--d-matsu)'},
+leaf:{l:['Leaves','葉子'],i:'leaf',c:'var(--d-waka)'},
+stem:{l:['Stem','莖'],i:'stem',c:'var(--d-karashi)'},
+flower:{l:['Flowers','花'],i:'flower',c:'var(--d-beni)'},
+fruit:{l:['Fruit','果實'],i:'fruit',c:'var(--d-kaki)'},
+roots:{l:['Roots','根部'],i:'roots',c:'var(--d-tsuchi)'},
+soil:{l:['Soil','泥土'],i:'soil',c:'var(--d-koge)'},
+problem:{l:['Problem spot','問題位置'],i:'help',c:'var(--d-shu)'},
+other:{l:['Other','其他'],i:'camera',c:'var(--d-sumi)'}};
 const partOf=k=>PARTS[k]?k:(typeof k==='string'&&k.startsWith('c:')&&k.length>2?k:'other');
 const partDef=k=>PARTS[k]||PARTS.other;
 const partIc=(k,small)=>`<span class="bi${small?' s':''}" style="background:${partDef(partOf(k)).c}" aria-hidden="true">${ic(partDef(partOf(k)).i)}</span>`;
@@ -939,7 +968,7 @@ function maybeRender(){
 /* ---------- text size and language ---------- */
 const SIZES=[18,20,23,26,30];
 let sz=1;try{const v=Number(localStorage.getItem('pn-size'));if(v>=0&&v<SIZES.length)sz=v}catch(e){}
-const applySize=()=>document.documentElement.style.setProperty('--fs',SIZES[sz]+'px');
+const applySize=()=>{document.documentElement.style.setProperty('--fs',SIZES[sz]+'px');fitSoon()};
 applySize();
 $('#bigger').onclick=()=>{sz=Math.min(SIZES.length-1,sz+1);applySize();try{localStorage.setItem('pn-size',sz)}catch(e){}};
 $('#smaller').onclick=()=>{sz=Math.max(0,sz-1);applySize();try{localStorage.setItem('pn-size',sz)}catch(e){}};
@@ -949,7 +978,7 @@ function paintTabs(){
   const cur=S.view==='plant'||S.view==='notes'?'plants':S.view;
   [['home','Today'],['plants','My plants'],['soon','Coming up'],['add','Add a plant']].forEach(([v,l])=>{const el=$('#t-'+v);el.querySelector('span').textContent=t(l);if(cur===v)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
   const td=today(),n=allJobs().filter(x=>x.j.next<=td).length,hb=$('#t-home');let bd=hb.querySelector('.badge');
-  if(n){if(!bd){bd=document.createElement('b');bd.className='badge';hb.appendChild(bd)}bd.textContent=n>99?'99+':n}else if(bd)bd.remove();
+  if(n){if(!bd){bd=document.createElement('b');bd.className='badge';hb.appendChild(bd)}bd.textContent=n>99?'99+':n;bd.setAttribute('aria-label',tf('{n} jobs to do','{n} 件事要做',{n}))}else if(bd)bd.remove();
 }
 function applyLang(){
   document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
@@ -966,6 +995,24 @@ function applyLang(){
   if(hang)hang.lang(lang);
   paintTabs();
 }
+/* labels never wrap: one that is too long for its button is set a little smaller, down to 13px */
+const FIT='.btn,.chip,.sym,.preset,.tabs button,.size button,.pc .nm';
+var fitting=0; /* var: applySize runs before this line */
+function fitLabels(){
+  fitting=0;const els=[...document.querySelectorAll(FIT)].filter(e=>e.offsetWidth);
+  els.forEach(e=>{e.style.fontSize=e.style.whiteSpace=''});
+  els.map(e=>{
+    const c=getComputedStyle(e),room=e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);let l=1e9,r=-1e9,text=0;
+    const add=(q,isText)=>{if(q.width){l=Math.min(l,q.left);r=Math.max(r,q.right);if(isText)text=Math.max(text,q.width)}};
+    e.querySelectorAll('svg').forEach(x=>add((x.closest('.bi')||x).getBoundingClientRect()));
+    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),g=document.createRange();while(w.nextNode()){if(w.currentNode.parentElement.closest('.badge'))continue;g.selectNodeContents(w.currentNode);add(g.getBoundingClientRect(),true)}
+    /* an icon beside the words keeps its size, so only the words give way */
+    return r-l>room+.5?[e,parseFloat(c.fontSize)*(room-(r-l-text))/text*.99]:null;
+  }).forEach(x=>{if(!x)return;x[0].style.fontSize=Math.max(13,x[1])+'px';if(x[1]<13)x[0].style.whiteSpace='normal'});
+}
+function fitSoon(){if(!fitting)fitting=requestAnimationFrame(fitLabels)}
+new MutationObserver(fitSoon).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','open']});
+addEventListener('resize',fitSoon);if(document.fonts)document.fonts.ready.then(fitSoon);
 let hang=null;
 applyLang();
 Sound.button($('#sound'));
@@ -1523,34 +1570,34 @@ async function canSee(){if(sampleOff)return null;const sm=await getSample();if(!
 
 /* ---------- something looks wrong ---------- */
 const SYM=[
-{id:'yellow',i:'wipe',c:'#d4a106',n:['Yellow leaves','葉子變黃'],
+{id:'yellow',i:'wipe',c:'var(--d-karashi)',n:['Yellow leaves','葉子變黃'],
  why:[['Too much water is the most common cause, especially if the soil stays wet.','最常見原因是水太多，尤其是泥土一直濕。'],['Old leaves at the bottom turn yellow naturally.','底部的舊葉自然變黃是正常的。'],['Not enough light, or it needs feeding.','光線不足，或者需要施肥。']],
  todo:[['Push a finger into the soil. If it is wet, do not water until the top is dry.','用手指按進泥土。如果是濕的，等表面乾了才淋水。'],['Check the pot has a hole at the bottom so water can drain.','確保花盆底有洞可以排水。'],['Cut off yellow leaves at the base with clean scissors.','用乾淨的剪刀從底部剪走黃葉。'],['Move it somewhere a little brighter.','搬到光線多一點的地方。']]},
-{id:'tips',i:'wipe',c:'#8a5a32',n:['Brown, crispy tips','葉尖變啡、變脆'],
+{id:'tips',i:'wipe',c:'var(--d-tsuchi)',n:['Brown, crispy tips','葉尖變啡、變脆'],
  why:[['Dry air, often near a radiator or heater.','空氣太乾，通常因為靠近暖氣。'],['Watering too little, or very uneven watering.','淋水太少或不定時。'],['Minerals in tap water, or too much fertiliser.','自來水的礦物質，或施肥太多。']],
  todo:[['Keep it away from radiators and heaters.','遠離暖氣和暖爐。'],['Water more evenly. Rainwater or filtered water helps.','定時淋水，用雨水或過濾水會好些。'],['Stand the pot on a tray of wet pebbles, or group plants together.','把花盆放在有濕石子的盤上，或把植物放在一起。'],['Trim the brown tips with clean scissors.','用乾淨的剪刀剪走啡色葉尖。']]},
-{id:'droop',i:'droop',c:'#5b6770',n:['Drooping or floppy','葉子下垂、無力'],
+{id:'droop',i:'droop',c:'var(--d-sumi)',n:['Drooping or floppy','葉子下垂、無力'],
  why:[['Thirsty: the soil is very dry.','口渴：泥土很乾。'],['If the soil is wet, the roots may be rotting from too much water.','如果泥土是濕的，可能是水太多令根部腐爛。'],['Too hot, too cold, or just moved.','太熱、太冷，或剛剛搬過位置。']],
  todo:[['Feel the soil first.','先摸一摸泥土。'],['If dry: water slowly until it runs out of the bottom.','如果乾：慢慢淋水，直到水從盆底流出。'],['If wet: stop watering. Gently lift it out and check the roots. Healthy roots are pale and firm.','如果濕：停止淋水。輕輕拿出來看看根部，健康的根是淺色而結實的。']]},
-{id:'spots',i:'spots',c:'#4e342e',n:['Brown or black spots','葉上有啡色或黑色斑點'],
+{id:'spots',i:'spots',c:'var(--d-koge)',n:['Brown or black spots','葉上有啡色或黑色斑點'],
  why:[['Water sitting on leaves, or overwatering, can cause leaf spot.','葉子上積水或淋水太多會引致斑點。'],['Pale, dry patches after strong sun are sunburn.','猛烈陽光後出現淺色乾斑，是曬傷。']],
  todo:[['Cut off the spotted leaves.','剪走有斑點的葉。'],['Water the soil, not the leaves.','淋泥土，不要淋葉子。'],['Give it more air, and move it out of hot direct sun.','保持通風，避開猛烈直射陽光。']]},
-{id:'bugs',i:'bug',c:'#c0392b',n:['Bugs, webs or sticky leaves','有蟲、蜘蛛網或葉子黏黏的'],
+{id:'bugs',i:'bug',c:'var(--d-shu)',n:['Bugs, webs or sticky leaves','有蟲、蜘蛛網或葉子黏黏的'],
  why:[['Small insects such as aphids, spider mites, mealybugs or scale.','蚜蟲、紅蜘蛛、粉蚧或介殼蟲等小蟲。']],
  todo:[['Move it away from your other plants.','把它和其他植物分開。'],['Wipe both sides of the leaves with mild soapy water.','用稀釋的肥皂水抹葉子兩面。'],['For white fluffy bugs, dab them with cotton wool dipped in rubbing alcohol.','白色毛毛的蟲，可用棉花沾消毒酒精抹走。'],['Repeat every week for 3 weeks. A garden centre can sell a gentle insect spray.','每星期做一次，連續三星期。花店有溫和的殺蟲噴劑。']]},
-{id:'mould',i:'mould',c:'#7f8c8d',n:['White powder or fluff','有白色粉末或白毛'],
+{id:'mould',i:'mould',c:'var(--d-sumi)',n:['White powder or fluff','有白色粉末或白毛'],
  why:[['White powder on leaves is powdery mildew, from still, damp air.','葉上的白粉是白粉病，因為空氣潮濕不流通。'],['White fluff on the soil is mould from soil staying wet.','泥土上的白毛是發霉，因為泥土一直太濕。']],
  todo:[['Remove the worst leaves.','剪走最嚴重的葉。'],['Give it more air and space.','保持通風，多些空間。'],['Let the soil dry more between waterings. Scrape off mouldy top soil.','兩次淋水之間讓泥土乾多些，刮走發霉的表面泥土。']]},
-{id:'leggy',i:'tall',c:'#2e7d32',n:['Long thin stems, small leaves','莖又長又幼，葉子細小'],
+{id:'leggy',i:'tall',c:'var(--d-matsu)',n:['Long thin stems, small leaves','莖又長又幼，葉子細小'],
  why:[['Not enough light. The plant is stretching towards the window.','光線不足，植物正向窗口伸長。']],
  todo:[['Move it closer to a window.','搬近窗邊。'],['Turn the pot a quarter every week.','每星期把花盆轉四分之一圈。'],['In spring, cut long stems back to make it bushy.','春天剪短長莖，令它更茂密。']]},
-{id:'drop',i:'fall',c:'#ef6c00',n:['Leaves falling off','葉子掉落'],
+{id:'drop',i:'fall',c:'var(--d-kaki)',n:['Leaves falling off','葉子掉落'],
  why:[['A sudden change: moved, a cold draught, or a heater nearby.','環境突然改變：搬動、冷風或附近有暖氣。'],['Watering problems, too much or too little.','淋水問題，太多或太少。']],
  todo:[['Keep it in one spot, away from doors, heaters and cold windows at night.','放在固定位置，遠離門口、暖氣和晚上冰冷的窗邊。'],['Check the soil before watering.','淋水前先檢查泥土。'],['Be patient. It often settles in 2 to 3 weeks.','耐心等候，通常兩三星期會適應。']]},
-{id:'noflower',i:'flower',c:'#d6458f',n:['No flowers','不開花'],
+{id:'noflower',i:'flower',c:'var(--d-beni)',n:['No flowers','不開花'],
  why:[['Not enough light.','光線不足。'],['Some plants, like orchids, need cooler nights to start flowering.','有些植物，例如蘭花，需要較涼的晚上才會開花。'],['Too much ordinary feed makes leaves instead of flowers.','一般肥料太多，只長葉不開花。']],
  todo:[['Give it a brighter spot.','放在更光的地方。'],['For orchids: a few weeks of cooler nights (about 15°C) in autumn.','蘭花：秋天讓它過幾星期較涼的晚上（約 15°C）。'],['Use a feed made for flowering plants.','用開花植物專用的肥料。']]},
-{id:'rot',i:'rot',c:'#3e2723',n:['Soft, mushy stem or bad smell','莖部軟爛或有臭味'],
+{id:'rot',i:'rot',c:'var(--d-koge)',n:['Soft, mushy stem or bad smell','莖部軟爛或有臭味'],
  why:[['Root or stem rot from too much water.','水太多引致根部或莖部腐爛。']],
  todo:[['Take it out of the pot. Cut off black, mushy roots with clean scissors.','從花盆拿出來，用乾淨的剪刀剪走黑色軟爛的根。'],['Repot in fresh, dry soil in a pot with drainage holes.','用新的乾泥土和有排水孔的花盆重新種植。'],['Water much less from now on. If the stem is rotten, take a cutting from a healthy part.','以後少淋很多水。如果莖已爛，從健康部分剪一段重新種。']]}
 ];
