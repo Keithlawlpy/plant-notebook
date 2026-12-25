@@ -2,9 +2,9 @@
    this site's paper drops down; pull the paper down and let go (or tap it) and it shoots up, back to the tree page.
    The same file is used by the field guide and the plant notebook; HangBack(host, options) fills host, an empty box whose
    top edge is where the string comes from. Options: id, lang, color, big (lettering), w, h (paper size), size (lettering), right,
-   bead (the string's bead, if color would not show against the page). */
+   bead (the string's bead, if color would not show against the page), on (told 'string', 'drop' or 'shoot' as it happens). */
 function HangBack(host,o){
-const HOME=o.home||'https://keithlawlpy.github.io/',{w,h}=o,REST=30,UP=-(h+60),ARM=34; /* no words on the paper's side: a label shows only when there is no internet. REST: string above the open paper; ARM: how far to pull before it will shoot */
+const HOME=o.home||'https://keithlawlpy.github.io/',{w,h}=o,REST=30,UP=-(h+60),ARM=34,say=o.on||(()=>{}); /* no words on the paper's side: a label shows only when there is no internet. REST: string above the open paper; ARM: how far to pull before it will shoot */
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const TEXT={en:['Back to the tree','No internet right now'],zh:['回到樹上','現在沒有網絡']};
 
@@ -55,12 +55,12 @@ function step(ts){
  run=held||going||Math.abs(vy)+Math.abs((open?REST:UP)-y)>.6||Math.abs(vr)+Math.abs(r)+Math.abs(vq)+Math.abs(q)>.012||Math.abs(vl)+Math.abs(l)>.3?requestAnimationFrame(step):0;
 }
 const later=()=>{clearTimeout(timer);if(open)timer=setTimeout(()=>{if(held||going||a.matches(':hover')||document.activeElement===a)later();else shut()},9000)};
-function drop(focus){if(open||going)return;open=true;host.classList.add('hb-open','hb-out');str.setAttribute('aria-expanded','true');vy=300;vr=.9;words(lang);if(focus)a.focus({preventScroll:true});later();wake()}
+function drop(focus){if(open||going)return;open=true;setTimeout(say,170,'drop');host.classList.add('hb-open','hb-out');str.setAttribute('aria-expanded','true');vy=300;vr=.9;words(lang);if(focus)a.focus({preventScroll:true});later();wake()}
 function shut(){if(!open||going)return;const f=document.activeElement===a;open=false;clearTimeout(timer);host.classList.remove('hb-open');str.setAttribute('aria-expanded','false');if(f)str.focus({preventScroll:true});wake()}
 /* the paper shoots off the top, and the view follows it up to the tree (the tree page draws that move, from #back-…) */
 function shoot(){
  if(going)return;if(navigator.onLine===false){tip.textContent=TEXT[lang][1];host.classList.add('hb-off');wake();return}
- going=true;clearTimeout(timer);vy=-500;if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
+ going=true;clearTimeout(timer);say('shoot');vy=-500;if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
  if(!still.matches&&'CSSViewTransitionRule' in window){const s=document.createElement('style');s.id='hb-vt';s.textContent='@view-transition{navigation:auto}';document.head.append(s)}
  wake();setTimeout(()=>{location.href=a.href},still.matches?0:230)}
 function reset(){going=open=false;held='';y=UP;vy=r=vr=l=vl=q=vq=0;host.classList.remove('hb-open','hb-out');str.setAttribute('aria-expanded','false');const s=document.getElementById('hb-vt');if(s)s.remove();words(lang);place()}
@@ -75,10 +75,10 @@ const drag=(el,name,pull,end)=>{let id=null,sx=0,sy=0;el._moved=false;
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  el.addEventListener('dragstart',e=>e.preventDefault())};
 /* pulled past a point, the string lets the paper go */
-drag(str,'string',(dx,dy)=>{l=Math.max(0,Math.min(34,dy*.8));vl=0;q=Math.max(-.6,Math.min(.6,-dx/90));vq=0;if(dy>30){held='';drop()}},()=>{});
+drag(str,'string',(dx,dy)=>{l=Math.max(0,Math.min(34,dy*.8));vl=0;q=Math.max(-.6,Math.min(.6,-dx/90));vq=0;if(dy>30){held='';say('string');drop()}},()=>{});
 drag(a,'paper',(dx,dy)=>{y=dy>0?REST+90*(1-Math.exp(-dy/90)):Math.max(UP,REST+dy);vy=0;const to=Math.max(-.6,Math.min(.6,-dx/(h+REST)));vr=vr*.5+(to-r)*8;r=to},
  dy=>{vr=Math.max(-4,Math.min(4,vr));if(dy===null)return;if(dy>ARM)shoot();else if(dy<-30)shut();else later()});
-str.addEventListener('click',e=>{if(str._moved&&e.detail){str._moved=false;return}drop(!e.detail)});
+str.addEventListener('click',e=>{if(str._moved&&e.detail){str._moved=false;return}say('string');drop(!e.detail)});
 a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a._moved&&e.detail){a._moved=false;return}if(going)return;
  if(still.matches)shoot();else{vy=620;wake();setTimeout(shoot,130)}});
 addEventListener('pointerdown',e=>{if(open&&!host.contains(e.target))shut()});
