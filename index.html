@@ -208,6 +208,7 @@ dialog.wide{width:min(1000px,calc(100vw - 20px))}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:20;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:18px;display:flex;gap:14px;align-items:center;width:min(640px,calc(100vw - 24px));font-weight:700;box-shadow:0 10px 30px rgb(40 30 8/.4)}
 .toast span{flex:1}
 .toast button{background:var(--sun);color:#23201c;border:0;border-radius:12px;min-height:52px;padding:0 18px;font-weight:700;cursor:pointer}
+.size .sndbtn{display:grid;place-items:center;padding:0;margin-inline-end:8px}.size .sndbtn svg{width:26px;height:26px}
 .size .langbtn{min-width:96px;background:#fff;color:var(--leafdeep);border-color:#fff;font-size:1rem;margin-inline-end:8px}
 .tag{display:inline-block;font-size:.7rem;font-weight:700;background:var(--sun);color:#23201c;border-radius:8px;padding:2px 8px;vertical-align:middle}
 .status{font-size:.8rem;color:#e0ecd0;width:100%;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
@@ -295,6 +296,7 @@ header .in{position:relative}
 body[data-view=home] header .in{padding-right:calc(66px + env(safe-area-inset-right))}
 </style>
 <script src="hang.js"></script>
+<script src="sound.js"></script>
 </head>
 <body>
 <div class="book" aria-hidden="true"><div><b>植物手帖</b><svg class="seal" viewBox="0 0 40 40"><defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><mask id="cut"><rect width="40" height="40" fill="#fff"/><text x="20" y="30.2" text-anchor="middle" font-size="29" font-family="Lubri,serif" fill="#000">植</text></mask></defs><rect x="3.5" y="3.5" width="33" height="33" rx="2.5" fill="currentColor" mask="url(#cut)" filter="url(#ink)"/></svg><svg class="pot" viewBox="0 0 96 82"><path fill="none" stroke="#f7f1e3" stroke-width="3" stroke-linecap="round" d="M48 56C47 42 40 34 30 28M48 56c1-16 6-26 18-34M48 56c4-9 12-12 24-13"/><path fill="#a9cf7e" d="M34 32C16 36 8 24 10 9c15 0 27 8 24 23z"/><path fill="#d8e6a8" d="M62 27C54 12 62 2 78 0c5 14-1 26-16 27z"/><path fill="#a9cf7e" d="M68 45c2-12 12-15 24-10-2 11-12 17-24 10z"/><path fill="#d98a4e" d="M27 54h42l-6 27H33z"/><path fill="#f0b27a" d="M24 50h48v9H24z"/></svg></div></div>
@@ -302,7 +304,7 @@ body[data-view=home] header .in{padding-right:calc(66px + env(safe-area-inset-ri
   <div id="hang"></div>
   <div class="mascot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="36" fill="#ffd9b8" stroke="#3b2a1e" stroke-width="3"/><ellipse cx="14" cy="57" rx="7" ry="9" fill="#ffd9b8" stroke="#3b2a1e" stroke-width="3"/><ellipse cx="86" cy="57" rx="7" ry="9" fill="#ffd9b8" stroke="#3b2a1e" stroke-width="3"/><circle cx="50" cy="55" r="34.5" fill="#ffd9b8"/><path d="M16 50 C14 20 40 10 52 14 C62 6 86 16 84 46 C78 34 70 30 60 32 C56 24 46 22 40 30 C32 28 22 36 16 50Z" fill="#3b2a1e"/><path d="M50 14 C46 6 54 2 58 6" fill="none" stroke="#3b2a1e" stroke-width="4" stroke-linecap="round"/><ellipse cx="37" cy="58" rx="4.5" ry="6" fill="#2a1d14"/><ellipse cx="63" cy="58" rx="4.5" ry="6" fill="#2a1d14"/><circle cx="38.5" cy="56" r="1.6" fill="#fff"/><circle cx="64.5" cy="56" r="1.6" fill="#fff"/><ellipse cx="28" cy="70" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/><ellipse cx="72" cy="70" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/><path d="M42 72 Q50 81 58 72" fill="none" stroke="#2a1d14" stroke-width="3" stroke-linecap="round"/></svg></div>
   <h1 id="home"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-5 0-8-3-8-8 5 0 8 3 8 8z"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/></svg><span id="title">My plant notebook</span></h1>
-  <div class="size"><button id="lang" lang="zh-Hant" class="langbtn">中文</button><span id="sizeLbl">Text size</span><button id="smaller" aria-label="Smaller text">A−</button><button id="bigger" aria-label="Bigger text">A+</button></div>
+  <div class="size"><button id="lang" lang="zh-Hant" class="langbtn">中文</button><button id="sound" class="sndbtn"></button><span id="sizeLbl">Text size</span><button id="smaller" aria-label="Smaller text">A−</button><button id="bigger" aria-label="Bigger text">A+</button></div>
   <div class="status"><span id="status">Opening your notebook…</span><button id="acct" class="acct" hidden></button></div>
 </div></header>
 <main id="app"><p class="note">Opening your notebook…</p></main>
@@ -321,7 +323,7 @@ body[data-view=home] header .in{padding-right:calc(66px + env(safe-area-inset-ri
 let lang='en';
 try{const v=localStorage.getItem('pn-lang');if(v==='zh'||v==='en')lang=v;else if(/^zh/i.test(navigator.language||''))lang='zh'}catch(e){}
 const ZH={
-'My plant notebook':'我的植物筆記簿','Text size':'字體大小','Smaller text':'縮小字體','Bigger text':'放大字體','Undo':'復原',
+'My plant notebook':'我的植物筆記簿','Text size':'字體大小','Smaller text':'縮小字體','Bigger text':'放大字體','Undo':'復原','Sound':'聲音',
 'Opening your notebook…':'正在打開筆記簿…','Opening…':'正在打開…',
 'Saved online. Open this page on any device to see your plants.':'已儲存在網上。在任何裝置打開此頁都可以看到你的植物。',
 'Showing your last saved copy…':'正在顯示上次儲存的資料…',
@@ -987,6 +989,7 @@ function applyLang(){
   const lb=$('#lang');lb.textContent=lang==='zh'?'English':'中文';lb.lang=lang==='zh'?'en':'zh-Hant';
   lb.setAttribute('aria-label',lang==='zh'?'Switch to English':'切換到中文');
   $('#toastUndo').textContent=t('Undo');
+  $('#sound').setAttribute('aria-label',t('Sound'));
   {const ac=$('#acct');if(ac)ac.textContent=t(mode==='supa'?'Account':'Sign in')}
   statusEl.textContent=t(statusKey);
   if(hang)hang.lang(lang);
@@ -1012,9 +1015,10 @@ new MutationObserver(fitSoon).observe(document.body,{childList:true,subtree:true
 addEventListener('resize',fitSoon);if(document.fonts)document.fonts.ready.then(fitSoon);
 let hang=null;
 applyLang();
-hang=HangBack($('#hang'),{id:'plant',lang,color:'#2c5b3c',bead:'#f2b300',big:{en:'植物手帖',zh:'植物手帖'},w:42,h:132,size:23,right:16,wait:document.documentElement.classList.contains('op')?3200:1200});
+Sound.button($('#sound'));
+hang=HangBack($('#hang'),{id:'plant',on:Sound.fx,lang,color:'#2c5b3c',bead:'#f2b300',big:{en:'植物手帖',zh:'植物手帖'},w:42,h:132,size:23,right:16,wait:document.documentElement.classList.contains('op')?3200:1200});
 /* the opening is over by itself, or at the first tap or key */
-if(document.documentElement.classList.contains('op')){const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
+if(document.documentElement.classList.contains('op')){setTimeout(Sound.fx,600,'book');const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
 $('#lang').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('pn-lang',lang)}catch(e){};applyLang();if(dlg.open)closeDlg();render()};
 
 /* ---------- routing ---------- */
@@ -1807,7 +1811,7 @@ document.addEventListener('click',e=>{
   if(a==='home')return go('home');
   if(a==='add'){S.draft=null;return go('add')}
   if(a==='open')return go('plant',b.dataset.p);
-  if(a==='done')return markDone(b.dataset.p,b.dataset.j);
+  if(a==='done'){Sound.fx('water');return markDone(b.dataset.p,b.dataset.j)}
   if(a==='log')return logDialog(cur());
   if(a==='sick')return sickDialog(cur());
   if(a==='idagain'){S.draft._idDone=false;return identifyDraft(true)}
