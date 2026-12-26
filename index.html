@@ -56,7 +56,6 @@ header h1{margin:0;font-size:1.5rem;line-height:1.1;flex:1 1 9em;display:flex;al
 header h1 svg{width:1.4em;height:1.4em;stroke:#cfe0b4}
 .mascot{width:64px;height:64px;flex:none;transform-origin:50% 90%}
 .mascot svg,.mascot img{width:100%;height:100%;display:block;border-radius:50%}
-@media(prefers-reduced-motion:no-preference){.mascot{animation:wobble 2.8s ease-in-out infinite}}
 @keyframes wobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 .size{display:flex;gap:6px;align-items:center;font-size:.8rem}
 .size button{background:#ffffff1f;border:2px solid #ffffff66;color:#fff;border-radius:12px;min-width:52px;min-height:48px;font-weight:700;cursor:pointer}
@@ -91,7 +90,7 @@ ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .soon .d{font-weight:700;width:8.5em;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 .pc{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);cursor:pointer;text-align:start;padding:0;display:flex;flex-direction:column}
-.pc:hover{border-color:var(--leaf)}
+@media(hover:hover){.pc:hover{border-color:var(--leaf)}}
 .pc .ph{aspect-ratio:4/3;width:100%;object-fit:cover;background:var(--leafbg);display:grid;place-items:center;color:var(--leaf)}
 .pc .ph svg{width:72px;height:72px;stroke-width:1.4}
 .pc .tx{padding:12px 16px 16px}
@@ -181,7 +180,7 @@ dialog .dh h2{margin:0;text-wrap:balance}
 dialog .db{padding:0 20px 20px}
 dialog .close{min-width:60px;min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:1.4rem;font-weight:700}
 dialog img.full{width:100%;border-radius:16px;display:block}
-dialog.wide{width:min(1000px,calc(100vw - 20px))}
+dialog.wide{width:min(1000px,calc(100vw - 20px));margin-top:max(10px,3svh);max-height:calc(100svh - 10px - max(10px,3svh))}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:12px}
 .album.sm{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
 .aph{position:relative;display:block;padding:0;border:3px solid var(--line);border-radius:18px;overflow:hidden;background:var(--leafbg);cursor:pointer;color:inherit;font:inherit;text-align:start}
@@ -226,6 +225,7 @@ ul.tagl{list-style:none;padding:0;margin:8px 0}ul.tagl li{display:flex;flex-wrap
 .tabs .addtab{color:var(--leaf)}
 .tabs .addtab svg{background:var(--leaf);color:var(--bg);border-radius:50%;padding:4px}
 .tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:1.5rem;height:1.5rem;padding:0 6px;border-radius:999px;background:var(--late);color:var(--bg);font-size:.75rem;display:grid;place-items:center}
+main{overflow-x:clip}
 body.hastabs main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 body.hastabs .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);bottom:12px;border:3px solid var(--line);border-radius:22px;padding:6px}}
@@ -239,7 +239,6 @@ body.hastabs .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 h3.day{margin:22px 0 6px;font-size:1.2rem}
 .sl{display:flex;gap:14px;align-items:center;color:inherit;text-decoration:none;width:100%;border-radius:2px;transition:background-color .15s,box-shadow .15s}
 @media(hover:hover){.sl:hover{background:var(--leafbg);box-shadow:-10px 0 0 var(--leafbg),10px 0 0 var(--leafbg)}}
-@media(prefers-reduced-motion:no-preference){.pc,.btn,.chip{transition:border-color .15s,background .15s}}
 
 /* ---- design refresh: washi paper, display lettering, seasonal colours ---- */
 :root{--kaki:light-dark(#b9481a,#ff9a62);--kakibg:light-dark(#f8e2d2,#3a2114);--ai:light-dark(#1f3f66,#a9c8ee);--aibg:light-dark(#e3eaf3,#14202e);--sumi:light-dark(#2b2a26,#d9d4c4);
@@ -257,20 +256,53 @@ body[data-view=home]{--band:var(--kaki)}body[data-view=soon]{--band:var(--ai)}bo
 .job{border-inline-start:8px solid var(--kaki)}.job.late{border-inline-start-color:var(--late)}
 .wx{background:var(--aibg);border:0;border-inline-start:8px solid var(--ai)}
 .wx .temp{color:var(--ai)}
-.pc{box-shadow:0 2px 0 var(--line)}.pc:hover{transform:translateY(-2px)}
+.pc{box-shadow:0 2px 0 var(--line)}@media(hover:hover){.pc:hover{translate:0 -2px;box-shadow:0 4px 0 var(--line)}}
 .hero h2{font-size:2.1rem}
 @media(max-width:480px){header h1{font-size:1.3rem}}
 .fact{border-inline-start:6px solid var(--leaf)}
 .gnote h3{border-bottom:3px solid var(--kaki);padding-bottom:6px;display:inline-block}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}.pc .nm{font-size:1.05rem}.pc .tx{padding:10px 12px 12px}.pc .ph{aspect-ratio:1}}
 @media(prefers-reduced-motion:no-preference){
- .rise{animation:rise .55s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i,0)*55ms)}
+ .rise{animation:rise .24s cubic-bezier(.35,0,.1,1) both;animation-delay:calc(min(var(--i,0),6)*22ms)}
  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
  body:is([data-view=home],[data-view=plants],[data-view=soon],[data-view=notes]) #app>h2.rise:first-of-type{animation-name:band}
- @keyframes band{from{opacity:0;clip-path:inset(0 100% 0 0 round 18px)}to{opacity:1;clip-path:inset(0 0 -4px 0 round 18px)}}
- .mascot{animation:drop .7s cubic-bezier(.3,1.5,.5,1) both,wobble 2.8s ease-in-out .7s infinite}
- @keyframes drop{from{transform:translateY(-40px) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+ @keyframes band{from{opacity:.4;clip-path:inset(0 100% 0 0 round 18px)}to{opacity:1;clip-path:inset(0 0 -4px 0 round 18px)}}
+ .mascot{animation:drop .7s both,wobble 2.8s ease-in-out .7s 2}
+ /* falls in, squashes where it lands, springs up, settles; two wobbles, then it is quiet so the jobs have the attention */
+ @keyframes drop{0%{transform:translateY(-40px) rotate(-20deg);opacity:0;animation-timing-function:cubic-bezier(.5,0,.8,.5)}45%{transform:scale(1.14,.82);opacity:1;animation-timing-function:cubic-bezier(.3,0,.4,1)}70%{transform:translateY(-5px) scale(.95,1.07);animation-timing-function:ease-in-out}100%{transform:none}}
+ /* a job is done: it crouches, hops in an arc and lands */
+ .mascot.rest{animation:none}.mascot.hop{animation:hop .3s ease-in-out}
+ @keyframes hop{20%{transform:scale(1.12,.84)}55%{transform:translate(5px,-16px) rotate(9deg) scale(.95,1.08)}85%{transform:translate(1px,0) scale(1.08,.9)}}
+ .btn,.chip,.sym,.preset,.tabs button svg,.size button,.close,.toast button,.pc,.aph,.xs,.acct{transition:scale .2s var(--back),translate .15s var(--slow),border-color .15s,background-color .15s,box-shadow .15s}
+ /* pressed: gives way under the finger at once, springs back after */
+ :is(.btn,.chip,.preset,.sym,.close,.size button,.toast button,.xs,.acct):active:not([disabled]){scale:.95;transition-duration:.07s}
+ .tabs button:active svg{scale:1.14 .8;transition-duration:.07s}
+ :is(.pc,.aph):active{scale:.975;transition-duration:.07s}
+ .bi.pop{animation:pop .24s var(--slow)}
+ .badge.pop{animation:pop .26s var(--slow)}
+ @keyframes pop{0%{transform:scale(.7)}55%{transform:scale(1.16)}80%{transform:scale(.96)}}
+ /* the finished job: the button swells like a stamp, then the row leaves on a small curve */
+ .job.bye{pointer-events:none;animation:bye .28s var(--slow) forwards}
+ .job.bye .btn.ok{animation:pop .16s var(--slow)}
+ @keyframes bye{0%{transform:none}35%{transform:translateX(-7px)}70%{opacity:.7;transform:translate(26px,-7px) rotate(.7deg)}100%{opacity:0;transform:translate(76px,3px) rotate(2deg)}}
+ dialog{transition:opacity .18s var(--slow),translate .18s var(--slow),display .18s allow-discrete,overlay .18s allow-discrete}
+ dialog:not([open]){opacity:0;translate:0 14px;pointer-events:none}
+ dialog[open]{animation:dlgin .26s var(--back)}
+ @keyframes dlgin{from{opacity:0;transform:translateY(30px)}}
+ dialog::backdrop{transition:background-color .18s,display .18s allow-discrete,overlay .18s allow-discrete}
+ dialog:not([open])::backdrop{background-color:transparent}
+ dialog[open]::backdrop{animation:dim .2s var(--slow)}@keyframes dim{from{background-color:transparent}}
+ .zw.nx .zimg{animation:vnx .22s var(--slow)}.zw.pv .zimg{animation:vpv .22s var(--slow)}
+ @keyframes vnx{from{opacity:0;transform:translateX(44px)}}@keyframes vpv{from{opacity:0;transform:translateX(-44px)}}
+ .toast{animation:tin .26s var(--back)}.toast.bye{animation:tout .16s var(--slow) forwards}
+ @keyframes tin{from{opacity:0;transform:translate(-50%,26px) scale(.96)}}@keyframes tout{to{opacity:0;transform:translate(-50%,14px)}}
 }
+:root{--back:cubic-bezier(.3,1.5,.5,1);--slow:cubic-bezier(.35,0,.1,1)} /* past the end, then settles; slow in, slow out */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* the photo has one fixed place, so Next stays under the finger whatever the photo's shape */
+#zw{height:min(62svh,640px)}
+/* the tap area reaches past the word */
+.acct{position:relative}.acct::before{content:"";position:absolute;inset:-8px -10px}
 /* title lettering: WDXL Lubrifont (OFL), only the four characters of the title */
 @font-face{font-family:Lubri;src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
 /* polish pass: a label on a button stays on one line (fitLabels makes a long one smaller), small text is never thin, quote marks hang outside */
@@ -282,14 +314,15 @@ p,li,dd,blockquote{hanging-punctuation:first last}
 /* opening: the green cover turns like the front of a book, once per visit (same as the camera guide's red one) */
 .book{display:none}
 .op .book{display:block;position:fixed;inset:0;z-index:50;perspective:1500px;pointer-events:none;animation:bookgone 0s 1.75s forwards}
-.book div{position:absolute;inset:0;color:#f7f1e3;background:#2c5b3c var(--waves);transform-origin:100% 50%;backface-visibility:hidden;box-shadow:-30px 0 60px rgb(12 40 20/.45);animation:bookturn 1s .72s cubic-bezier(.6,.02,.3,1) both}
+.book div{position:absolute;inset:0;color:#f7f1e3;background:#2c5b3c var(--waves);transform-origin:100% 50%;backface-visibility:hidden;box-shadow:-30px 0 60px rgb(12 40 20/.45);animation:bookturn 1s .72s both}
 .book div::after{content:"";position:absolute;inset:0 0 0 auto;width:34px;background:linear-gradient(90deg,rgb(8 32 16/0) 0.0%,rgb(8 32 16/0.031) 6.4%,rgb(8 32 16/0.106) 12.8%,rgb(8 32 16/0.194) 19.2%,rgb(8 32 16/0.269) 25.6%,rgb(8 32 16/0.3) 32.0%,rgb(8 32 16/0.3) 32.0%,rgb(8 32 16/0.269) 38.4%,rgb(8 32 16/0.194) 44.8%,rgb(8 32 16/0.106) 51.2%,rgb(8 32 16/0.031) 57.6%,rgb(8 32 16/0) 64.0%,rgb(8 32 16/0) 64.0%,rgb(8 32 16/0.021) 71.2%,rgb(8 32 16/0.07) 78.4%,rgb(8 32 16/0.13) 85.6%,rgb(8 32 16/0.179) 92.8%,rgb(8 32 16/0.2) 100.0%)}
 .book b{position:absolute;top:11%;right:15%;writing-mode:vertical-rl;font:400 min(17svh,31vw)/1 Lubri,"Noto Sans TC",sans-serif;letter-spacing:.02em}
 .book svg{position:absolute;left:9%}.book .seal{top:11%;width:58px}.book .pot{bottom:9%;width:76px}
 @keyframes bookgone{to{visibility:hidden}}
-@keyframes bookturn{to{transform:rotateY(100deg)}}
+@keyframes bookturn{0%{transform:none;animation-timing-function:cubic-bezier(.4,0,.6,1)}16%{transform:scale(1.03) rotateY(-3deg);animation-timing-function:cubic-bezier(.6,.02,.3,1)}100%{transform:rotateY(100deg)}}
 .op .rise{animation-delay:calc(.85s + var(--i,0)*55ms)!important}
 .op .mascot{animation-delay:1.35s,2.05s!important}
+/* the cover is pressed down a little before it turns */
 /* the string in the corner of the header that leads back to the link tree (hang.js) */
 #hang{--hb-strip:Lubri,"Noto Sans TC",sans-serif;position:absolute;z-index:2;top:0;left:0;right:0}
 header .in{position:relative}
@@ -315,7 +348,7 @@ body[data-view=home] header .in{padding-right:calc(66px + env(safe-area-inset-ri
  <button data-act="add" id="t-add" class="addtab"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add a plant</span></button>
 </nav>
 <dialog id="dlg"></dialog>
-<div id="toast" class="toast" hidden><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+<div id="toast" class="toast" hidden><span id="toastMsg" role="status"></span><button id="toastUndo">Undo</button></div>
 
 <script>
 {
@@ -435,6 +468,10 @@ const tf=(en,zh,v)=>(lang==='zh'?zh:en).replace(/\{(\w+)\}/g,(m,k)=>v[k]);
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+/* plays a one-off animation class again from the start */
+const replay=(el,c)=>{if(!el||calm.matches)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);
+  const end=e=>{if(e.target!==el||e.animationName!==c)return;el.classList.remove(c);el.removeEventListener('animationend',end)};el.addEventListener('animationend',end)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const pad=n=>String(n).padStart(2,'0');
@@ -854,7 +891,7 @@ async function boot(){
 }
 function startLocal(localOK){
   signin=null;$('#acct').hidden=!sb;$('#acct').textContent=t('Sign in');
-  if(localOK){mode='local';Local.all().then(a=>{plants=takeTags(a);loaded=true;setStatus('Saved on this device and this browser only.');render()})}
+  if(localOK){mode='local';Local.all().then(a=>{plants=takeTags(a);loaded=true;setStatus('Saved on this device and this browser only.');maybeRender()})}
   else{mode='memory';loaded=true;setStatus('This browser can’t save. Your changes will be lost when you close the page.');render()}
 }
 
@@ -903,7 +940,7 @@ async function sbLoad(){
   if(pending>0)return sbLoad();
   plants=takeTags((data||[]).map(r=>Object.assign({},r.data,{id:r.id})));
   const first=!loaded;loaded=true;setStatus('Saved online. Your plants show on every device where you sign in.');
-  first?render():maybeRender();
+  first&&S.view!=='edit'?render():maybeRender();
 }
 async function movePhotos(p){
   const done={};
@@ -934,7 +971,7 @@ function renderSignIn(){
     <p style="margin-top:34px"><button class="btn quiet" id="si-local">${esc(t('Use on this device only'))}</button></p></div>`;
   if(s.typed)$('#si-id').value=s.typed;
   const go=async()=>{
-    const raw=$('#si-id').value;s.typed=raw;const id=raw.toLowerCase().replace(/\s+/g,'');
+    const raw=$('#si-id').value;s.typed=raw;const id=raw.normalize('NFKC').replace(/[\u200B-\u200D\u2060\uFEFF]/g,'').toLowerCase().replace(/\s+/g,'');
     if(!id){s.err='Please type your family ID.';renderSignIn();return $('#si-id').focus()}
     s.busy=true;s.err='';renderSignIn();
     let res=null;try{res=await sb.auth.signInWithPassword({email:FAMILY_EMAIL,password:id})}catch(e){res={error:e}}
@@ -978,7 +1015,7 @@ function paintTabs(){
   const cur=S.view==='plant'||S.view==='notes'?'plants':S.view;
   [['home','Today'],['plants','My plants'],['soon','Coming up'],['add','Add a plant']].forEach(([v,l])=>{const el=$('#t-'+v);el.querySelector('span').textContent=t(l);if(cur===v)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
   const td=today(),n=allJobs().filter(x=>x.j.next<=td).length,hb=$('#t-home');let bd=hb.querySelector('.badge');
-  if(n){if(!bd){bd=document.createElement('b');bd.className='badge';hb.appendChild(bd)}bd.textContent=n>99?'99+':n;bd.setAttribute('aria-label',tf('{n} jobs to do','{n} 件事要做',{n}))}else if(bd)bd.remove();
+  if(n){if(!bd){bd=document.createElement('b');bd.className='badge';hb.appendChild(bd)}const bt=n>99?'99+':String(n);if(bd.textContent!==bt){const had=bd.textContent;bd.textContent=bt;if(had)replay(bd,'pop')}bd.setAttribute('aria-label',tf('{n} jobs to do','{n} 件事要做',{n}))}else if(bd)bd.remove();
 }
 function applyLang(){
   document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
@@ -1059,7 +1096,15 @@ function newPlant(){return{_for:'new',id:uid(),name:'',kind:'',place:'',photo:''
 const app=$('#app');
 const pname=p=>tx(p.name)||t('My plant');
 const exTag=p=>p.example?` <span class="tag">${esc(t('Example'))}</span>`:'';
+/* the page is about to be drawn again: afterwards the keyboard is still on the same button */
+const KEYS=['act','p','j','v','d','n','l','ph','room','io'];
 function render(){
+  const a=document.activeElement,mine=a&&a.matches('button')&&app.contains(a)?a:null;
+  draw();
+  if(mine&&!mine.isConnected){const same=[...app.querySelectorAll('button')].find(b=>mine.id?b.id===mine.id:mine.dataset.act&&KEYS.every(k=>b.dataset[k]===mine.dataset[k]));
+    const to=same||(mine.dataset.act==='done'?app.querySelector('[data-act=done]'):null);if(to)to.focus({preventScroll:true})}
+}
+function draw(){
   setTimeout(paintTabs,0);
   plants.forEach(p=>{if(p.tr&&typeof p.tr==='object')Object.entries(p.tr).forEach(([a,b])=>{if(typeof b==='string')addPh([a,b])})});
   if(signin&&mode!=='supa')return renderSignIn();
@@ -1122,8 +1167,8 @@ function renderPlants(){
 }
 function paintGrid(){
   const box=$('#pgrid');if(!box)return;
-  const q=plantQ.trim().toLowerCase();
-  const list=plants.filter(p=>!ioSel||ioOf(p)===ioSel).filter(p=>!roomSel||p.place===roomSel).filter(p=>!q||(p.name+' '+pname(p)+' '+p.kind+' '+tx(p.kind)+' '+p.place+' '+tx(p.place)).toLowerCase().includes(q)).sort((a,b)=>pname(a).localeCompare(pname(b)));
+  const plain=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=plain(plantQ).split(/[\s,，、.]+/).filter(Boolean); /* any order, any spacing, with or without accents */
+  const list=plants.filter(p=>!ioSel||ioOf(p)===ioSel).filter(p=>!roomSel||p.place===roomSel).filter(p=>{const s=plain(p.name+' '+pname(p)+' '+p.kind+' '+tx(p.kind)+' '+p.place+' '+tx(p.place));return q.every(w=>s.includes(w))}).sort((a,b)=>pname(a).localeCompare(pname(b)));
   if(!list.length){box.innerHTML=`<p class="muted">${esc(t('No plant matches that name.'))}</p>`;return}
   const pages=Math.ceil(list.length/PAGE);plantPage=Math.min(Math.max(1,plantPage),pages);
   const slice=list.slice((plantPage-1)*PAGE,plantPage*PAGE);
@@ -1154,7 +1199,7 @@ function noteDialog(id){
    <p class="err" id="gn-e" role="alert" hidden></p>
    <div class="row" style="margin-top:18px">${old?`<button type="button" class="btn danger" id="gn-del">${ic('trash')}${esc(t('Delete this note'))}</button>`:''}<button type="button" class="btn quiet" data-act="close">${esc(t('Cancel'))}</button><button type="button" class="btn main" id="gn-ok">${ic('check')}${esc(t('Save'))}</button></div>`,()=>{
     $('#gn-ok').onclick=()=>{const ti=$('#gn-t').value.trim(),tx2=$('#gn-x').value;
-      if(!ti){const e=$('#gn-e');e.hidden=false;e.textContent=t('Please write a title.');return}
+      if(!ti){const e=$('#gn-e');e.hidden=false;e.textContent=t('Please write a title.');$('#gn-t').focus();return}
       if(old)NOTES.sections=NOTES.sections.map(x=>x.id===id?Object.assign({},x,{title:ti,text:tx2}):x);
       else NOTES.sections=[...(NOTES.sections||[]),{id:'n-'+uid(),title:ti,text:tx2,photos:[]}];
       saveNotes();closeDlg();render();showToast(t('Note saved.'))};
@@ -1305,7 +1350,8 @@ function photoViewer(id){
      <p class="hint" style="margin-top:10px">${esc(t('Tap the photo to zoom in. Drag to look around.'))}</p>`;
     openDlg(t('Photos'),body,()=>{
       dlg.classList.add('wide');hydrate(dlg);
-      const move=d=>{if(list.length<2)return;i=(i+d+list.length)%list.length;zoom=false;relabel=false;draw()};
+      const move=d=>{if(list.length<2)return;const f=document.activeElement&&document.activeElement.id;i=(i+d+list.length)%list.length;zoom=false;relabel=false;draw();
+        $('#zw').classList.add(d<0?'pv':'nx');($(f==='vprev'||f==='vnext'?'#'+f:'#'+(d<0?'vprev':'vnext'))).focus({preventScroll:true})};
       $('#vprev').onclick=()=>move(-1);$('#vnext').onclick=()=>move(1);
       const zw=$('#zw'),img=$('#zimg');
       const setZoom=(z,ev)=>{zoom=z;zw.classList.toggle('z',z);const b=$('#vzoom');b.innerHTML=ic(z?'zoomout':'zoom')+esc(t(z?'Zoom out':'Zoom in'));
@@ -1350,6 +1396,8 @@ function field(f,label,hint='',type='text'){
   const v=['kind','temp','soil','feed','tip','place','name','notes'].includes(f)?tx(S.draft[f]):S.draft[f];
   if(type==='date')return`<label class="f" for="f-${f}">${esc(t(label))}<span class="hint">${esc(t('You can leave this blank'))}</span></label><div class="row" style="flex-wrap:nowrap"><input type="date" id="f-${f}" data-f="${f}" value="${esc(v||'')}" style="flex:1 1 auto"><button type="button" class="btn quiet" data-clear="${f}" style="flex:none">${esc(t('Leave blank'))}</button></div>`;
   return`<label class="f" for="f-${f}">${esc(t(label))}${hint?`<span class="hint">${esc(t(hint))}</span>`:''}</label>`+(type==='area'?`<textarea id="f-${f}" data-f="${f}">${esc(v)}</textarea>`:`<input type="${type}" id="f-${f}" data-f="${f}" value="${esc(v)}">`)}
+/* choosing from 8 is quicker than from 17; the rest are one tap away */
+const PFEW=8;let morePresets=false;
 function renderEdit(){
   if(!S.draft){app.innerHTML=`<p class="note">${esc(t('Opening…'))}</p>`;return}
   const d=S.draft,isNew=S.view==='add';
@@ -1359,8 +1407,8 @@ function renderEdit(){
   if(isNew){
     h+=`<h3>${esc(t('1. Take a photo of your plant'))}</h3><p class="muted">${esc(t('We will try to work out what plant it is and fill in its care for you.'))}</p>`+photoBlock;
     h+=`<h3 style="margin-top:30px">${esc(t('2. What kind of plant is it?'))}</h3><p class="muted">${esc(t('Pick one and its care is filled in for you. You can change anything afterwards.'))}</p><div class="presets">`+
-      PRESETS.map((p,i)=>`<button type="button" class="preset" data-act="preset" data-i="${i}" aria-pressed="${p.k.includes(d.kind)}">${esc(L2(p.k))}<small>${esc(choiceLabel('light',p.light))}</small></button>`).join('')+
-      `<button type="button" class="preset" data-act="preset" data-i="-1" aria-pressed="${d._other?'true':'false'}">${esc(t('Something else'))}<small>${esc(t('I’ll fill it in myself'))}</small></button></div>`;
+      PRESETS.map((p,i)=>i>=PFEW&&!morePresets&&!PRESETS.slice(PFEW).some(x=>x.k.includes(d.kind))?'':`<button type="button" class="preset" data-act="preset" data-i="${i}" aria-pressed="${p.k.includes(d.kind)}">${esc(L2(p.k))}<small>${esc(choiceLabel('light',p.light))}</small></button>`).join('')+
+      `<button type="button" class="preset" data-act="preset" data-i="-1" aria-pressed="${d._other?'true':'false'}">${esc(t('Something else'))}<small>${esc(t('I’ll fill it in myself'))}</small></button></div>`+(morePresets||PRESETS.slice(PFEW).some(x=>x.k.includes(d.kind))?'':`<div class="row more"><button type="button" class="btn quiet" data-act="morepresets">${esc(tf('Show all {n} kinds','顯示全部 {n} 種',{n:PRESETS.length}))}</button></div>`);
     if(d._preset)h+=`<p class="note">${esc(L2(presetNote))}</p>`;
     h+=`<h3>${esc(t('3. About your plant'))}</h3>`;
   }else h+=`<label class="f">${esc(t('Photo'))}</label>`+photoBlock;
@@ -1470,6 +1518,10 @@ function closeDlg(){
   if(typeof dlg.close==='function'){if(dlg.open)dlg.close();return}
   dlg.removeAttribute('open');const bg=$('#shimbg');if(bg)bg.remove();if(S.view==='home'||S.view==='plant')render();
 }
+/* a tap outside closes what can be reopened with nothing lost; a dialog with something to type in stays */
+let downOut=false;const outside=e=>{const r=dlg.getBoundingClientRect();return e.target===dlg&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+dlg.addEventListener('pointerdown',e=>{downOut=outside(e)});
+dlg.addEventListener('click',e=>{if(downOut&&outside(e)&&!dlg.querySelector('input[type=text],input[type=date],textarea'))closeDlg();downOut=false});
 dlg.addEventListener('close',()=>{if(['home','plant','plants','soon'].includes(S.view))render()});
 const isJobTag=l=>!!l&&tagList('job').some(n=>n.toLowerCase()===String(l).toLowerCase());
 const typeChips=(id,sel,selLabel)=>`<div class="tiles" id="${id}">`+Object.entries(JOBS).filter(([k])=>k!=='other').map(([k,v])=>`<button type="button" class="chip tile" data-v="${k}" aria-pressed="${sel===k}">${bigIc(k)}<span>${esc(L2(v.l))}</span></button>`).join('')+
@@ -1520,7 +1572,9 @@ function logDialog(p){
   openDlg(t('I did a job'),body,()=>{
     let tagLabel='';
     $('#ltype').onclick=e=>jobTileClick('ltype','llabelWrap','llabel',e,(v,l)=>{type=v;tagLabel=l});
-    $('#lquick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const ta=$('#lnote'),v=ta.value.trim();ta.value=v?v+(lang==='zh'?'，':', ')+b.dataset.q:b.dataset.q;b.setAttribute('aria-pressed','true')};
+    $('#lquick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const ta=$('#lnote'),v=ta.value.trim();
+      if(b.getAttribute('aria-pressed')==='true'){/* a second tap takes it out again */const sep=lang==='zh'?'，':', ',parts=v.split(sep),k=parts.indexOf(b.dataset.q);if(k>=0){parts.splice(k,1);ta.value=parts.join(sep)}b.setAttribute('aria-pressed','false');return}
+      ta.value=v?v+(lang==='zh'?'，':', ')+b.dataset.q:b.dataset.q;b.setAttribute('aria-pressed','true')};
     $('#lphoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#lph').textContent=t('Adding…');
       try{photo=await savePhotoFile(f);const u=await photoUrl(photo);$('#lph').outerHTML=`<img id="lph" src="${esc(u)}" alt="${esc(t('New photo'))}">`}catch(err){$('#lph').textContent=err.message||t('Could not add')}};
     $('#lsave').onclick=()=>{
@@ -1552,9 +1606,22 @@ function markDone(pid,jid){
   q.log=q.log||[];q.log.push({id:uid(),date:td,t:Date.now(),type:j.type,label:j.type==='other'?j.label:'',note:j.note||'',photo:''});
   if(j.type==='move')q.moved=td;if(j.type==='repot')q.repotted=td;
   advance(q,j,td);
-  savePlant(q);render();
+  savePlant(q);
+  /* saved already; on the Today page the row leaves first and the ones below move up into its place */
+  const row=S.view==='home'&&!calm.matches?[...app.querySelectorAll('.job [data-act=done]')].find(b=>b.dataset.p===pid&&b.dataset.j===jid)?.closest('.job'):null;
+  if(row){row.classList.add('bye');setTimeout(()=>{if(row.isConnected)moveUp()},270)}else render();
+  $('.mascot').classList.add('rest');replay($('.mascot'),'hop');
   const nx=j.unit==='once'?'':(lang==='zh'?' 下次：'+nice(j.next)+'。':` Next time: ${nice(j.next)}.`);
   showToast((lang==='zh'?`完成：${pname(q)} ${jobName(j)}。`:`Done: ${jobName(j)}, ${pname(q)}.`)+nx,()=>{savePlant(undo);render()});
+}
+function moveUp(){
+  const key=l=>{const b=l.querySelector('[data-act=done]');return b.dataset.p+'/'+b.dataset.j},rows=()=>[...app.querySelectorAll('.job')].filter(l=>l.querySelector('[data-act=done]')),was={};
+  rows().forEach(l=>{if(!l.classList.contains('bye')){const r=l.getBoundingClientRect();was[key(l)]=[r.left,r.top]}});
+  /* another row may still be on its way out */
+  const leaving=[...app.querySelectorAll('.job.bye')].map(key);
+  render();
+  rows().forEach(l=>{const o=was[key(l)];if(!o||leaving.includes(key(l)))return;const r=l.getBoundingClientRect(),x=o[0]-r.left,y=o[1]-r.top;
+    if(x||y)l.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.3,1.25,.5,1)'})});
 }
 function confirmDlg(title,html,yes,fn){
   openDlg(title,`<p style="font-size:1.1rem">${html}</p><div class="row" style="margin-top:20px"><button class="btn quiet" data-act="close">${esc(t('No, keep it'))}</button><button class="btn danger" id="cyes">${esc(yes)}</button></div>`,()=>{$('#cyes').onclick=()=>{closeDlg();fn()}});
@@ -1784,15 +1851,17 @@ function weatherCard(){
 }
 
 /* ---------- toast ---------- */
-let tt=null,undoFn=null;
+let tt=null,tb=null,undoFn=null;
 function showToast(msg,undo){
-  $('#toastMsg').textContent=msg;undoFn=undo||null;$('#toastUndo').hidden=!undoFn;$('#toast').hidden=false;
+  $('#toastMsg').textContent=msg;undoFn=undo||null;$('#toastUndo').hidden=!undoFn;const el=$('#toast');clearTimeout(tb);el.classList.remove('bye');el.hidden=false;
   clearTimeout(tt);if(undo!==null)tt=setTimeout(hideToast,undo?9000:4000);
 }
-function hideToast(){$('#toast').hidden=true;undoFn=null}
+function hideToast(){const el=$('#toast');undoFn=null;clearTimeout(tb);if(calm.matches){el.hidden=true;return}el.classList.add('bye');tb=setTimeout(()=>{el.hidden=true;el.classList.remove('bye')},160)}
 $('#toastUndo').onclick=()=>{const f=undoFn;hideToast();f&&f()};
 
 /* ---------- clicks ---------- */
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)replay(c.querySelector('.bi'),'pop')});
+document.addEventListener('touchstart',()=>{},{passive:true}); /* lets iPhones show the pressed state */
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act],[data-chip],[data-room]');if(!b)return;
   const a=b.dataset.act;
@@ -1804,7 +1873,7 @@ document.addEventListener('click',e=>{
   if(a==='tags')return tagsDialog(b.dataset.f||'');
   if(a==='ferts')return fertDialog();
   if(a==='gnedit')return noteDialog(b.dataset.n);
-  if(a==='gnjump'){const el=b.dataset.n==='top'?$('#gn-top'):document.getElementById('gn-'+b.dataset.n);if(el)el.scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(a==='gnjump'){const el=b.dataset.n==='top'?$('#gn-top'):document.getElementById('gn-'+b.dataset.n);if(el)el.scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'});return}
   if(a==='tab'){const v=b.dataset.v;if(v==='plants')plantPage=1;return go(v)}
   if(a==='alldue'){showAllDue=true;return render()}
   if(a==='moredays'){soonDays=soonDays===7?30:60;return render()}
@@ -1812,13 +1881,14 @@ document.addEventListener('click',e=>{
   if(a==='home')return go('home');
   if(a==='add'){S.draft=null;return go('add')}
   if(a==='open')return go('plant',b.dataset.p);
-  if(a==='done'){Sound.fx('water');return markDone(b.dataset.p,b.dataset.j)}
+  if(a==='done'){if(b.closest('.job.bye'))return;Sound.fx('water');return markDone(b.dataset.p,b.dataset.j)}
   if(a==='log')return logDialog(cur());
   if(a==='sick')return sickDialog(cur());
   if(a==='idagain'){S.draft._idDone=false;return identifyDraft(true)}
   if(a==='edit'){S.draft=null;return go('edit',S.id)}
   if(a==='cancel'){const id=S.view==='edit'?S.id:null;S.draft=null;return id?go('plant',id):go('home')}
   if(a==='save')return saveDraft();
+  if(a==='morepresets'){morePresets=true;renderEdit();const f=app.querySelectorAll('.preset')[PFEW];if(f)f.focus({preventScroll:true});return}
   if(a==='preset')return applyPreset(Number(b.dataset.i));
   if(a==='view'&&S.view==='plant')return photoViewer(b.dataset.ph);
   if(a==='apart'){albumPart=b.dataset.v;render();const h=$('#photos');if(h)h.scrollIntoView({block:'start'});return}
