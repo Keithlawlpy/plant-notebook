@@ -365,6 +365,7 @@ const ZH={
 'My plant notebook':'我的植物筆記簿','Text size':'字體大小','Smaller text':'縮小字體','Bigger text':'放大字體','Undo':'復原','Sound':'聲音',
 'Opening your notebook…':'正在打開筆記簿…','Opening…':'正在打開…',
 'Saved online. Open this page on any device to see your plants.':'已儲存在網上。在任何裝置打開此頁都可以看到你的植物。',
+'No internet. Showing your last saved copy.':'沒有網絡，現正顯示上次儲存的版本。','No internet. Changes are kept on this device and sent when you’re back online.':'沒有網絡。改動會先存在這部裝置，恢復連線後自動傳送。',
 'Showing your last saved copy…':'正在顯示上次儲存的資料…',
 'Can’t reach your notebook yet. Check the internet connection.':'暫時未能連接筆記簿，請檢查網絡。',
 'Your notebook can’t be reached right now. Changes may not save.':'現時無法連接筆記簿，更改可能未能儲存。',
@@ -703,7 +704,7 @@ function saveNotes(){return saveSpecial(NOTES_ID,{sections:NOTES.sections||[]})}
 function saveSpecial(rowId,body){
   const run=async()=>{
     if(mode==='cloud')await db.collection('plants').doc(rowId).set(body);
-    else if(mode==='supa'){const{error}=await sb.from('plants').upsert({user_id:sbUser.id,id:rowId,data:body,updated_at:new Date().toISOString()},{onConflict:'user_id,id'});if(error)throw new Error(error.message)}
+    else if(mode==='supa')await Sync.save(rowId,body);
     else if(mode==='local')await Local.put(Object.assign({id:rowId},body));
   };
   pending++;
@@ -818,13 +819,7 @@ async function savePhotoFile(file){
     if(!assets)throw new Error(t('Photos can only be added by people who can edit this notebook.'));
     const r=await assets.upload(blob);return r.id;
   }
-  if(mode==='supa'){
-    const id='s-'+uid();
-    const{error}=await sb.storage.from('photos').upload(sbPath(id),blob,{contentType:'image/jpeg',upsert:true});
-    if(error)throw new Error(error.message);
-    if(Local.db)Local.putPhoto(id,blob).catch(()=>{});
-    return id;
-  }
+  if(mode==='supa'){const id='s-'+uid();await Sync.photo(id,blob);return id}
   const id='l-'+uid();await Local.putPhoto(id,blob);return id;
 }
 async function shrink(file){
@@ -844,7 +839,7 @@ function savePlant(p){
   const i=plants.findIndex(x=>x.id===p.id);if(i>=0)plants[i]=p;else plants.push(p);
   const run=async()=>{
     if(mode==='cloud'){const{id,...body}=p;await db.collection('plants').doc(id).set(body)}
-    else if(mode==='supa'){const{id,...body}=p;const{error}=await sb.from('plants').upsert({user_id:sbUser.id,id,data:body,updated_at:p.updated},{onConflict:'user_id,id'});if(error)throw new Error(error.message)}
+    else if(mode==='supa'){const{id,...body}=p;await Sync.save(id,body)}
     else if(mode==='local')await Local.put(p);
   };
   pending++;
@@ -856,7 +851,7 @@ function savePlant(p){
 }
 async function removePlant(id){
   plants=plants.filter(p=>p.id!==id);
-  try{if(mode==='cloud')await db.collection('plants').doc(id).delete();else if(mode==='supa'){const{error}=await sb.from('plants').delete().eq('id',id);if(error)throw error}else if(mode==='local')await Local.del(id)}
+  try{if(mode==='cloud')await db.collection('plants').doc(id).delete();else if(mode==='supa')await Sync.save(id,null);else if(mode==='local')await Local.del(id)}
   catch(e){showToast(t('Could not delete. Please try again.'))}
 }
 
@@ -887,6 +882,8 @@ async function boot(){
         if(session&&session.user&&mode!=='supa')setTimeout(()=>startSupa(session.user),0);
         if(ev==='SIGNED_OUT'&&mode==='supa')location.reload();
       });
+      /* signed in before on this device: open the saved copy at once, with or without internet */
+      const known=Sync.user();if(known)return startSupa(known);
       const{data}=await sb.auth.getSession();
       if(data&&data.session)return startSupa(data.session.user);
       let lo=null;try{lo=localStorage.getItem('pn-localonly')}catch(e){}
@@ -916,13 +913,74 @@ function loadSupabase(){
   const local=/^https?:$/.test(location.protocol)?one('supabase.js'):Promise.resolve(null);
   return local.then(l=>l||one('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js'));
 }
+/* ---------- offline: a copy of the online notebook, and the changes still to be sent ----------
+   Every change is written to `out` first and removed once the server has it, so closing the page loses nothing.
+   A change that had to wait is merged with whatever the family changed in the meantime. */
+const netErr=e=>navigator.onLine===false||/fetch|network|load failed|timed? ?out/i.test(e&&e.message||'');
+const Sync={
+  db:null,srv:new Map(),busy:null,again:false,
+  key:'sb-'+SB_URL.split('//')[1].split('.')[0]+'-auth-token',
+  user(){try{const u=JSON.parse(localStorage.getItem(this.key)).user;return u&&u.id?u:null}catch(e){return null}},
+  open(){return new Promise(res=>{let q;try{q=indexedDB.open('plantNotebookSync',1)}catch(e){return res()}
+    q.onupgradeneeded=()=>{q.result.createObjectStore('copy');q.result.createObjectStore('out',{keyPath:'k'})};
+    q.onsuccess=()=>{this.db=q.result;res()};q.onerror=()=>res()})},
+  tx(store,m,fn){return new Promise((res,rej)=>{if(!this.db)return res();const x=this.db.transaction(store,m),q=fn(x.objectStore(store));x.oncomplete=()=>res(q&&q.result);x.onerror=x.onabort=()=>rej(x.error)})},
+  async waiting(){const u=sbUser.id;return((await this.tx('out','readonly',s=>s.getAll()))||[]).filter(e=>e.uid===u).sort((a,b)=>a.at-b.at)},
+  /* what the server had, with the changes still waiting on top */
+  async rows(){const m=new Map(this.srv);for(const e of await this.waiting())if(!e.photo)e.body?m.set(e.id,e.body):m.delete(e.id);return[...m].map(([id,b])=>Object.assign(JSON.parse(JSON.stringify(b)),{id}))},
+  async readCopy(){const c=await this.tx('copy','readonly',s=>s.get(sbUser.id));if(c)this.srv=new Map(c);return!!c},
+  keepCopy(){return this.tx('copy','readwrite',s=>s.put([...this.srv],sbUser.id)).catch(()=>{})},
+  forget(){return this.tx('copy','readwrite',s=>s.delete(sbUser.id)).catch(()=>{})},
+  /* without a valid session the server would answer as if the notebook were empty, so stop first */
+  async session(){if(navigator.onLine===false)throw new Error('network');const{data}=await sb.auth.getSession();if(!data||!data.session)throw new Error('network: no session')},
+  async write(id,body){await this.session();const q=body?sb.from('plants').upsert({user_id:sbUser.id,id,data:body,updated_at:new Date().toISOString()},{onConflict:'user_id,id'}):sb.from('plants').delete().eq('id',id);
+    const{error}=await q;if(error)throw new Error(error.message);body?this.srv.set(id,body):this.srv.delete(id);await this.keepCopy()},
+  async send(id,blob){await this.session();const{error}=await sb.storage.from('photos').upload(sbPath(id),blob,{contentType:'image/jpeg',upsert:true});if(error)throw new Error(error.message)},
+  drop(e){return this.tx('out','readwrite',s=>{const g=s.get(e.k);g.onsuccess=()=>{if(g.result&&g.result.n===e.n)s.delete(e.k)}})},
+  async save(id,body){
+    if(!this.db)return this.write(id,body);
+    const k=sbUser.id+'|'+id,old=await this.tx('out','readonly',s=>s.get(k)),e={k,uid:sbUser.id,id,body,base:old?old.base:this.srv.get(id)||null,at:old?old.at:Date.now(),n:uid()};
+    await this.tx('out','readwrite',s=>s.put(e));
+    if(old||this.busy){this.flush();return}
+    try{await this.write(id,body);await this.drop(e)}catch(x){if(!netErr(x)){await this.drop(e);throw x}this.wait()}
+  },
+  async photo(id,blob){
+    if(!Local.db||!this.db){await this.send(id,blob);return}
+    await Local.putPhoto(id,blob);const e={k:sbUser.id+'|photo|'+id,uid:sbUser.id,id,photo:true,at:Date.now(),n:uid()};await this.tx('out','readwrite',s=>s.put(e));
+    if(navigator.onLine===false)return this.wait();
+    try{await this.send(id,blob);await this.drop(e)}catch(x){if(!netErr(x)){await this.drop(e);throw x}this.wait()}
+  },
+  wait(){setStatus('No internet. Changes are kept on this device and sent when you’re back online.')},
+  /* send what is waiting, photos first so that no other device sees a plant without its picture */
+  flush(){if(this.busy){this.again=true;return this.busy}
+    return this.busy=(async()=>{try{do{this.again=false;const w=await this.waiting();if(!w.length)break;await this.session();
+      for(const e of w.sort((a,b)=>!!b.photo-!!a.photo)){try{
+        if(e.photo){const r=await Local.getPhoto(e.id);if(r&&r.blob)await this.send(e.id,r.blob)}
+        else{const{data,error}=await sb.from('plants').select('id,data').eq('id',e.id);if(error)throw new Error(error.message);
+          const now=data&&data[0]&&data[0].data;if(e.body)await this.write(e.id,now&&e.base?merge3(e.base,now,e.body):e.body);else if(now)await this.write(e.id,null);else this.srv.delete(e.id)}
+        await this.drop(e)}catch(x){if(netErr(x))throw x;showToast(t('Could not save. Please try again.')+' ('+(x&&x.message||x)+')');await this.drop(e)}}}while(this.again);return true}
+      catch(x){this.wait();return false}finally{this.busy=null}})()}
+};
+/* base = before my change, now = on the server, mine = my change. Lists are matched by id, so two people can both add to a diary */
+function merge3(base,now,mine){
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  if(same(mine,base))return now;if(same(now,base)||same(now,mine))return mine;
+  if(Array.isArray(now)&&Array.isArray(mine)){const key=x=>obj(x)&&x.id?x.id:JSON.stringify(x),b=new Map((Array.isArray(base)?base:[]).map(x=>[key(x),x])),m=new Map(mine.map(x=>[key(x),x])),n=new Set(now.map(key));
+    return[...now.filter(x=>m.has(key(x))||!b.has(key(x))).map(x=>m.has(key(x))?merge3(b.get(key(x)),x,m.get(key(x))):x),...mine.filter(x=>!n.has(key(x))&&!b.has(key(x)))]}
+  if(obj(now)&&obj(mine)){const o={};for(const k of new Set([...Object.keys(now),...Object.keys(mine)])){const v=merge3(obj(base)?base[k]:undefined,now[k],mine[k]);if(v!==undefined)o[k]=v}return o}
+  return mine;
+}
 async function startSupa(user){
   if(mode==='supa')return;
   mode='supa';sbUser=user;signin=null;loaded=false;render();
   const ac=$('#acct');ac.hidden=false;ac.textContent=t('Account');
-  await sbLoad();
+  await Sync.open();
+  try{if(await Sync.readCopy()){plants=takeTags(await Sync.rows());loaded=true;setStatus('Showing your last saved copy…');render()}}catch(e){}
+  addEventListener('online',()=>sbLoad());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sbLoad()});
+  const fresh=await sbLoad();
   try{
-    if(!plants.length&&Local.db){
+    if(fresh&&!plants.length&&Local.db){
       const all=await Local.all(),lt=all.find(p=>p.id===TAG_ID),ln=all.find(p=>p.id===NOTES_ID),local=all.filter(p=>p.id!==TAG_ID&&p.id!==NOTES_ID);
       if(ln&&Array.isArray(ln.sections)&&ln.sections.length&&!NOTES.sections.length){const m=await movePhotos(ln);NOTES={sections:m.sections};saveNotes()}
       if(lt){TAG_FIELDS.forEach(f=>{(Array.isArray(lt[f])?lt[f]:[]).forEach(v=>{if(!tagList(f).some(x=>x.toLowerCase()===String(v).toLowerCase()))TAGS[f]=[...tagList(f),String(v)]})});saveTags()}
@@ -937,17 +995,30 @@ async function startSupa(user){
   try{
     sb.channel('plants-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'plants',filter:'user_id=eq.'+user.id},()=>{clearTimeout(sbTimer);sbTimer=setTimeout(sbLoad,1200)}).subscribe();
   }catch(e){}
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sbLoad()});
 }
 async function sbLoad(){
-  if(pending>0){clearTimeout(sbTimer);sbTimer=setTimeout(sbLoad,1500);return}
-  const{data,error}=await sb.from('plants').select('id,data');
-  if(error){if(!loaded){loaded=true;render()}setStatus('Your notebook can’t be reached right now. Changes may not save.');return}
-  if(pending>0)return sbLoad();
-  plants=takeTags((data||[]).map(r=>Object.assign({},r.data,{id:r.id})));
+  if(pending>0){clearTimeout(sbTimer);sbTimer=setTimeout(sbLoad,1500);return false}
+  try{
+    if(!await Sync.flush())throw new Error('network');
+    await Sync.session();
+    const{data,error}=await sb.from('plants').select('id,data');if(error)throw new Error(error.message);
+    if(pending>0)return sbLoad();
+    Sync.srv=new Map((data||[]).map(r=>[r.id,r.data]));Sync.keepCopy();
+    plants=takeTags(await Sync.rows());
+  }catch(e){
+    if(!loaded){loaded=true;render()}
+    if(netErr(e)){(await Sync.waiting().catch(()=>[])).length||!plants.length?Sync.wait():setStatus('No internet. Showing your last saved copy.')}
+    else setStatus('Your notebook can’t be reached right now. Changes may not save.');
+    return false;
+  }
   const first=!loaded;loaded=true;setStatus('Saved online. Your plants show on every device where you sign in.');
   first&&S.view!=='edit'?render():maybeRender();
+  keepPictures();
+  return true;
 }
+/* one picture of each plant stays on the device, so the list also looks right without internet */
+let keeping=false;
+async function keepPictures(){if(keeping||navigator.connection&&navigator.connection.saveData)return;keeping=true;try{for(const p of plants.slice())if(p.photo&&String(p.photo).startsWith('s-'))await photoUrl(p.photo)}finally{keeping=false}}
 async function movePhotos(p){
   const done={};
   const walk=async v=>{
@@ -997,7 +1068,7 @@ $('#acct').onclick=()=>{
   openDlg(t('Account'),`<p style="font-size:1.1rem">${esc(t('You are signed in with your family ID.'))}</p><p>${esc(t('Sign out on this device? Your plants stay saved online.'))}</p>
   <div class="row" style="margin-top:20px"><button class="btn quiet" data-act="close">${esc(t('Cancel'))}</button><button class="btn danger" id="so-yes">${esc(t('Yes, sign out'))}</button></div>
   <p style="margin-top:30px"><span class="btn quiet filebtn">${ic('plus')}${esc(t('Add plants from a file'))}<input type="file" accept=".json,application/json" id="imp-file" aria-label="${esc(t('Add plants from a file'))}"></span></p>`,
-  ()=>{$('#so-yes').onclick=async()=>{try{await sb.auth.signOut()}catch(e){};location.reload()};
+  ()=>{$('#so-yes').onclick=async()=>{try{await Sync.flush();await sb.auth.signOut();if(!Sync.user())await Sync.forget()}catch(e){};location.reload()};
     $('#imp-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)}});
 };
 function maybeRender(){
@@ -1821,8 +1892,8 @@ function paintId(){
   box.innerHTML=h;
 }
 
-/* ---------- weather and season tips (Hengrove, Bristol) ---------- */
-const WX_PLACE='Hengrove Leisure Centre, Hengrove, Bristol BS14, UK';
+/* ---------- weather and season tips (city centre on purpose: this file is public, so never put a street or a neighbourhood here) ---------- */
+const WX_PLACE='Bristol, UK';
 const SEASON=[
  {m:[12,1,2],n:['Winter','冬天'],tips:[['Water less. Most plants rest in winter.','少淋水，大部分植物冬天都在休息。'],['No feeding until spring.','春天之前不用施肥。'],['Keep plants away from radiators, and off cold windowsills at night.','遠離暖氣，晚上不要放在冰冷的窗台。'],['Wipe dust off leaves so they catch more of the weak winter light.','抹走葉上的灰塵，讓它們吸收更多冬天的陽光。']]},
  {m:[3,4,5],n:['Spring','春天'],tips:[['Start feeding again as new growth appears.','長出新葉時開始再施肥。'],['A good time to repot plants that have filled their pots.','根部長滿花盆的植物，現在是換盆的好時候。'],['In Bristol, wait until mid-May before putting tender plants outside.','在 Bristol，嬌嫩的植物要等到五月中才放出戶外。']]},
@@ -1832,7 +1903,7 @@ const SEASON=[
 SEASON.forEach(x=>{addPh(x.n);x.tips.forEach(addPh)});
 let wx=null,wxBusy=false,wxTried=false;
 try{const c=JSON.parse(localStorage.getItem('pn-wx')||'null');if(c&&c.date===today())wx=c}catch(e){}
-const WX_LAT=51.4146,WX_LON=-2.5835;
+const WX_LAT=51.45,WX_LON=-2.59;
 const WMO=c=>c===0||c===1?['sun','Sunny','天晴']:c===2?['cloud','Some sun and some cloud','時晴時多雲']:c===3?['cloud','Cloudy','多雲']:c===45||c===48?['cloud','Foggy','有霧']:
  (c>=51&&c<=57)?['rain','Drizzle','毛毛雨']:(c>=61&&c<=67)||(c>=80&&c<=82)?['rain','Rain','有雨']:(c>=71&&c<=77)||c===85||c===86?['snow','Snow','下雪']:c>=95?['rain','Thunderstorms','雷暴']:['cloud','Mixed weather','天氣多變'];
 async function openMeteo(){
@@ -1954,6 +2025,7 @@ document.addEventListener('click',e=>{
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({draft:S.draft?Object.fromEntries(Object.entries(S.draft).filter(([k])=>k!=='_file')):null}));
 function start(d){if(d&&d.draft)S.draft=d.draft;route();boot()}
+if('serviceWorker'in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 }
 </script>
