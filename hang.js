@@ -13,10 +13,10 @@ if(!document.getElementById('hb-css')){const st=document.createElement('style');
 .hb[hidden]{display:none}
 .hb svg{position:absolute;width:1px;height:1px;overflow:visible;fill:none;stroke:#f7f1e3;stroke-width:1.8;stroke-linecap:round;filter:drop-shadow(0 1px 1px rgba(10,20,30,.45))}
 .hb-s,.hb-a{position:absolute;top:0;transform-origin:50% 0;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab}
-.hb-s{width:48px;height:60px;margin:0;padding:0;border:0;background:none;transition:translate .35s cubic-bezier(.3,1.3,.5,1),visibility 0s}
+.hb-s{width:48px;height:60px;margin:0;padding:0;border:0;background:none;transition:translate .28s cubic-bezier(.3,1.4,.5,1),visibility 0s}
 .hb-s svg{left:24px;top:0}
 .hb-s .k{fill:var(--hb-k);stroke:none}
-.hb.hb-open .hb-s,.hb.hb-away .hb-s{translate:0 -64px;visibility:hidden;transition:translate .35s,visibility 0s .35s}
+.hb.hb-open .hb-s,.hb.hb-away .hb-s{translate:0 -64px;visibility:hidden;transition:translate .2s cubic-bezier(.5,0,.8,.4),visibility 0s .2s}
 .hb-a{color:#f7f1e3;text-decoration:none;visibility:hidden;will-change:transform}
 .hb.hb-out .hb-a{visibility:visible}
 .hb-a:active,.hb-s:active{cursor:grabbing}
@@ -26,7 +26,7 @@ if(!document.getElementById('hb-css')){const st=document.createElement('style');
 .hb-p{position:absolute;inset:18px 0 0;display:flex;justify-content:center;align-items:center;padding-top:15px;background:var(--hb-c) var(--hb-grain);filter:drop-shadow(0 4px 5px rgba(10,20,30,.4))}
 .hb-p::before{content:"";position:absolute;left:50%;top:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:rgba(15,25,30,.55)}
 .hb-p i{writing-mode:vertical-rl;font:400 var(--hb-fs)/1 var(--hb-strip);letter-spacing:.06em;white-space:nowrap}
-.hb-tip{position:absolute;right:calc(100% + 10px);top:46%;padding:5px 10px;background:#f7f1e3;color:#1c1915;font-size:14px;line-height:1.4;letter-spacing:0;white-space:nowrap;text-align:right;opacity:0;transition:opacity .3s;pointer-events:none}
+.hb-tip{position:absolute;right:calc(100% + 10px);top:46%;padding:5px 10px;background:#f7f1e3;color:#1c1915;font-size:14px;line-height:1.4;letter-spacing:0;white-space:nowrap;text-align:right;opacity:0;transition:opacity .2s;pointer-events:none}
 .hb.hb-open.hb-off .hb-tip{opacity:1}
 `;document.head.append(st)}
 const grain="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .3 -.08'/%3E%3C/filter%3E%3Crect width='260' height='600' filter='url(%23n)'/%3E%3C/svg%3E\")";
@@ -40,7 +40,8 @@ const words=l=>{lang=l;const T=TEXT[l];tip.textContent='';host.classList.remove(
 
 /* ---------- motion: y is the paper's distance below the edge, r its tilt; l is how far the string is stretched, q its tilt ---------- */
 let y=UP,vy=0,r=0,vr=0,l=0,vl=0,q=0,vq=0,open=false,held='',going=false,run=0,last=0,timer=0;
-const place=()=>{a.style.transform=`translateY(${y}px) rotate(${r}rad)`;str.style.transform=`rotate(${q}rad)`;line.style.transform=`translateY(${l}px)`};
+/* moving fast makes the paper a little longer and narrower; it is its own size again at rest */
+const place=()=>{const s=held==='paper'?0:Math.min(.12,Math.abs(vy)/9000);a.style.transform=`translateY(${y}px) rotate(${r}rad) scale(${1-s*.5},${1+s})`;str.style.transform=`rotate(${q}rad)`;line.style.transform=`translateY(${l}px)`};
 const wake=()=>{if(!run&&!still.matches){last=performance.now();run=requestAnimationFrame(step)}else if(still.matches){if(!held){y=open?REST:UP;r=l=q=0;host.classList.toggle('hb-out',open)}place()}};
 const move=dt=>{
  if(going){vy-=9000*dt;y=Math.max(UP-200,y+vy*dt);r-=r*6*dt}
