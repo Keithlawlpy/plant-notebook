@@ -416,7 +416,7 @@ const ZH={
 'Change label':'更改標籤','Remove photo':'刪除相片','Photo removed.':'已刪除相片。','Label changed.':'已更改標籤。',
 'No photos yet. Add the whole plant, then close-ups of the leaves, stem and flowers, so you can see every part.':'還沒有相片。先拍整棵植物，再近拍葉子、莖和花，就可以看清每個部分。',
 'Tap a photo to see it big. You can zoom in and go to the next one.':'按一下相片就會放大，可以再放大和看下一張。',
-'Tap the photo to zoom in. Drag to look around.':'按一下相片可以放大，再拖動看其他位置。','Photo added to the diary.':'相片已加入日記。','Could not add the photo.':'未能加入相片。',
+'Tap the photo to zoom in. Drag to look around.':'按一下相片可以放大，再拖動看其他位置。','Photo added to the diary.':'相片已加入日記。','Could not add the photo.':'未能加入相片。','This photo can’t be opened here. Please try another one.':'這張相片在這裏打不開，請試另一張。',
 'Back without saving':'返回（不儲存）','Back without changing':'返回（不更改）','Add a new plant ':'加入新植物',
 '1. What kind of plant is it?':'1. 這是甚麼植物？',
 'Pick one and its care is filled in for you. You can change anything afterwards.':'選一個，打理方法會自動填好。之後可以隨時更改。',
@@ -820,13 +820,20 @@ async function savePhotoFile(file){
   const id='l-'+uid();await Local.putPhoto(id,blob);return id;
 }
 async function shrink(file){
+  /* always redrawn, never sent as it came: the original can carry the place it was taken */
   try{
-    const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+    const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>openImage(file));
     const max=1600,k=Math.min(1,max/Math.max(bmp.width,bmp.height));
     const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
     c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85));
-  }catch(e){return file}
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(b)return b;
+  }catch(e){}
+  throw new Error(t('This photo can’t be opened here. Please try another one.'));
+}
+/* for browsers that can show a photo but not turn it into a bitmap */
+async function openImage(file){
+  const u=URL.createObjectURL(file),i=new Image();
+  try{i.src=u;await i.decode();return i}finally{setTimeout(()=>URL.revokeObjectURL(u),60000)}
 }
 const queues={};let pending=0;
 function savePlant(p){
@@ -877,12 +884,13 @@ async function boot(){
       sb=lib.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
       sb.auth.onAuthStateChange((ev,session)=>{
         if(session&&session.user&&mode!=='supa')setTimeout(()=>startSupa(session.user),0);
-        if(ev==='SIGNED_OUT'&&mode==='supa')location.reload();
+        if(ev==='SIGNED_OUT'&&mode==='supa')Sync.forget().then(()=>location.reload());
       });
       /* signed in before on this device: open the saved copy at once, with or without internet */
       const known=Sync.user();if(known)return startSupa(known);
       const{data}=await sb.auth.getSession();
       if(data&&data.session)return startSupa(data.session.user);
+      Sync.open().then(()=>Sync.forget()); /* also clears what an earlier sign-out left behind */
       let lo=null;try{lo=localStorage.getItem('pn-localonly')}catch(e){}
       if(lo!=='1'){showSignIn();return}
     }catch(e){sb=null}
@@ -927,7 +935,12 @@ const Sync={
   async rows(){const m=new Map(this.srv);for(const e of await this.waiting())if(!e.photo)e.body?m.set(e.id,e.body):m.delete(e.id);return[...m].map(([id,b])=>Object.assign(JSON.parse(JSON.stringify(b)),{id}))},
   async readCopy(){const c=await this.tx('copy','readonly',s=>s.get(sbUser.id));if(c)this.srv=new Map(c);return!!c},
   keepCopy(){return this.tx('copy','readwrite',s=>s.put([...this.srv],sbUser.id)).catch(()=>{})},
-  forget(){return this.tx('copy','readwrite',s=>s.delete(sbUser.id)).catch(()=>{})},
+  /* after signing out: the saved copy and the online photos leave this device. Photos still to be sent stay until they are, and so do plants kept on this device only */
+  async forget(){try{
+    await this.tx('copy','readwrite',s=>s.clear());if(!Local.db)return;
+    const unsent=new Set(((await this.tx('out','readonly',s=>s.getAll()))||[]).filter(e=>e.photo).map(e=>e.id));
+    await Local.tx('photos','readwrite',s=>{const q=s.openKeyCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(String(c.key).startsWith('s-')&&!unsent.has(c.key))s.delete(c.key);c.continue()}});
+  }catch(e){}},
   /* without a valid session the server would answer as if the notebook were empty, so stop first */
   async session(){if(navigator.onLine===false)throw new Error('network');const{data}=await sb.auth.getSession();if(!data||!data.session)throw new Error('network: no session')},
   async write(id,body){await this.session();const q=body?sb.from('plants').upsert({user_id:sbUser.id,id,data:body,updated_at:new Date().toISOString()},{onConflict:'user_id,id'}):sb.from('plants').delete().eq('id',id);
