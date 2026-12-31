@@ -57,7 +57,7 @@ header h1 svg{width:1.4em;height:1.4em;stroke:#cfe0b4}
 .mascot{width:64px;height:64px;flex:none;transform-origin:50% 90%}
 .mascot svg,.mascot img{width:100%;height:100%;display:block;border-radius:50%}
 @keyframes wobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-.size{display:flex;gap:6px;align-items:center;font-size:.8rem}
+.size{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem}
 .size button{background:#ffffff1f;border:2px solid #ffffff66;color:#fff;border-radius:12px;min-width:52px;min-height:48px;font-weight:700;cursor:pointer}
 main{max-width:1000px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) calc(140px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 @media(min-width:1100px){main,header .in{max-width:1180px}.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
@@ -100,6 +100,8 @@ ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .back{margin:4px 0 12px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* on a phone, a plant without a photo keeps a low strip, so its name and buttons are on the first screen */
+@media(max-width:720px){.hero div.ph{aspect-ratio:auto!important;height:120px}.hero div.ph svg{width:72px;height:72px}}
 .hero .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;background:var(--leafbg);display:grid;place-items:center;color:var(--leaf);border:0;padding:0}
 .hero .ph svg{width:120px;height:120px;stroke-width:1.2}
 .hero h2{font-size:2rem;margin:0 0 4px}
@@ -221,7 +223,7 @@ ul.tagl{list-style:none;padding:0;margin:8px 0}ul.tagl li{display:flex;flex-wrap
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:3px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-shadow:0 -6px 20px rgb(70 54 16/.1)}
 .tabs button{position:relative;display:grid;justify-items:center;gap:2px;min-height:68px;border:0;background:none;border-radius:14px;cursor:pointer;font-weight:700;font-size:.8rem;color:var(--soft);padding:6px 2px;line-height:1.15}
 .tabs button svg{width:2rem;height:2rem}
-.tabs button[aria-current=page]{color:var(--leaf);background:var(--leafbg)}
+.tabs button[aria-current=page]{color:light-dark(#44691f,#a9cf7e);background:var(--leafbg)}
 .tabs .addtab{color:var(--leaf)}
 .tabs .addtab svg{background:var(--leaf);color:var(--bg);border-radius:50%;padding:4px}
 .tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:1.5rem;height:1.5rem;padding:0 6px;border-radius:999px;background:var(--late);color:var(--bg);font-size:.75rem;display:grid;place-items:center}
@@ -306,7 +308,10 @@ body[data-view=home]{--band:var(--kaki)}body[data-view=soon]{--band:var(--ai)}bo
 /* title lettering: WDXL Lubrifont (OFL), only the four characters of the title */
 @font-face{font-family:Lubri;src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
 /* polish pass: a label on a button stays on one line (fitLabels makes a long one smaller), small text is never thin, quote marks hang outside */
-.btn,.chip,.sym,.preset,.tabs button,.size button,.toast button,.pc .nm,.xs{white-space:nowrap}
+.btn,.chip,.sym,.preset,.tabs button,.size button,.toast button,.xs,#sizeLbl{white-space:nowrap}
+@media(max-width:400px){.size{gap:4px}.size .langbtn{min-width:76px;margin-inline-end:0}.size .sndbtn{margin-inline-end:0}}
+/* a plant's name is a title, not a label: a long one wraps at its full size */
+.pc .nm{overflow-wrap:anywhere}
 .btn{max-width:100%}
 .hint,.preset small,.aph .cap small,.rooms .n,.muted{font-weight:500!important}
 .signin #si-id{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Noto Sans TC",monospace;font-variant-numeric:slashed-zero}
@@ -1120,7 +1125,7 @@ function applyLang(){
   paintTabs();
 }
 /* labels never wrap: one that is too long for its button is set a little smaller, down to 13px */
-const FIT='.btn,.chip,.sym,.preset,.tabs button,.size button,.pc .nm';
+const FIT='.btn,.chip,.sym,.preset,.tabs button,.size button';
 var fitting=0; /* var: applySize runs before this line */
 function fitLabels(){
   fitting=0;const els=[...document.querySelectorAll(FIT)].filter(e=>e.offsetWidth);
